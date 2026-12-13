@@ -1,0 +1,63 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "base": {
+    "wikitext2_ppl": 11.0637,
+    "unseen_python_ppl": 2.5759,
+    "unseen_sci_ppl": 6.031
+  },
+  "ablation_2x2_mod1": {
+    "raw_noP_noG": {
+      "style1_concise_pct": 96.7,
+      "chat_mean_gate": 1.0,
+      "wikitext2_ppl": 16.2921,
+      "wikitext2_delta": 5.2284,
+      "wikitext2_gate": 1.0,
+      "unseen_python_ppl": 3.2939,
+      "unseen_python_delta": 0.718,
+      "unseen_python_gate": 1.0,
+      "unseen_sci_ppl": 9.5735,
+      "unseen_sci_delta": 3.5425,
+      "unseen_sci_gate": 1.0
+    },
+    "woodbury_P_noG": {
+      "style1_concise_pct": 93.3,
+      "chat_mean_gate": 1.0,
+      "wikitext2_ppl": 11.1101,
+      "wikitext2_delta": 0.0464,
+      "wikitext2_gate": 1.0,
+      "unseen_python_ppl": 2.6024,
+      "unseen_python_delta": 0.0265,
+      "unseen_python_gate": 1.0,
+      "unseen_sci_ppl": 6.4209,
+      "unseen_sci_delta": 0.3899,
+      "unseen_sci_gate": 1.0
+    },
+    "gate_noP_G": {
+      "style1_concise_pct": 96.7,
+      "chat_mean_gate": 1.0,
+      "wikitext2_ppl": 11.2552,
+      "wikitext2_delta": 0.1915,
+      "wikitext2_gate": 0.1297,
+      "unseen_python_ppl": 2.6219,
+      "unseen_python_delta": 0.046,
+      "unseen_python_gate": 0.2015,
+      "unseen_sci_ppl": 6.1082,
+      "unseen_sci_delta": 0.0772,
+      "unseen_sci_gate": 0.1096
+    },
+    "full_m1_P_G": {
+      "style1_concise_pct": 93.3,
+      "chat_mean_gate": 1.0,
+      "wikitext2_ppl": 11.0651,
+      "wikitext2_delta": 0.0014,
+      "wikitext2_gate": 0.1297,
+      "unseen_python_ppl": 2.5778,
+      "unseen_python_delta": 0.0019,
+      "unseen_python_gate": 0.2015,
+      "unseen_sci_ppl": 6.0464,
+      "unseen_sci_delta": 0.0154,
+      "unseen_sci_gate": 0.1096
+    }
+  },
+  "elapsed_s": 103.2
+}

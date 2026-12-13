@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "lodo_5domain_accs_pct": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "lodo_mean_pct": 100.0,
+  "base": {
+    "ood_ppl": 11.0637,
+    "gsm8k_30": 13.3
+  },
+  "mod1_concise": {
+    "woodbury_ungated_ood_ppl": 11.1376,
+    "woodbury_ungated_ppl_delta": 0.0739,
+    "m1_gated_chat_styles": {
+      "style1_concise_pct": 96.7,
+      "style2_numbered_pct": 3.3,
+      "mean_gate": 1.0
+    },
+    "m1_gated_raw_styles": {
+      "style1_concise_pct": 0.0,
+      "style2_numbered_pct": 6.7,
+      "mean_gate": 0.8178
+    },
+    "m1_gated_ood_ppl": 11.0602,
+    "m1_gated_ppl_delta": -0.0035,
+    "m1_gated_ood_mean_gate": 0.0589,
+    "m1_gated_gsm8k_30": 13.3,
+    "m1_gated_gsm_mean_gate": 0.0
+  },
+  "mod2_numbered": {
+    "woodbury_ungated_ood_ppl": 11.0846,
+    "woodbury_ungated_ppl_delta": 0.0209,
+    "m1_gated_chat_styles": {
+      "style1_concise_pct": 0.0,
+      "style2_numbered_pct": 96.7,
+      "mean_gate": 1.0
+    },
+    "m1_gated_raw_styles": {
+      "style1_concise_pct": 0.0,
+      "style2_numbered_pct": 6.7,
+      "mean_gate": 0.8178
+    },
+    "m1_gated_ood_ppl": 11.0593,
+    "m1_gated_ppl_delta": -0.0044,
+    "m1_gated_ood_mean_gate": 0.0589,
+    "m1_gated_gsm8k_30": 13.3,
+    "m1_gated_gsm_mean_gate": 0.0
+  },
+  "bit_exact_detach_max_logit_diff": 0.0,
+  "elapsed_s": 596.4
+}
