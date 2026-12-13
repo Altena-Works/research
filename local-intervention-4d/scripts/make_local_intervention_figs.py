@@ -1,4 +1,4 @@
-"""Generate publication-grade SVG + 2x PNG figures for Local Intervention 4D v0.1."""
+"""Generate publication-grade SVG + 2x PNG figures for Local Intervention 4D v0.2."""
 import pathlib
 import pymupdf as fitz
 
@@ -89,5 +89,87 @@ def make_fig1():
 </svg>'''
     render("fig1_e2_e3_bonferroni_and_transfer", svg)
 
+def make_fig2():
+    # Panel 01: Frozen O(1)-State M0-FourD Backbone (K=64 / 28,800) Accuracy & Relative Cost vs Baselines (incl. G2!)
+    bars_l = [
+        ("L (Local 2-Gate)",   86.92, "#4A7FD4", "86.92% | 0.74x H1, 0.83x G2"),
+        ("G2 (Soft-Branch)",   87.77, "#7E6BC4", "87.77% | 1.20x L cost"),
+        ("G1 (Exp-Util Grad)", 87.38, "#9A8AD4", "87.38% | 1.20x L cost"),
+        ("H1 (No-Tool)",       63.79, "#E58343", "63.79% (-23.14 pp vs L)"),
+        ("Init / No Memo",     41.78, "#B8B8B8", "41.78% (+45.15 pp transfer)"),
+    ]
+    p1 = []
+    for idx, (lbl, val, col, txt) in enumerate(bars_l):
+        by = 126 + idx * 48
+        bw = (val / 100.0) * 195.0
+        p1.append(f'<text x="36" y="{by+14}" font-family="{FONT}" font-size="10" font-weight="{"600" if idx==0 else "400"}" fill="#1A1A1A">{lbl}</text>')
+        p1.append(f'<rect x="168" y="{by}" width="{bw:.1f}" height="20" fill="{col}" stroke="#CCCCCC" stroke-width="0.5"/>')
+        p1.append(f'<text x="{168+bw+8:.1f}" y="{by+14}" font-family="{FONT}" font-size="9.5" font-weight="{"600" if idx==0 else "400"}" fill="#1A1A1A">{txt}</text>')
+
+    # Panel 02: Closed-Loop 4-Turn Feedback (Input_n + Output_{n-1} -> Output_n, K=64 x 50 = 3,200 chains / 12,800 turns)
+    # x: Turn 1..4 mapped to [648, 728, 808, 888] leaving 156px clean right-hand label column [898..1044]!
+    def tx(t): return 648.0 + (t - 1) * 80.0
+    def ty(pct): return 350.0 - (pct / 100.0) * 220.0
+
+    p2 = []
+    for pct in [0, 25, 50, 75, 100]:
+        y = ty(pct)
+        p2.append(f'<line x1="638" y1="{y:.1f}" x2="892" y2="{y:.1f}" stroke="#EFEFEF" stroke-width="1"/>')
+        p2.append(f'<text x="631" y="{y+3.5:.1f}" text-anchor="end" font-family="{FONT}" font-size="9" fill="#636363">{pct}%</text>')
+    for t in [1, 2, 3, 4]:
+        x = tx(t)
+        p2.append(f'<line x1="{x:.1f}" y1="125" x2="{x:.1f}" y2="350" stroke="#F5F5F5" stroke-width="1"/>')
+        p2.append(f'<text x="{x:.1f}" y="368" text-anchor="middle" font-family="{FONT}" font-size="9.5" fill="#636363">Turn {t}</text>')
+
+    series = [
+        ("G2 (6.21x)", [99.38, 99.38, 99.38, 99.38], "#7E6BC4", "4,3", 1.8, 126.0),
+        ("G1 (6.20x)", [97.09, 97.09, 97.09, 97.09], "#A89CD6", "2,2", 1.5, 144.0),
+        ("L  (5.18x)", [94.78, 94.78, 94.78, 94.78], "#4A7FD4", "",    2.6, 162.0),
+        ("H1 (6.72x)", [99.31, 26.41, 26.41,  7.53], "#E58343", "",    2.2, 333.0),
+        ("Init (4.0x)",[25.72,  0.00,  0.00,  0.00], "#B0B0B0", "3,3", 1.6, 353.0),
+    ]
+    for lbl, vals, col, dash, sw, lbl_y in series:
+        pts = " ".join(f"{tx(i+1):.1f},{ty(v):.1f}" for i, v in enumerate(vals))
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        p2.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}"{da}/>')
+        for i, v in enumerate(vals):
+            p2.append(f'<rect x="{tx(i+1)-3:.1f}" y="{ty(v)-3:.1f}" width="6" height="6" fill="{col}"/>')
+        # Stepped leader from Turn-4 marker (888, end_y) to clean right-hand label column (902, lbl_y)
+        end_y = ty(vals[-1])
+        p2.append(f'<polyline points="{tx(4)+4:.1f},{end_y:.1f} {tx(4)+10:.1f},{lbl_y-3:.1f} {tx(4)+14:.1f},{lbl_y-3:.1f}" fill="none" stroke="{col}" stroke-width="0.9"/>')
+        fw = "600" if lbl.startswith("L ") else "400"
+        p2.append(f'<text x="{tx(4)+18:.1f}" y="{lbl_y:.1f}" text-anchor="start" font-family="{FONT}" font-size="9" font-weight="{fw}" fill="{col}">{lbl}: {vals[-1]:.1f}%</text>')
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420">
+  <rect width="1080" height="420" fill="#FFFFFF"/>
+  <text x="36" y="40" font-family="{FONT}" font-size="18.5" font-weight="300" fill="#1A1A1A">Unified O(1)-State FourD Backbone &amp; Closed-Loop Multi-Turn Feedback</text>
+  <line x1="36" y1="56" x2="1044" y2="56" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="650" y="32" font-family="{FONT}" font-size="10" fill="#636363">FOURD TRANSFER</text>
+  <text x="650" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4C9675">+45.15 pp</text>
+  <line x1="752" y1="20" x2="752" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="766" y="32" font-family="{FONT}" font-size="10" fill="#636363">T4 CLOSED-LOOP</text>
+  <text x="766" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4A7FD4">94.8% vs 7.5%</text>
+  <line x1="888" y1="20" x2="888" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="902" y="32" font-family="{FONT}" font-size="10" fill="#636363">L vs G2 COST</text>
+  <text x="902" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#1A1A1A">0.83x (-17%)</text>
+
+  <text x="36" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4A7FD4">01</text>
+  <text x="56" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">Frozen O(1)-State M0-FourD (K=64, 28,800)</text>
+  <text x="565" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">241.7K PRIME-LOG SSM</text>
+  {"".join(p1)}
+  <text x="36" y="376" font-family="{FONT}" font-size="9.5" fill="#636363">Revocation replay (K=64): 0.0 coeff/behavior diff (2.83 ms rebuild); 0 / 28,800 revoked leaks.</text>
+
+  <line x1="585" y1="72" x2="585" y2="388" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="612" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4C9675">02</text>
+  <text x="632" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">Closed-Loop 4-Turn Survival (3,200 Chains)</text>
+  <text x="1044" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">12,800 LIVE TURNS</text>
+  {"".join(p2)}
+  <text x="612" y="392" font-family="{FONT}" font-size="9" fill="#636363">L vs H1 at T4: +87.25 pp [+79.3, +92.8] at 0.767x cost; L vs G2: -17.0% cost Pareto frontier.</text>
+</svg>'''
+    render("fig2_fourd_backbone_and_closed_loop", svg)
+
 if __name__ == "__main__":
     make_fig1()
+    make_fig2()

@@ -4,7 +4,7 @@
   =======================================================================
   Standalone Lean 4.36.0 (Zero Mathlib, 0 sorry, 0 custom axioms).
 
-  Three core theorem families matching Section 2 of the preprint:
+  Five core theorem families matching Section 2 of the v0.2 preprint:
     Theorem 1 (teacher_0101_emits_Y_pos, teacher_0011_emits_Z_pos,
                teacher_ambiguous_always_abstains, teacher_all_masked_never_emits_Y):
       The 16-pattern conservative teacher rule never emits a teacher on
@@ -18,6 +18,14 @@
       Rolling back to the pre-impact snapshot and replaying remaining authorized
       batches produces identically the same parameter vector as clean retraining
       from scratch without the revoked item.
+    Theorem 4 (closed_loop_chain_survival_strict_mono):
+      For any closed-loop multi-turn horizon T >= 1, if per-turn survival satisfies
+      0 <= p_H < p_L (scaled integer probabilities), then p_H^T < p_L^T strictly.
+    Theorem 5 (soft_branch_0101_decouples, soft_branch_0001_coupled_gradient):
+      Algebraic characterization of the G2 differentiable soft-branch relaxation:
+      on an interaction-ambiguous item (0,0,0,1) where L conservatively abstains,
+      the soft-branch mixture reduces identically to p_Y * p_Z (coupling Y's signal
+      multiplicatively to p_Z and vanishing when p_Z = 0).
 -/
 
 namespace LocalIntervention4D
@@ -31,7 +39,7 @@ inductive GateAxis where
   | Z
 deriving DecidableEq
 
-/-- §3 conservative teacher rule over 4-branch binary outcomes `(s00, s10, s01, s11)`. -/
+/-- Conservative teacher rule over 4-branch binary outcomes `(s00, s10, s01, s11)`. -/
 def conservativeTeacher
     (s00 s10 s01 s11 : Bool)
     (dyPos dzPos allYMasked hashOdd : Bool) : Option (GateAxis × Bool) :=
@@ -128,5 +136,74 @@ theorem revocation_replay_eq_clean
   | cons b rest ih =>
     simp only [List.cons_append, replayUpdates]
     exact ih (step init b)
+
+
+/-! ============================================================================
+    Theorem 4: Closed-Loop Multi-Turn Error-Compounding Survival Bound
+    ============================================================================ -/
+
+/-- Exact integer power representing unnormalized `T`-turn independent chain survival. -/
+def natPow (p : Nat) : Nat → Nat
+  | 0 => 1
+  | n + 1 => p * natPow p n
+
+/-- Helper: `natPow p n > 0` whenever `p > 0`. -/
+theorem natPow_pos {p : Nat} (hp : 0 < p) (n : Nat) : 0 < natPow p n := by
+  induction n with
+  | zero => simp only [natPow]; decide
+  | succ k ih =>
+    simp only [natPow]
+    exact Nat.mul_pos hp ih
+
+/-- Theorem 4 (Closed-Loop Chain Survival Strict Monotonicity):
+    If per-turn survival satisfies `p_H < p_L` (in scaled integer probability units),
+    then for every positive closed-loop horizon `T = k + 1 ≥ 1`,
+    full-chain survival obeys `p_H^T < p_L^T` strictly. -/
+theorem closed_loop_chain_survival_strict_mono
+    (p_H p_L : Nat) (h_lt : p_H < p_L) (k : Nat) :
+    natPow p_H (k + 1) < natPow p_L (k + 1) := by
+  have hpL_pos : 0 < p_L := Nat.lt_of_le_of_lt (Nat.zero_le p_H) h_lt
+  induction k with
+  | zero =>
+    simp only [natPow, Nat.mul_one]
+    exact h_lt
+  | succ m ih =>
+    simp only [natPow]
+    have h1 : p_H * natPow p_H (m + 1) ≤ p_H * natPow p_L (m + 1) :=
+      Nat.mul_le_mul_left p_H (Nat.le_of_lt ih)
+    have h2 : p_H * natPow p_L (m + 1) < p_L * natPow p_L (m + 1) :=
+      Nat.mul_lt_mul_of_pos_right h_lt (natPow_pos hpL_pos (m + 1))
+    exact Nat.lt_of_le_of_lt h1 h2
+
+
+/-! ============================================================================
+    Theorem 5: Soft-Branch Relaxation (G2) Mixing Coupling Identity
+    ============================================================================ -/
+
+/-- Scaled integer soft-branch 4-way mixture `q_soft(p_Y, p_Z; s00, s10, s01, s11)`
+    with scale denominator `S` (so `(S - p_Y)` represents `1 - p_Y`). -/
+def softBranchMix (S pY pZ s00 s10 s01 s11 : Int) : Int :=
+  (S - pY) * (S - pZ) * s00 +
+  pY * (S - pZ) * s10 +
+  (S - pY) * pZ * s01 +
+  pY * pZ * s11
+
+/-- Theorem 5a (Solo-Y Item `0101` Decouples Cleanly):
+    On a pure solo-Y item `(0, 1, 0, 1)`, `q_soft` reduces identically to `S * pY`
+    (independent of `pZ`). -/
+theorem soft_branch_0101_decouples (S pY pZ : Int) :
+    softBranchMix S pY pZ 0 1 0 1 = S * pY := by
+  unfold softBranchMix
+  grind
+
+/-- Theorem 5b (Interaction-Ambiguous Item `0001` Couples Multiplicatively to `pZ`):
+    On an interaction-ambiguous item `(0, 0, 0, 1)` where `L` conservatively abstains
+    (Theorem 1c), the G2 soft-branch surrogate reduces identically to `pY * pZ`,
+    coupling Y's update multiplicatively to `pZ` and vanishing identically at `pZ = 0`. -/
+theorem soft_branch_0001_coupled_gradient (S pY pZ : Int) :
+    softBranchMix S pY pZ 0 0 0 1 = pY * pZ ∧
+    softBranchMix S pY 0  0 0 0 1 = 0 := by
+  unfold softBranchMix
+  constructor <;> grind
 
 end LocalIntervention4D
