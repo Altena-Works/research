@@ -1,0 +1,48 @@
+{
+  "device": "NVIDIA GeForce RTX 4080 (sm_89, 15.99 GB)",
+  "toolchain": "Pure-Rust (rustc 1.96.0, zero Python runtime) + CUDA 13.3 (nvcc -arch=sm_89 -O3 --use_fast_math)",
+  "gate_m1_qwen25_3b_36layer": {
+    "detach_max_abs_logit_diff": 0.0,
+    "prose_internal_gate": 0.0538,
+    "base_ms_per_tok": 13.38,
+    "base_tok_per_s": 74.8,
+    "m1_gated_ms_per_tok": 11.52,
+    "m1_gated_tok_per_s": 86.8,
+    "overhead_ratio": 0.8613
+  },
+  "gate_m2_rper_2d_envelope_vs_full_attn_us": {
+    "envelope_parity_max_abs_err": 1.02e-7,
+    "revoked_block_score": -1.0e30,
+    "sweep": [
+      {"T": 4096,   "full_us": 669.1,   "rper_us": 264.2, "speedup": 2.53},
+      {"T": 8192,   "full_us": 1214.2,  "rper_us": 218.2, "speedup": 5.56},
+      {"T": 16384,  "full_us": 2351.7,  "rper_us": 228.0, "speedup": 10.32},
+      {"T": 32768,  "full_us": 4814.5,  "rper_us": 224.8, "speedup": 21.41},
+      {"T": 65536,  "full_us": 10732.8, "rper_us": 229.3, "speedup": 46.80},
+      {"T": 131072, "full_us": 26532.3, "rper_us": 244.8, "speedup": 108.39}
+    ]
+  },
+  "gate_m3_ecpbc_su2_cuda": {
+    "unit_quat_max_norm_err": 3.58e-7,
+    "throughput_gb_s": 5.70,
+    "patches_per_batch": 13107
+  },
+  "gate_m3b_complex_prime_ssm_cuda": {
+    "recurrent_vs_parallel_fp64_max_abs_err": 2.09e-8,
+    "state_kb_per_layer": 160.0,
+    "decode_us_per_layer": 9.52,
+    "decode_us_8layers": 76.14
+  },
+  "unified_4d_e2e_sequence_mixing_memory_path": {
+    "qualifier": "Sequence-mixing and memory path only (8L Complex SSM + 128k 2D-RPER vs 128k Full Attention; shared FFN/MLP GEMMs excluded, RTX 4080 sm_89 single-batch)",
+    "ecpbc_mid_edit_downstream_resync_pct": 98.3,
+    "ecpbc_su2_encode_us": 6.7,
+    "ssm_8layer_us": 68.7,
+    "ssm_8layer_state_kb": 1280.0,
+    "rper_128k_us": 255.3,
+    "revoked_block_score": -1.0e30,
+    "prompt0_detach_max_abs_diff": 0.0,
+    "total_step_us": 324.0,
+    "speedup_vs_128k_full_attn": 80.2
+  }
+}

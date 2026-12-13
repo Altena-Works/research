@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430">
+  <rect width="1080" height="430" fill="#FFFFFF"/>
+  <text x="36" y="42" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="18.5" font-weight="300" fill="#1A1A1A">Pure-Rust + CUDA sm_89 Memory Latency (RTX 4080)</text>
+  <line x1="36" y1="58" x2="1044" y2="58" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="730" y="34" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">128k RPER</text>
+  <text x="730" y="49" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="13" font-weight="600" fill="#4C9675">108.4x</text>
+  <line x1="798" y1="22" x2="798" y2="52" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="812" y="34" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">E2E MIX+MEM</text>
+  <text x="812" y="49" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="13" font-weight="600" fill="#4A7FD4">81.9x</text>
+  <line x1="905" y1="22" x2="905" y2="52" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="920" y="34" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">36L 3B DETACH</text>
+  <text x="920" y="49" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="13" font-weight="600" fill="#1A1A1A">0.00000000</text>
+
+  <!-- Panel 01 -->
+  <text x="36" y="86" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="11" font-weight="600" fill="#4A7FD4">01</text>
+  <text x="56" y="86" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="12" font-weight="600" fill="#1A1A1A">Context Scaling Sweep (4k - 128k, Log Scale)</text>
+  <text x="555" y="86" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">SINGLE-BATCH DECODE</text>
+  <line x1="90" y1="365.0" x2="555" y2="365.0" stroke="#EEEEEE" stroke-width="1"/><text x="82" y="369.0" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">100 us</text><line x1="90" y1="318.2" x2="555" y2="318.2" stroke="#EEEEEE" stroke-width="1"/><text x="82" y="322.2" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">300 us</text><line x1="90" y1="266.9" x2="555" y2="266.9" stroke="#EEEEEE" stroke-width="1"/><text x="82" y="270.9" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">1 ms</text><line x1="90" y1="220.1" x2="555" y2="220.1" stroke="#EEEEEE" stroke-width="1"/><text x="82" y="224.1" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">3 ms</text><line x1="90" y1="168.8" x2="555" y2="168.8" stroke="#EEEEEE" stroke-width="1"/><text x="82" y="172.8" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">10 ms</text><line x1="90" y1="122.1" x2="555" y2="122.1" stroke="#EEEEEE" stroke-width="1"/><text x="82" y="126.1" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">30 ms</text>
+  <line x1="90" y1="105" x2="90" y2="365" stroke="#1A1A1A" stroke-width="1"/>
+  <line x1="90" y1="365" x2="555" y2="365" stroke="#1A1A1A" stroke-width="1"/>
+  <polyline points="115.0,284.0 197.0,258.7 279.0,230.5 361.0,200.0 443.0,165.8 525.0,127.3" fill="none" stroke="#636363" stroke-width="2" stroke-dasharray="5,3"/>
+  <polyline points="115.0,323.6 197.0,331.8 279.0,329.9 361.0,330.5 443.0,329.7 525.0,326.9" fill="none" stroke="#4A7FD4" stroke-width="2.5"/>
+  <rect x="111.5" y="280.5" width="7" height="7" fill="#636363"/><rect x="193.5" y="255.2" width="7" height="7" fill="#636363"/><rect x="275.5" y="227.0" width="7" height="7" fill="#636363"/><rect x="357.5" y="196.5" width="7" height="7" fill="#636363"/><rect x="439.5" y="162.3" width="7" height="7" fill="#636363"/><rect x="521.5" y="123.8" width="7" height="7" fill="#636363"/>
+  <rect x="111.5" y="320.1" width="7" height="7" fill="#4A7FD4"/><rect x="193.5" y="328.3" width="7" height="7" fill="#4A7FD4"/><rect x="275.5" y="326.4" width="7" height="7" fill="#4A7FD4"/><rect x="357.5" y="327.0" width="7" height="7" fill="#4A7FD4"/><rect x="439.5" y="326.2" width="7" height="7" fill="#4A7FD4"/><rect x="521.5" y="323.4" width="7" height="7" fill="#4A7FD4"/>
+  <text x="115.0" y="384" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#1A1A1A">4k</text><text x="197.0" y="384" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#1A1A1A">8k</text><text x="279.0" y="384" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#1A1A1A">16k</text><text x="361.0" y="384" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#1A1A1A">32k</text><text x="443.0" y="384" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#1A1A1A">64k</text><text x="525.0" y="384" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#1A1A1A">128k</text>
+  <!-- Legend -->
+  <rect x="115" y="114" width="12" height="2" fill="#636363"/>
+  <text x="133" y="119" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" fill="#636363">Full Attention O(T)</text>
+  <rect x="265" y="114" width="12" height="3" fill="#4A7FD4"/>
+  <text x="283" y="119" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#4A7FD4">FourD 2D-RPER O(1) (218-264 us flat)</text>
+  <text x="525" y="117.3" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="600" fill="#636363">26.5 ms</text>
+  <text x="525" y="316.9" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="600" fill="#4A7FD4">244.8 us (108.4x)</text>
+
+  <!-- Vertical Divider -->
+  <line x1="585" y1="74" x2="585" y2="395" stroke="#DCDCDC" stroke-width="1"/>
+
+  <!-- Panel 02 -->
+  <text x="615" y="86" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="11" font-weight="600" fill="#4C9675">02</text>
+  <text x="635" y="86" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="12" font-weight="600" fill="#1A1A1A">128k E2E Component Breakdown (Log Bar)</text>
+  <text x="1044" y="86" text-anchor="end" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" fill="#636363">FFN GEMMS EXCLUDED</text>
+  <text x="615" y="146" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1A1A1A">Full Attn (128k)</text><rect x="748" y="132" width="227.3" height="20" fill="#9A9A9A"/><text x="983.3" y="146" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="600" fill="#1A1A1A">26,532 us (1.0x)</text><text x="615" y="192" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1A1A1A">FourD E2E Mix+Mem</text><rect x="748" y="178" width="129.0" height="20" fill="#4A7FD4"/><text x="885.0" y="192" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="600" fill="#1A1A1A">324.0 us (81.9x)</text><text x="615" y="238" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#1A1A1A">  2D-RPER (128k)</text><rect x="748" y="224" width="123.7" height="20" fill="#4C9675"/><text x="879.7" y="238" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="400" fill="#1A1A1A">255.3 us (103.9x)</text><text x="615" y="284" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#1A1A1A">  8L Prime-Log SSM</text><rect x="748" y="270" width="94.4" height="20" fill="#E58343"/><text x="850.4" y="284" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="400" fill="#1A1A1A">68.7 us (1.25 MB)</text><text x="615" y="330" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#1A1A1A">  E-CPBC SU(2) Enc</text><rect x="748" y="316" width="42.4" height="20" fill="#7E6BC4"/><text x="798.4" y="330" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="10" font-weight="400" fill="#1A1A1A">6.7 us (5.70 GB/s)</text>
+  <text x="615" y="384" font-family="'Segoe UI', 'Noto Sans JP', Arial, sans-serif" font-size="9.5" fill="#636363">Scope: Sequence-mixing + memory kernels only (8L SSM + 128k 2D-RPER vs 128k Full Attn).</text>
+</svg>
