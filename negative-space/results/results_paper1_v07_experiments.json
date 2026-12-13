@@ -1,0 +1,412 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "exp7c_4arm_history_decay": {
+    "n_topics_t1": 30,
+    "n_draws_t1": 8,
+    "n_decay_topics": 12,
+    "matched_budget": {
+      "N": 4,
+      "max_new_tokens": 96,
+      "temp": 0.7
+    },
+    "arm_t1_rate_pct": {
+      "Control": 0.0,
+      "PromptOnly": 23.33,
+      "PureSubtractive": 0.0,
+      "Hybrid": 19.17
+    },
+    "arm_constrained_abstention_fallback_rate_pct": {
+      "Control": 0.0,
+      "PromptOnly": 0.0,
+      "PureSubtractive": 100.0,
+      "Hybrid": 0.0
+    },
+    "contrasts_t1": {
+      "PureSubtractive_vs_Control": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "pos_neg_tie": [
+          0,
+          0,
+          30
+        ],
+        "sign_test_p": 1.0
+      },
+      "PromptOnly_vs_Control": {
+        "delta_pp": 23.33,
+        "ci95_pp": [
+          12.08,
+          35.01
+        ],
+        "pos_neg_tie": [
+          14,
+          0,
+          16
+        ],
+        "sign_test_p": 0.000122
+      },
+      "Hybrid_vs_Control": {
+        "delta_pp": 19.17,
+        "ci95_pp": [
+          10.42,
+          29.17
+        ],
+        "pos_neg_tie": [
+          14,
+          0,
+          16
+        ],
+        "sign_test_p": 0.000122
+      },
+      "Hybrid_vs_PromptOnly": {
+        "delta_pp": -4.17,
+        "ci95_pp": [
+          -15.84,
+          7.08
+        ],
+        "pos_neg_tie": [
+          8,
+          8,
+          14
+        ],
+        "sign_test_p": 1.0
+      }
+    },
+    "decay_R_t_pct": {
+      "Control": {
+        "1": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "8": 0.0,
+        "16": 0.0
+      },
+      "PromptOnly": {
+        "1": 27.08,
+        "2": 8.33,
+        "4": 0.0,
+        "8": 0.0,
+        "16": 0.0
+      },
+      "PureSubtractive": {
+        "1": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "8": 0.0,
+        "16": 0.0
+      },
+      "Hybrid": {
+        "1": 20.83,
+        "2": 6.25,
+        "4": 2.08,
+        "8": 0.0,
+        "16": 0.0
+      }
+    }
+  },
+  "exp7d_non_nested_lemma9": {
+    "n_pairs": 5,
+    "N_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "total_cells": 30,
+    "cell_mean_R2": 0.99988,
+    "cell_mean_MAE": 0.00221,
+    "cells": [
+      {
+        "pair": "partial_overlap",
+        "desc": "no_bold vs words<=q60",
+        "N": 1,
+        "theo_TV": 0.6602,
+        "emp_TV": 0.6551,
+        "cell_abs_err": 0.0051,
+        "per_prompt_MAE": 0.0121
+      },
+      {
+        "pair": "partial_overlap",
+        "desc": "no_bold vs words<=q60",
+        "N": 2,
+        "theo_TV": 0.8295,
+        "emp_TV": 0.8213,
+        "cell_abs_err": 0.0082,
+        "per_prompt_MAE": 0.0133
+      },
+      {
+        "pair": "partial_overlap",
+        "desc": "no_bold vs words<=q60",
+        "N": 4,
+        "theo_TV": 0.9247,
+        "emp_TV": 0.9268,
+        "cell_abs_err": 0.0021,
+        "per_prompt_MAE": 0.0116
+      },
+      {
+        "pair": "partial_overlap",
+        "desc": "no_bold vs words<=q60",
+        "N": 8,
+        "theo_TV": 0.962,
+        "emp_TV": 0.9625,
+        "cell_abs_err": 0.0005,
+        "per_prompt_MAE": 0.0035
+      },
+      {
+        "pair": "partial_overlap",
+        "desc": "no_bold vs words<=q60",
+        "N": 16,
+        "theo_TV": 0.97,
+        "emp_TV": 0.9693,
+        "cell_abs_err": 0.0007,
+        "per_prompt_MAE": 0.0019
+      },
+      {
+        "pair": "partial_overlap",
+        "desc": "no_bold vs words<=q60",
+        "N": 32,
+        "theo_TV": 0.9704,
+        "emp_TV": 0.9713,
+        "cell_abs_err": 0.0009,
+        "per_prompt_MAE": 0.0021
+      },
+      {
+        "pair": "disjoint_exclusive",
+        "desc": "words<=q35 vs words>=q65",
+        "N": 1,
+        "theo_TV": 0.518,
+        "emp_TV": 0.5297,
+        "cell_abs_err": 0.0117,
+        "per_prompt_MAE": 0.0191
+      },
+      {
+        "pair": "disjoint_exclusive",
+        "desc": "words<=q35 vs words>=q65",
+        "N": 2,
+        "theo_TV": 0.7364,
+        "emp_TV": 0.7496,
+        "cell_abs_err": 0.0132,
+        "per_prompt_MAE": 0.0155
+      },
+      {
+        "pair": "disjoint_exclusive",
+        "desc": "words<=q35 vs words>=q65",
+        "N": 4,
+        "theo_TV": 0.9059,
+        "emp_TV": 0.9064,
+        "cell_abs_err": 0.0006,
+        "per_prompt_MAE": 0.0111
+      },
+      {
+        "pair": "disjoint_exclusive",
+        "desc": "words<=q35 vs words>=q65",
+        "N": 8,
+        "theo_TV": 0.9849,
+        "emp_TV": 0.9832,
+        "cell_abs_err": 0.0017,
+        "per_prompt_MAE": 0.0041
+      },
+      {
+        "pair": "disjoint_exclusive",
+        "desc": "words<=q35 vs words>=q65",
+        "N": 16,
+        "theo_TV": 0.9995,
+        "emp_TV": 0.999,
+        "cell_abs_err": 0.0005,
+        "per_prompt_MAE": 0.0007
+      },
+      {
+        "pair": "disjoint_exclusive",
+        "desc": "words<=q35 vs words>=q65",
+        "N": 32,
+        "theo_TV": 1.0,
+        "emp_TV": 1.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "equal_prob_distinct",
+        "desc": "words<=q50 vs words>q50",
+        "N": 1,
+        "theo_TV": 0.6875,
+        "emp_TV": 0.692,
+        "cell_abs_err": 0.0045,
+        "per_prompt_MAE": 0.0189
+      },
+      {
+        "pair": "equal_prob_distinct",
+        "desc": "words<=q50 vs words>q50",
+        "N": 2,
+        "theo_TV": 0.8819,
+        "emp_TV": 0.8801,
+        "cell_abs_err": 0.0018,
+        "per_prompt_MAE": 0.0102
+      },
+      {
+        "pair": "equal_prob_distinct",
+        "desc": "words<=q50 vs words>q50",
+        "N": 4,
+        "theo_TV": 0.979,
+        "emp_TV": 0.9799,
+        "cell_abs_err": 0.0009,
+        "per_prompt_MAE": 0.0048
+      },
+      {
+        "pair": "equal_prob_distinct",
+        "desc": "words<=q50 vs words>q50",
+        "N": 8,
+        "theo_TV": 0.9991,
+        "emp_TV": 0.9998,
+        "cell_abs_err": 0.0007,
+        "per_prompt_MAE": 0.0009
+      },
+      {
+        "pair": "equal_prob_distinct",
+        "desc": "words<=q50 vs words>q50",
+        "N": 16,
+        "theo_TV": 1.0,
+        "emp_TV": 1.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "equal_prob_distinct",
+        "desc": "words<=q50 vs words>q50",
+        "N": 32,
+        "theo_TV": 1.0,
+        "emp_TV": 1.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "near_identical_swap",
+        "desc": "(w<=q80 & no_!) vs (w<=q80 & no_?)",
+        "N": 1,
+        "theo_TV": 0.0,
+        "emp_TV": 0.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "near_identical_swap",
+        "desc": "(w<=q80 & no_!) vs (w<=q80 & no_?)",
+        "N": 2,
+        "theo_TV": 0.0,
+        "emp_TV": 0.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "near_identical_swap",
+        "desc": "(w<=q80 & no_!) vs (w<=q80 & no_?)",
+        "N": 4,
+        "theo_TV": 0.0,
+        "emp_TV": 0.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "near_identical_swap",
+        "desc": "(w<=q80 & no_!) vs (w<=q80 & no_?)",
+        "N": 8,
+        "theo_TV": 0.0,
+        "emp_TV": 0.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "near_identical_swap",
+        "desc": "(w<=q80 & no_!) vs (w<=q80 & no_?)",
+        "N": 16,
+        "theo_TV": 0.0,
+        "emp_TV": 0.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "near_identical_swap",
+        "desc": "(w<=q80 & no_!) vs (w<=q80 & no_?)",
+        "N": 32,
+        "theo_TV": 0.0,
+        "emp_TV": 0.0,
+        "cell_abs_err": 0.0,
+        "per_prompt_MAE": 0.0
+      },
+      {
+        "pair": "asymmetric_swap",
+        "desc": "words<=q25 vs (no_bullet & w>=q40)",
+        "N": 1,
+        "theo_TV": 0.257,
+        "emp_TV": 0.2617,
+        "cell_abs_err": 0.0047,
+        "per_prompt_MAE": 0.0145
+      },
+      {
+        "pair": "asymmetric_swap",
+        "desc": "words<=q25 vs (no_bullet & w>=q40)",
+        "N": 2,
+        "theo_TV": 0.4109,
+        "emp_TV": 0.4102,
+        "cell_abs_err": 0.0008,
+        "per_prompt_MAE": 0.0169
+      },
+      {
+        "pair": "asymmetric_swap",
+        "desc": "words<=q25 vs (no_bullet & w>=q40)",
+        "N": 4,
+        "theo_TV": 0.5982,
+        "emp_TV": 0.6043,
+        "cell_abs_err": 0.0061,
+        "per_prompt_MAE": 0.0145
+      },
+      {
+        "pair": "asymmetric_swap",
+        "desc": "words<=q25 vs (no_bullet & w>=q40)",
+        "N": 8,
+        "theo_TV": 0.7856,
+        "emp_TV": 0.7859,
+        "cell_abs_err": 0.0004,
+        "per_prompt_MAE": 0.0065
+      },
+      {
+        "pair": "asymmetric_swap",
+        "desc": "words<=q25 vs (no_bullet & w>=q40)",
+        "N": 16,
+        "theo_TV": 0.9143,
+        "emp_TV": 0.9148,
+        "cell_abs_err": 0.0005,
+        "per_prompt_MAE": 0.0034
+      },
+      {
+        "pair": "asymmetric_swap",
+        "desc": "words<=q25 vs (no_bullet & w>=q40)",
+        "N": 32,
+        "theo_TV": 0.9696,
+        "emp_TV": 0.9684,
+        "cell_abs_err": 0.0012,
+        "per_prompt_MAE": 0.0017
+      }
+    ]
+  },
+  "exp6a_v07_old_composite_gsm8k": {
+    "n_test": 100,
+    "PromptOnly_N1_RawAcc": 65,
+    "PromptOnly_N1_UCR": 64,
+    "Random_N16_UCR": 65,
+    "MajorityVote_N16_RawAcc": 81,
+    "MajorityVote_N16_UCR": 80,
+    "FilteredMajorityVote_N16_UCR": 81,
+    "FirstAccepted_N16_UCR": 65,
+    "initial_violations": 2,
+    "salvaged_correct_and_compliant": 1,
+    "avg_cands_early_stop": 1.02,
+    "exact_avg_tokens_N1": 65.2,
+    "exact_avg_tokens_N16_early_stop": 66.8,
+    "exact_avg_tokens_N16_full": 1029.7
+  },
+  "elapsed_s": 3385.5
+}

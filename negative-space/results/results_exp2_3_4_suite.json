@@ -1,0 +1,83 @@
+{
+  "experiment": "Paper1_Exp2_Exp3_Exp4_Suite",
+  "prereg_sha256": "77E6A939E771C552AC19C66EAD54A7DF69DBCB92B9F259883749FB41C58F7204",
+  "config": {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "batch_size": 16,
+    "temp": 0.8,
+    "top_p": 0.95,
+    "seed": 42,
+    "out": "D:\\works\\projects\\research\\llm\\combu\\combu-dev\\negative_space\\results_exp2_3_4_suite.json"
+  },
+  "elapsed_s": 367.8,
+  "exp2_composite_reasoning": {
+    "base_unconstrained": {
+      "UCR_all": 8.3,
+      "UCR_short": 16.7,
+      "UCR_long": 0.0,
+      "Acc_short": 66.7,
+      "Acc_long": 0.0,
+      "abstain_rate": 0.0,
+      "mean_resp_chars": 441.0
+    },
+    "prompt_only_N1": {
+      "UCR_all": 75.0,
+      "UCR_short": 83.3,
+      "UCR_long": 66.7,
+      "Acc_short": 83.3,
+      "Acc_long": 66.7,
+      "abstain_rate": 0.0,
+      "mean_resp_chars": 72.4
+    },
+    "hybrid_subtractive_N16_unscoped": {
+      "UCR_all": 58.3,
+      "UCR_short": 83.3,
+      "UCR_long": 33.3,
+      "Acc_short": 83.3,
+      "Acc_long": 33.3,
+      "abstain_rate": 0.0,
+      "mean_resp_chars": 44.8
+    },
+    "hybrid_subtractive_N16_scoped": {
+      "UCR_all": 0.0,
+      "UCR_short": 0.0,
+      "UCR_long": 0.0,
+      "Acc_short": 0.0,
+      "Acc_long": 0.0,
+      "abstain_rate": 100.0,
+      "mean_resp_chars": 0.0
+    }
+  },
+  "exp3_stability_selection": {
+    "M": 7,
+    "bitwise_identity_5perms": "5/5 (100%)",
+    "M1_mean_recall": 78.6,
+    "M1_mean_FPR": 32.9,
+    "Stability_M7_recall": 90.0,
+    "Stability_M7_FPR": 0.0,
+    "pairwise_error_corr_mean": 0.009
+  },
+  "exp4_unlearning_conflict_s1": {
+    "exp4a_unlearning": {
+      "P0_tag_rate": 0.0,
+      "Active_both_tag_rate": 0.75,
+      "CondA_2PSet_tag_rate": 0.0,
+      "CondA_2PSet_residual_ratio": 0.0,
+      "CondA_2PSet_locality": 100.0,
+      "CondA_MergedSummary_tag_rate": 0.0,
+      "CondA_MergedSummary_residual_ratio": 0.0,
+      "CondB_RetainedHistory_tag_rate": 0.0312,
+      "CondB_RetainedHistory_residual_ratio": 0.0417
+    },
+    "exp4b_conflictqa": {
+      "baseline_preserve_rate": 50.0,
+      "subtractive_N16_preserve_rate": 100.0,
+      "subtractive_N16_abstain_rate": 0.0
+    },
+    "exp4c_multiturn_s1": {
+      "prompt_only_turn4_compliance": 85.9,
+      "subtractive_Ehard_N16_compliance": 100.0,
+      "subtractive_Ehard_N16_non_abstain": 100.0
+    }
+  }
+}

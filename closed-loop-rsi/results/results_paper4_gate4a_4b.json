@@ -1,0 +1,118 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "splits": {
+    "train": 60,
+    "gate": 20,
+    "blind": 40
+  },
+  "base": {
+    "gate_pct": 35.0,
+    "blind_pct": 42.5,
+    "ood_ppl": 11.0637
+  },
+  "arms": {
+    "arm1_unverified_collapse": {
+      "cycles": [
+        {
+          "cycle": 1,
+          "buf_size": 60,
+          "gate_pct": 40.0,
+          "ood_ppl": 11.2581,
+          "rolled_back": false
+        },
+        {
+          "cycle": 2,
+          "buf_size": 60,
+          "gate_pct": 35.0,
+          "ood_ppl": 12.0356,
+          "rolled_back": false
+        },
+        {
+          "cycle": 3,
+          "buf_size": 60,
+          "gate_pct": 40.0,
+          "ood_ppl": 12.09,
+          "rolled_back": false
+        }
+      ],
+      "total_verifier_calls": 0,
+      "final_blind_pct": 45.0,
+      "mcnemar_vs_base": {
+        "b_improved": 2,
+        "c_regressed": 1,
+        "exact_p": 1.0
+      },
+      "final_ood_ppl": 12.09,
+      "detach_max_logit_diff": 0.0
+    },
+    "arm2_openloop_star_N3": {
+      "cycles": [
+        {
+          "cycle": 1,
+          "buf_size": 27,
+          "gate_pct": 50.0,
+          "ood_ppl": 11.1027,
+          "rolled_back": false
+        },
+        {
+          "cycle": 2,
+          "buf_size": 31,
+          "gate_pct": 50.0,
+          "ood_ppl": 11.2229,
+          "rolled_back": false
+        },
+        {
+          "cycle": 3,
+          "buf_size": 34,
+          "gate_pct": 50.0,
+          "ood_ppl": 11.4168,
+          "rolled_back": false
+        }
+      ],
+      "total_verifier_calls": 373,
+      "final_blind_pct": 57.5,
+      "mcnemar_vs_base": {
+        "b_improved": 6,
+        "c_regressed": 0,
+        "exact_p": 0.03125
+      },
+      "final_ood_ppl": 11.4168,
+      "detach_max_logit_diff": 0.0
+    },
+    "arm4_closedloop_rsi_T3": {
+      "cycles": [
+        {
+          "cycle": 1,
+          "buf_size": 23,
+          "gate_pct": 55.0,
+          "ood_ppl": 11.1243,
+          "rolled_back": false
+        },
+        {
+          "cycle": 2,
+          "buf_size": 35,
+          "gate_pct": 60.0,
+          "ood_ppl": 11.2149,
+          "rolled_back": false
+        },
+        {
+          "cycle": 3,
+          "buf_size": 38,
+          "gate_pct": 60.0,
+          "ood_ppl": 11.2149,
+          "rolled_back": true
+        }
+      ],
+      "total_verifier_calls": 357,
+      "final_blind_pct": 57.5,
+      "mcnemar_vs_base": {
+        "b_improved": 6,
+        "c_regressed": 0,
+        "exact_p": 0.03125
+      },
+      "final_ood_ppl": 11.2149,
+      "detach_max_logit_diff": 0.0
+    }
+  },
+  "elapsed_s": 8543.0
+}

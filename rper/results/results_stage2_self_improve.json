@@ -1,0 +1,34 @@
+{
+  "experiment": "Stage2_Verified_STaR_Reversible_SelfDistill",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "n_verified_teacher_traces": 0,
+  "n_test_gsm8k": 50,
+  "elapsed_s": 1506.3,
+  "before_self_improve": {
+    "gsm8k": {
+      "n": 50,
+      "N1_greedy_acc": 0.0,
+      "N1_tag_rate": 0.0
+    },
+    "ood_wikitext2_ppl_512": 16.1388
+  },
+  "after_self_improve": {
+    "gsm8k": {
+      "n": 50,
+      "N1_greedy_acc": 0.0,
+      "N1_tag_rate": 0.0
+    },
+    "mcnemar_after_vs_before": {
+      "after_wins_b": 0,
+      "before_wins_c": 0,
+      "p_value_exact": 1.0
+    },
+    "ood_wikitext2_ppl_512": 16.1388,
+    "ood_ppl_delta": 0.0
+  },
+  "detached_revocation": {
+    "max_logit_diff": 0.0,
+    "ood_wikitext2_ppl_512": 16.1388,
+    "exact_ppl_diff": 0.0
+  }
+}

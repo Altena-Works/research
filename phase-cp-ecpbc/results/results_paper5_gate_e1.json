@@ -1,0 +1,237 @@
+{
+  "steps": 2000,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "param_counts": {
+    "byte": 6411200,
+    "bpe": 6403820,
+    "pixelomni": 6406424,
+    "ecpbc": 6672413
+  },
+  "aggregate_domains_3seed": {
+    "en": {
+      "byte_bpb": {
+        "mean": 2.7088,
+        "sd": 0.0108
+      },
+      "bpe_bpb": {
+        "mean": 2.5514,
+        "sd": 0.0576
+      },
+      "pixelomni_bpb": {
+        "mean": 4.0909,
+        "sd": 0.0106
+      },
+      "ecpbc_bpb": {
+        "mean": 2.584,
+        "sd": 0.0178
+      },
+      "ecpbc_bytes_per_concept": 5.0,
+      "bpe_bytes_per_tok": 2.14
+    },
+    "ja": {
+      "byte_bpb": {
+        "mean": 2.553,
+        "sd": 0.0436
+      },
+      "bpe_bpb": {
+        "mean": 1.7403,
+        "sd": 0.0602
+      },
+      "pixelomni_bpb": {
+        "mean": 4.1273,
+        "sd": 0.0407
+      },
+      "ecpbc_bpb": {
+        "mean": 2.2538,
+        "sd": 0.0344
+      },
+      "ecpbc_bytes_per_concept": 5.89,
+      "bpe_bytes_per_tok": 2.3
+    },
+    "code": {
+      "byte_bpb": {
+        "mean": 3.2065,
+        "sd": 0.0571
+      },
+      "bpe_bpb": {
+        "mean": 3.1645,
+        "sd": 0.0331
+      },
+      "pixelomni_bpb": {
+        "mean": 4.4078,
+        "sd": 0.012
+      },
+      "ecpbc_bpb": {
+        "mean": 3.2678,
+        "sd": 0.0054
+      },
+      "ecpbc_bytes_per_concept": 4.53,
+      "bpe_bytes_per_tok": 1.96
+    }
+  },
+  "aggregate_rper_1byte_shift_3seed": {
+    "pixelomni_rper_top1_recall_pct": {
+      "mean": 18.81,
+      "sd": 3.44
+    },
+    "ecpbc_rper_top1_recall_pct": {
+      "mean": 64.44,
+      "sd": 0.11
+    },
+    "pixelomni_key_cosine_sim": {
+      "mean": 0.65,
+      "sd": 0.01
+    },
+    "ecpbc_key_cosine_sim": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "ecpbc_boundary_resync_pct": {
+      "mean": 99.87,
+      "sd": 0.0
+    }
+  },
+  "mean_draft_match_rate": 0.3677,
+  "per_seed": [
+    {
+      "seed": 42,
+      "param_counts": {
+        "byte": 6411200,
+        "bpe": 6403820,
+        "pixelomni": 6406424,
+        "ecpbc": 6672413
+      },
+      "domains": {
+        "en": {
+          "byte_bpb": 2.7209,
+          "bpe_bpb": 2.5903,
+          "pixelomni_bpb": 4.1014,
+          "ecpbc_bpb": 2.5958,
+          "ecpbc_bytes_per_concept": 5.0,
+          "bpe_bytes_per_tok": 2.14
+        },
+        "ja": {
+          "byte_bpb": 2.5915,
+          "bpe_bpb": 1.6697,
+          "pixelomni_bpb": 4.1693,
+          "ecpbc_bpb": 2.2789,
+          "ecpbc_bytes_per_concept": 5.89,
+          "bpe_bytes_per_tok": 2.3
+        },
+        "code": {
+          "byte_bpb": 3.2841,
+          "bpe_bpb": 3.2001,
+          "pixelomni_bpb": 4.4165,
+          "ecpbc_bpb": 3.2697,
+          "ecpbc_bytes_per_concept": 4.53,
+          "bpe_bytes_per_tok": 1.96
+        }
+      },
+      "rper_1byte_shift": {
+        "pixelomni_boundary_resync_pct": 0.0,
+        "pixelomni_key_cosine_sim": 0.6378,
+        "pixelomni_rper_top1_recall_pct": 22.09,
+        "ecpbc_boundary_resync_pct": 99.87,
+        "ecpbc_key_cosine_sim": 0.9983,
+        "ecpbc_rper_top1_recall_pct": 64.49,
+        "ecpbc_utf8_corruptions": 0
+      },
+      "draft_match_rate": 0.3693
+    },
+    {
+      "seed": 123,
+      "param_counts": {
+        "byte": 6411200,
+        "bpe": 6403820,
+        "pixelomni": 6406424,
+        "ecpbc": 6672413
+      },
+      "domains": {
+        "en": {
+          "byte_bpb": 2.7109,
+          "bpe_bpb": 2.5939,
+          "pixelomni_bpb": 4.0763,
+          "ecpbc_bpb": 2.5588,
+          "ecpbc_bytes_per_concept": 5.0,
+          "bpe_bytes_per_tok": 2.14
+        },
+        "ja": {
+          "byte_bpb": 2.492,
+          "bpe_bpb": 1.7343,
+          "pixelomni_bpb": 4.0723,
+          "ecpbc_bpb": 2.2774,
+          "ecpbc_bytes_per_concept": 5.89,
+          "bpe_bytes_per_tok": 2.3
+        },
+        "code": {
+          "byte_bpb": 3.1874,
+          "bpe_bpb": 3.1729,
+          "pixelomni_bpb": 4.4161,
+          "ecpbc_bpb": 3.2733,
+          "ecpbc_bytes_per_concept": 4.53,
+          "bpe_bytes_per_tok": 1.96
+        }
+      },
+      "rper_1byte_shift": {
+        "pixelomni_boundary_resync_pct": 0.0,
+        "pixelomni_key_cosine_sim": 0.6501,
+        "pixelomni_rper_top1_recall_pct": 20.28,
+        "ecpbc_boundary_resync_pct": 99.87,
+        "ecpbc_key_cosine_sim": 0.9983,
+        "ecpbc_rper_top1_recall_pct": 64.54,
+        "ecpbc_utf8_corruptions": 0
+      },
+      "draft_match_rate": 0.3606
+    },
+    {
+      "seed": 2026,
+      "param_counts": {
+        "byte": 6411200,
+        "bpe": 6403820,
+        "pixelomni": 6406424,
+        "ecpbc": 6672413
+      },
+      "domains": {
+        "en": {
+          "byte_bpb": 2.6947,
+          "bpe_bpb": 2.4699,
+          "pixelomni_bpb": 4.0949,
+          "ecpbc_bpb": 2.5973,
+          "ecpbc_bytes_per_concept": 5.0,
+          "bpe_bytes_per_tok": 2.14
+        },
+        "ja": {
+          "byte_bpb": 2.5755,
+          "bpe_bpb": 1.8168,
+          "pixelomni_bpb": 4.1404,
+          "ecpbc_bpb": 2.2051,
+          "ecpbc_bytes_per_concept": 5.89,
+          "bpe_bytes_per_tok": 2.3
+        },
+        "code": {
+          "byte_bpb": 3.1481,
+          "bpe_bpb": 3.1204,
+          "pixelomni_bpb": 4.3909,
+          "ecpbc_bpb": 3.2604,
+          "ecpbc_bytes_per_concept": 4.53,
+          "bpe_bytes_per_tok": 1.96
+        }
+      },
+      "rper_1byte_shift": {
+        "pixelomni_boundary_resync_pct": 0.0,
+        "pixelomni_key_cosine_sim": 0.6723,
+        "pixelomni_rper_top1_recall_pct": 14.06,
+        "ecpbc_boundary_resync_pct": 99.87,
+        "ecpbc_key_cosine_sim": 0.9983,
+        "ecpbc_rper_top1_recall_pct": 64.29,
+        "ecpbc_utf8_corruptions": 0
+      },
+      "draft_match_rate": 0.3731
+    }
+  ],
+  "elapsed_s": 375.8
+}

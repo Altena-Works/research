@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "k_layers": 4,
+  "rank": 8,
+  "n_test_prompts": 30,
+  "base": {
+    "style1_concise_pct": 0.0,
+    "style2_numbered_pct": 20.0,
+    "ood_ppl": 11.0637,
+    "gsm8k_30": 13.3
+  },
+  "mod1_concise_active": {
+    "style1_concise_pct": 100.0,
+    "style2_numbered_pct": 0.0,
+    "ood_ppl": 18.9784,
+    "ppl_delta": 7.9147,
+    "gsm8k_30": 3.3
+  },
+  "mod2_numbered_value_revision": {
+    "style1_concise_pct": 0.0,
+    "style2_numbered_pct": 100.0,
+    "ood_ppl": 18.3144,
+    "ppl_delta": 7.2507,
+    "gsm8k_30": 20.0
+  },
+  "bit_exact_detach_max_logit_diff": 0.0,
+  "elapsed_s": 502.0
+}

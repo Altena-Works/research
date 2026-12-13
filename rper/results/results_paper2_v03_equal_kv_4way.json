@@ -1,0 +1,94 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "kv_budget_tokens_per_head": 1056,
+  "modes": {
+    "streaming": {
+      "sniah": {
+        "4096": {
+          "acc_pct": 0.0,
+          "peak_mb": 6264.8,
+          "tok_s": 5388.1
+        },
+        "8192": {
+          "acc_pct": 0.0,
+          "peak_mb": 6264.8,
+          "tok_s": 6980.9
+        },
+        "16384": {
+          "acc_pct": 0.0,
+          "peak_mb": 6264.8,
+          "tok_s": 8143.8
+        }
+      },
+      "ppl_T1536": 5.8483
+    },
+    "infllm_mean": {
+      "sniah": {
+        "4096": {
+          "acc_pct": 100.0,
+          "peak_mb": 6283.5,
+          "tok_s": 1865.8
+        },
+        "8192": {
+          "acc_pct": 100.0,
+          "peak_mb": 6290.5,
+          "tok_s": 2235.4
+        },
+        "16384": {
+          "acc_pct": 100.0,
+          "peak_mb": 6304.3,
+          "tok_s": 2416.8
+        }
+      },
+      "ppl_T1536": 5.9634
+    },
+    "quest_shared": {
+      "sniah": {
+        "4096": {
+          "acc_pct": 66.7,
+          "peak_mb": 6283.5,
+          "tok_s": 1813.3
+        },
+        "8192": {
+          "acc_pct": 33.3,
+          "peak_mb": 6290.5,
+          "tok_s": 2179.7
+        },
+        "16384": {
+          "acc_pct": 0.0,
+          "peak_mb": 6304.3,
+          "tok_s": 2421.9
+        }
+      },
+      "ppl_T1536": 5.9275
+    },
+    "rper_per_kvhead": {
+      "sniah": {
+        "4096": {
+          "acc_pct": 100.0,
+          "peak_mb": 6283.5,
+          "tok_s": 1789.7
+        },
+        "8192": {
+          "acc_pct": 100.0,
+          "peak_mb": 6290.5,
+          "tok_s": 2195.1
+        },
+        "16384": {
+          "acc_pct": 100.0,
+          "peak_mb": 6304.3,
+          "tok_s": 2413.7
+        }
+      },
+      "ppl_T1536": 5.9324
+    }
+  },
+  "rper_revocation_T4096": {
+    "n_trials": 6,
+    "active_A_pct": 100.0,
+    "revoked_A_leak_pct": 0.0,
+    "unrevoked_B_locality_pct": 100.0,
+    "restored_A_pct": 100.0
+  },
+  "elapsed_s": 324.1
+}

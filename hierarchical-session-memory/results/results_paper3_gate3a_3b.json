@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "gate3a_multi_session_disambiguation": {
+    "n_sessions": 25,
+    "total_tokens": 17173,
+    "n_queries": 12,
+    "window512_acc_pct": 0.0,
+    "flat_rper_k8_acc_pct": 0.0,
+    "photon_2d_union_k4_k4_acc_pct": 41.7
+  },
+  "gate3b_2bit_belief_revision": {
+    "n_trials": 6,
+    "S10_supersede_SQLite_pct": 100.0,
+    "S30_revert_PostgreSQL_pct": 16.7,
+    "false_positive_superseded_auto_rescue_pct": 100.0,
+    "hard_revoked_leakage_pct": 0.0
+  },
+  "elapsed_s": 251.9
+}

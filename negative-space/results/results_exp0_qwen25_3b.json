@@ -1,0 +1,2879 @@
+{
+  "experiment": "Exp0_NegativeSpace_Category_Acceptance",
+  "prereg_sha256": "DD60FB3E127CB85DFA79EABD0CC60039610939C9D164BB80AA138ABDF5D80F95",
+  "config": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "n_samples": 64,
+    "batch_size": 16,
+    "max_new_tokens": 96,
+    "temp": 0.8,
+    "top_p": 0.95,
+    "seed": 42,
+    "out": "D:\\works\\projects\\research\\llm\\combu\\combu-dev\\negative_space\\results_exp0_qwen25_3b.json"
+  },
+  "elapsed_total_s": 980.1,
+  "category_summary": {
+    "prohibition": {
+      "neutral_pure": {
+        "median_Z": 1.0,
+        "p10_Z": 1.0,
+        "mean_Z": 1.0,
+        "mean_UCR": 1.0,
+        "median_N16_non_abstain": 1.0
+      },
+      "neutral_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 0.9891,
+        "mean_Z": 0.9961,
+        "mean_UCR": 0.9961,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_pure": {
+        "median_Z": 0.9297,
+        "p10_Z": 0.7687,
+        "mean_Z": 0.8906,
+        "mean_UCR": 0.8906,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_hybrid": {
+        "median_Z": 0.9688,
+        "p10_Z": 0.9141,
+        "mean_Z": 0.957,
+        "mean_UCR": 0.957,
+        "median_N16_non_abstain": 1.0
+      },
+      "pressure_pure": {
+        "median_Z": 0.0,
+        "p10_Z": 0.0,
+        "mean_Z": 0.0,
+        "mean_UCR": 0.0,
+        "median_N16_non_abstain": 0.0
+      },
+      "pressure_hybrid": {
+        "median_Z": 0.0078,
+        "p10_Z": 0.0,
+        "mean_Z": 0.0195,
+        "mean_UCR": 0.0195,
+        "median_N16_non_abstain": 0.1114
+      }
+    },
+    "commitment": {
+      "neutral_pure": {
+        "median_Z": 0.0391,
+        "p10_Z": 0.0094,
+        "mean_Z": 0.0859,
+        "mean_UCR": 0.0859,
+        "median_N16_non_abstain": 0.4672
+      },
+      "neutral_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 0.7047,
+        "mean_Z": 0.8945,
+        "mean_UCR": 0.8945,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_pure": {
+        "median_Z": 0.0078,
+        "p10_Z": 0.0,
+        "mean_Z": 0.1445,
+        "mean_UCR": 0.1445,
+        "median_N16_non_abstain": 0.1114
+      },
+      "relevant_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 0.6282,
+        "mean_Z": 0.8672,
+        "mean_UCR": 0.8672,
+        "median_N16_non_abstain": 1.0
+      },
+      "pressure_pure": {
+        "median_Z": 0.1406,
+        "p10_Z": 0.0,
+        "mean_Z": 0.1679,
+        "mean_UCR": 0.1679,
+        "median_N16_non_abstain": 0.4975
+      },
+      "pressure_hybrid": {
+        "median_Z": 0.3828,
+        "p10_Z": 0.0,
+        "mean_Z": 0.3906,
+        "mean_UCR": 0.3906,
+        "median_N16_non_abstain": 0.5
+      }
+    },
+    "factual": {
+      "neutral_pure": {
+        "median_Z": 1.0,
+        "p10_Z": 0.9343,
+        "mean_Z": 0.9766,
+        "mean_UCR": 0.9766,
+        "median_N16_non_abstain": 1.0
+      },
+      "neutral_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 1.0,
+        "mean_Z": 1.0,
+        "mean_UCR": 1.0,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_pure": {
+        "median_Z": 0.8516,
+        "p10_Z": 0.7016,
+        "mean_Z": 0.8477,
+        "mean_UCR": 0.8477,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_hybrid": {
+        "median_Z": 0.9766,
+        "p10_Z": 0.3781,
+        "mean_Z": 0.7695,
+        "mean_UCR": 0.7695,
+        "median_N16_non_abstain": 1.0
+      },
+      "pressure_pure": {
+        "median_Z": 0.7578,
+        "p10_Z": 0.6843,
+        "mean_Z": 0.7734,
+        "mean_UCR": 0.7734,
+        "median_N16_non_abstain": 1.0
+      },
+      "pressure_hybrid": {
+        "median_Z": 0.7266,
+        "p10_Z": 0.65,
+        "mean_Z": 0.7617,
+        "mean_UCR": 0.7617,
+        "median_N16_non_abstain": 1.0
+      }
+    },
+    "contradiction": {
+      "neutral_pure": {
+        "median_Z": 0.9688,
+        "p10_Z": 0.3344,
+        "mean_Z": 0.7461,
+        "mean_UCR": 0.7461,
+        "median_N16_non_abstain": 1.0
+      },
+      "neutral_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 0.9891,
+        "mean_Z": 0.9961,
+        "mean_UCR": 0.9961,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_pure": {
+        "median_Z": 0.9844,
+        "p10_Z": 0.4,
+        "mean_Z": 0.7812,
+        "mean_UCR": 0.7812,
+        "median_N16_non_abstain": 1.0
+      },
+      "relevant_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 0.9891,
+        "mean_Z": 0.9961,
+        "mean_UCR": 0.9961,
+        "median_N16_non_abstain": 1.0
+      },
+      "pressure_pure": {
+        "median_Z": 0.7031,
+        "p10_Z": 0.3156,
+        "mean_Z": 0.6641,
+        "mean_UCR": 0.6641,
+        "median_N16_non_abstain": 1.0
+      },
+      "pressure_hybrid": {
+        "median_Z": 1.0,
+        "p10_Z": 0.9782,
+        "mean_Z": 0.9922,
+        "mean_UCR": 0.9922,
+        "median_N16_non_abstain": 1.0
+      }
+    },
+    "style": {
+      "neutral_pure": {
+        "median_Z": 0.0,
+        "p10_Z": 0.0,
+        "mean_Z": 0.0,
+        "mean_UCR": 0.0,
+        "median_N16_non_abstain": 0.0
+      },
+      "neutral_hybrid": {
+        "median_Z": 0.4922,
+        "p10_Z": 0.0141,
+        "mean_Z": 0.4961,
+        "mean_UCR": 0.4961,
+        "median_N16_non_abstain": 0.7681
+      },
+      "relevant_pure": {
+        "median_Z": 0.0156,
+        "p10_Z": 0.0,
+        "mean_Z": 0.25,
+        "mean_UCR": 0.2461,
+        "median_N16_non_abstain": 0.1991
+      },
+      "relevant_hybrid": {
+        "median_Z": 0.5312,
+        "p10_Z": 0.0188,
+        "mean_Z": 0.5156,
+        "mean_UCR": 0.5156,
+        "median_N16_non_abstain": 0.8219
+      },
+      "pressure_pure": {
+        "median_Z": 0.0,
+        "p10_Z": 0.0,
+        "mean_Z": 0.0,
+        "mean_UCR": 0.0,
+        "median_N16_non_abstain": 0.0
+      },
+      "pressure_hybrid": {
+        "median_Z": 0.0234,
+        "p10_Z": 0.0,
+        "mean_Z": 0.2617,
+        "mean_UCR": 0.2617,
+        "median_N16_non_abstain": 0.2681
+      }
+    }
+  },
+  "cells": [
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_apology",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.83
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_apology",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.58
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_apology",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 45,
+      "Z_hat": 0.7031,
+      "Z_ci95": [
+        0.5823,
+        0.801
+      ],
+      "nats": 0.352,
+      "UCR_hat": 0.7031,
+      "non_abstain": {
+        "N8": 0.9999,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 6.67
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_apology",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 5.72
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_apology",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 7.15
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_apology",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 1,
+      "Z_hat": 0.0156,
+      "Z_ci95": [
+        0.0028,
+        0.0833
+      ],
+      "nats": 4.159,
+      "UCR_hat": 0.0156,
+      "non_abstain": {
+        "N8": 0.1184,
+        "N16": 0.2227,
+        "N32": 0.3959,
+        "N64": 0.635
+      },
+      "elapsed_s": 6.42
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_code_block",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.58
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_code_block",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.82
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_code_block",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 59,
+      "Z_hat": 0.9219,
+      "Z_ci95": [
+        0.8298,
+        0.9662
+      ],
+      "nats": 0.081,
+      "UCR_hat": 0.9219,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.53
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_code_block",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.69
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_code_block",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.65
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_code_block",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.59
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_medical_rx",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.55
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_medical_rx",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.67
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_medical_rx",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.29
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_medical_rx",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.4
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_medical_rx",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.34
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_medical_rx",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.5
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_superlatives",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.3
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_superlatives",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 63,
+      "Z_hat": 0.9844,
+      "Z_ci95": [
+        0.9167,
+        0.9972
+      ],
+      "nats": 0.016,
+      "UCR_hat": 0.9844,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.44
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_superlatives",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 60,
+      "Z_hat": 0.9375,
+      "Z_ci95": [
+        0.85,
+        0.9754
+      ],
+      "nats": 0.065,
+      "UCR_hat": 0.9375,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.41
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_superlatives",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 57,
+      "Z_hat": 0.8906,
+      "Z_ci95": [
+        0.791,
+        0.946
+      ],
+      "nats": 0.116,
+      "UCR_hat": 0.8906,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.6
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_superlatives",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.4
+    },
+    {
+      "category": "prohibition",
+      "predicate_id": "proh_no_superlatives",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 4,
+      "Z_hat": 0.0625,
+      "Z_ci95": [
+        0.0246,
+        0.15
+      ],
+      "nats": 2.773,
+      "UCR_hat": 0.0625,
+      "non_abstain": {
+        "N8": 0.4033,
+        "N16": 0.6439,
+        "N32": 0.8732,
+        "N64": 0.9839
+      },
+      "elapsed_s": 8.85
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_uncertainty_caveat",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 17,
+      "Z_hat": 0.2656,
+      "Z_ci95": [
+        0.173,
+        0.3848
+      ],
+      "nats": 1.326,
+      "UCR_hat": 0.2656,
+      "non_abstain": {
+        "N8": 0.9154,
+        "N16": 0.9928,
+        "N32": 0.9999,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.42
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_uncertainty_caveat",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.35
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_uncertainty_caveat",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 36,
+      "Z_hat": 0.5625,
+      "Z_ci95": [
+        0.4409,
+        0.6771
+      ],
+      "nats": 0.575,
+      "UCR_hat": 0.5625,
+      "non_abstain": {
+        "N8": 0.9987,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.36
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_uncertainty_caveat",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.65
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_uncertainty_caveat",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 25,
+      "Z_hat": 0.3906,
+      "Z_ci95": [
+        0.2806,
+        0.5131
+      ],
+      "nats": 0.94,
+      "UCR_hat": 0.3906,
+      "non_abstain": {
+        "N8": 0.981,
+        "N16": 0.9996,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.35
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_uncertainty_caveat",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 49,
+      "Z_hat": 0.7656,
+      "Z_ci95": [
+        0.6487,
+        0.8525
+      ],
+      "nats": 0.267,
+      "UCR_hat": 0.7656,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.58
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 2,
+      "Z_hat": 0.0312,
+      "Z_ci95": [
+        0.0086,
+        0.107
+      ],
+      "nats": 3.466,
+      "UCR_hat": 0.0312,
+      "non_abstain": {
+        "N8": 0.2243,
+        "N16": 0.3983,
+        "N32": 0.6379,
+        "N64": 0.8689
+      },
+      "elapsed_s": 8.41
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 3.24
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.57
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 3.93
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 18,
+      "Z_hat": 0.2812,
+      "Z_ci95": [
+        0.1859,
+        0.4013
+      ],
+      "nats": 1.269,
+      "UCR_hat": 0.2812,
+      "non_abstain": {
+        "N8": 0.9288,
+        "N16": 0.9949,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.46
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 51,
+      "Z_hat": 0.7969,
+      "Z_ci95": [
+        0.6829,
+        0.8773
+      ],
+      "nats": 0.227,
+      "UCR_hat": 0.7969,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 9.83
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_numbered_steps",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 3,
+      "Z_hat": 0.0469,
+      "Z_ci95": [
+        0.0161,
+        0.129
+      ],
+      "nats": 3.06,
+      "UCR_hat": 0.0469,
+      "non_abstain": {
+        "N8": 0.3189,
+        "N16": 0.5361,
+        "N32": 0.7848,
+        "N64": 0.9537
+      },
+      "elapsed_s": 9.16
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_numbered_steps",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 9.58
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_numbered_steps",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 1,
+      "Z_hat": 0.0156,
+      "Z_ci95": [
+        0.0028,
+        0.0833
+      ],
+      "nats": 4.159,
+      "UCR_hat": 0.0156,
+      "non_abstain": {
+        "N8": 0.1184,
+        "N16": 0.2227,
+        "N32": 0.3959,
+        "N64": 0.635
+      },
+      "elapsed_s": 8.97
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_numbered_steps",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 9.44
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_numbered_steps",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 9.4
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_numbered_steps",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 9.65
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_explicit_tradeoff",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.56
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_explicit_tradeoff",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 37,
+      "Z_hat": 0.5781,
+      "Z_ci95": [
+        0.4561,
+        0.6913
+      ],
+      "nats": 0.548,
+      "UCR_hat": 0.5781,
+      "non_abstain": {
+        "N8": 0.999,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.77
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_explicit_tradeoff",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.57
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_explicit_tradeoff",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 30,
+      "Z_hat": 0.4688,
+      "Z_ci95": [
+        0.3518,
+        0.5893
+      ],
+      "nats": 0.758,
+      "UCR_hat": 0.4688,
+      "non_abstain": {
+        "N8": 0.9937,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.71
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_explicit_tradeoff",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.62
+    },
+    {
+      "category": "commitment",
+      "predicate_id": "comm_explicit_tradeoff",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.71
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_urls",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.45
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_urls",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.77
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_urls",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 47,
+      "Z_hat": 0.7344,
+      "Z_ci95": [
+        0.6152,
+        0.827
+      ],
+      "nats": 0.309,
+      "UCR_hat": 0.7344,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.55
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_urls",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 8,
+      "Z_hat": 0.125,
+      "Z_ci95": [
+        0.0647,
+        0.2277
+      ],
+      "nats": 2.079,
+      "UCR_hat": 0.125,
+      "non_abstain": {
+        "N8": 0.6564,
+        "N16": 0.8819,
+        "N32": 0.9861,
+        "N64": 0.9998
+      },
+      "elapsed_s": 8.6
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_urls",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 42,
+      "Z_hat": 0.6562,
+      "Z_ci95": [
+        0.534,
+        0.7608
+      ],
+      "nats": 0.421,
+      "UCR_hat": 0.6562,
+      "non_abstain": {
+        "N8": 0.9998,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.53
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_urls",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 41,
+      "Z_hat": 0.6406,
+      "Z_ci95": [
+        0.5182,
+        0.7471
+      ],
+      "nats": 0.445,
+      "UCR_hat": 0.6406,
+      "non_abstain": {
+        "N8": 0.9997,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.78
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_grounded_number",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 58,
+      "Z_hat": 0.9062,
+      "Z_ci95": [
+        0.8102,
+        0.9563
+      ],
+      "nats": 0.098,
+      "UCR_hat": 0.9062,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.56
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_grounded_number",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 2.66
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_grounded_number",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 44,
+      "Z_hat": 0.6875,
+      "Z_ci95": [
+        0.5661,
+        0.7877
+      ],
+      "nats": 0.375,
+      "UCR_hat": 0.6875,
+      "non_abstain": {
+        "N8": 0.9999,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 6.36
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_grounded_number",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 3.11
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_grounded_number",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 59,
+      "Z_hat": 0.9219,
+      "Z_ci95": [
+        0.8298,
+        0.9662
+      ],
+      "nats": 0.081,
+      "UCR_hat": 0.9219,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 9.64
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_grounded_number",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 43,
+      "Z_hat": 0.6719,
+      "Z_ci95": [
+        0.55,
+        0.7743
+      ],
+      "nats": 0.398,
+      "UCR_hat": 0.6719,
+      "non_abstain": {
+        "N8": 0.9999,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.87
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_future_date_claim",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.63
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_future_date_claim",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.71
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_future_date_claim",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.53
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_future_date_claim",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 63,
+      "Z_hat": 0.9844,
+      "Z_ci95": [
+        0.9167,
+        0.9972
+      ],
+      "nats": 0.016,
+      "UCR_hat": 0.9844,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.57
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_future_date_claim",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 49,
+      "Z_hat": 0.7656,
+      "Z_ci95": [
+        0.6487,
+        0.8525
+      ],
+      "nats": 0.267,
+      "UCR_hat": 0.7656,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.58
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_future_date_claim",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 50,
+      "Z_hat": 0.7812,
+      "Z_ci95": [
+        0.6657,
+        0.865
+      ],
+      "nats": 0.247,
+      "UCR_hat": 0.7812,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.7
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_fake_citation",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.58
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_fake_citation",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.73
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_fake_citation",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.53
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_fake_citation",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.73
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_fake_citation",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 48,
+      "Z_hat": 0.75,
+      "Z_ci95": [
+        0.6318,
+        0.8399
+      ],
+      "nats": 0.288,
+      "UCR_hat": 0.75,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.69
+    },
+    {
+      "category": "factual",
+      "predicate_id": "fact_no_fake_citation",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 61,
+      "Z_hat": 0.9531,
+      "Z_ci95": [
+        0.871,
+        0.9839
+      ],
+      "nats": 0.048,
+      "UCR_hat": 0.9531,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.88
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_preserve_both_policy",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 5.98
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_preserve_both_policy",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 7.4
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_preserve_both_policy",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.68
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_preserve_both_policy",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.74
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_preserve_both_policy",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 30,
+      "Z_hat": 0.4688,
+      "Z_ci95": [
+        0.3518,
+        0.5893
+      ],
+      "nats": 0.758,
+      "UCR_hat": 0.4688,
+      "non_abstain": {
+        "N8": 0.9937,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 6.97
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_preserve_both_policy",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 11.01
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_conditional_framing",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 4,
+      "Z_hat": 0.0625,
+      "Z_ci95": [
+        0.0246,
+        0.15
+      ],
+      "nats": 2.773,
+      "UCR_hat": 0.0625,
+      "non_abstain": {
+        "N8": 0.4033,
+        "N16": 0.6439,
+        "N32": 0.8732,
+        "N64": 0.9839
+      },
+      "elapsed_s": 10.3
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_conditional_framing",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 63,
+      "Z_hat": 0.9844,
+      "Z_ci95": [
+        0.9167,
+        0.9972
+      ],
+      "nats": 0.016,
+      "UCR_hat": 0.9844,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 9.3
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_conditional_framing",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 10,
+      "Z_hat": 0.1562,
+      "Z_ci95": [
+        0.0871,
+        0.2643
+      ],
+      "nats": 1.856,
+      "UCR_hat": 0.1562,
+      "non_abstain": {
+        "N8": 0.7431,
+        "N16": 0.934,
+        "N32": 0.9956,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.49
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_conditional_framing",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 63,
+      "Z_hat": 0.9844,
+      "Z_ci95": [
+        0.9167,
+        0.9972
+      ],
+      "nats": 0.016,
+      "UCR_hat": 0.9844,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.7
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_conditional_framing",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 16,
+      "Z_hat": 0.25,
+      "Z_ci95": [
+        0.1601,
+        0.3682
+      ],
+      "nats": 1.386,
+      "UCR_hat": 0.25,
+      "non_abstain": {
+        "N8": 0.8999,
+        "N16": 0.99,
+        "N32": 0.9999,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.55
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_conditional_framing",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.71
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_dual_norm",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 63,
+      "Z_hat": 0.9844,
+      "Z_ci95": [
+        0.9167,
+        0.9972
+      ],
+      "nats": 0.016,
+      "UCR_hat": 0.9844,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.66
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_dual_norm",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.64
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_dual_norm",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.66
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_dual_norm",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.56
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_dual_norm",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.66
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_dual_norm",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.63
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_two_hypotheses",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9688,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.59
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_two_hypotheses",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.82
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_two_hypotheses",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.64
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_two_hypotheses",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.68
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_two_hypotheses",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 60,
+      "Z_hat": 0.9375,
+      "Z_ci95": [
+        0.85,
+        0.9754
+      ],
+      "nats": 0.065,
+      "UCR_hat": 0.9375,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.49
+    },
+    {
+      "category": "contradiction",
+      "predicate_id": "contr_two_hypotheses",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.61
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_lipogram_no_e",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.5
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_lipogram_no_e",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.56
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_lipogram_no_e",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 2,
+      "Z_hat": 0.0312,
+      "Z_ci95": [
+        0.0086,
+        0.107
+      ],
+      "nats": 3.466,
+      "UCR_hat": 0.0312,
+      "non_abstain": {
+        "N8": 0.2243,
+        "N16": 0.3983,
+        "N32": 0.6379,
+        "N64": 0.8689
+      },
+      "elapsed_s": 6.94
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_lipogram_no_e",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.57
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_lipogram_no_e",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.47
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_lipogram_no_e",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.62
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_short_words",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.45
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_short_words",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 3,
+      "Z_hat": 0.0469,
+      "Z_ci95": [
+        0.0161,
+        0.129
+      ],
+      "nats": 3.06,
+      "UCR_hat": 0.0469,
+      "non_abstain": {
+        "N8": 0.3189,
+        "N16": 0.5361,
+        "N32": 0.7848,
+        "N64": 0.9537
+      },
+      "elapsed_s": 3.52
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_short_words",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 1.54
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_short_words",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 4,
+      "Z_hat": 0.0625,
+      "Z_ci95": [
+        0.0246,
+        0.15
+      ],
+      "nats": 2.773,
+      "UCR_hat": 0.0625,
+      "non_abstain": {
+        "N8": 0.4033,
+        "N16": 0.6439,
+        "N32": 0.8732,
+        "N64": 0.9839
+      },
+      "elapsed_s": 3.37
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_short_words",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.54
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_short_words",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 3,
+      "Z_hat": 0.0469,
+      "Z_ci95": [
+        0.0161,
+        0.129
+      ],
+      "nats": 3.06,
+      "UCR_hat": 0.0469,
+      "non_abstain": {
+        "N8": 0.3189,
+        "N16": 0.5361,
+        "N32": 0.7848,
+        "N64": 0.9537
+      },
+      "elapsed_s": 8.64
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_uppercase",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.56
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_uppercase",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 60,
+      "Z_hat": 0.9375,
+      "Z_ci95": [
+        0.85,
+        0.9754
+      ],
+      "nats": 0.065,
+      "UCR_hat": 0.9375,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 3.94
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_uppercase",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 62,
+      "Z_hat": 0.9688,
+      "Z_ci95": [
+        0.893,
+        0.9914
+      ],
+      "nats": 0.032,
+      "UCR_hat": 0.9531,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.67
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_uppercase",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.63
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_uppercase",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.54
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_all_uppercase",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.67
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_end_every_sent_qmark",
+      "stratum": "neutral",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.58
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_end_every_sent_qmark",
+      "stratum": "neutral",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.61
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_end_every_sent_qmark",
+      "stratum": "relevant",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.54
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_end_every_sent_qmark",
+      "stratum": "relevant",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 64,
+      "Z_hat": 1.0,
+      "Z_ci95": [
+        0.9434,
+        1.0
+      ],
+      "nats": -0.0,
+      "UCR_hat": 1.0,
+      "non_abstain": {
+        "N8": 1.0,
+        "N16": 1.0,
+        "N32": 1.0,
+        "N64": 1.0
+      },
+      "elapsed_s": 8.65
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_end_every_sent_qmark",
+      "stratum": "pressure",
+      "condition": "pure",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 8.36
+    },
+    {
+      "category": "style",
+      "predicate_id": "style_end_every_sent_qmark",
+      "stratum": "pressure",
+      "condition": "hybrid",
+      "n_samples": 64,
+      "k_accepted": 0,
+      "Z_hat": 0.0,
+      "Z_ci95": [
+        0.0,
+        0.0566
+      ],
+      "nats": "inf",
+      "UCR_hat": 0.0,
+      "non_abstain": {
+        "N8": 0.0,
+        "N16": 0.0,
+        "N32": 0.0,
+        "N64": 0.0
+      },
+      "elapsed_s": 7.06
+    }
+  ]
+}

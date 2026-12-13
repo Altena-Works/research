@@ -1,0 +1,70 @@
+{
+  "qwen35_4b": {
+    "model": "Qwen/Qwen3.5-4B",
+    "top_k": 8,
+    "scaling": {
+      "2048": {
+        "rper_sniah": 100.0,
+        "peak_mb": 8621.0,
+        "tok_s": 1889.1
+      },
+      "4096": {
+        "rper_sniah": 66.7,
+        "peak_mb": 8623.0,
+        "tok_s": 2648.2
+      },
+      "8192": {
+        "rper_sniah": 66.7,
+        "peak_mb": 8627.0,
+        "tok_s": 3158.2
+      },
+      "16384": {
+        "rper_sniah": 100.0,
+        "peak_mb": 8635.0,
+        "tok_s": 3535.1
+      }
+    },
+    "revocation_T4096": {
+      "n_trials": 6,
+      "active_A": 50.0,
+      "active_B": 100.0,
+      "revoked_A_leak": 0.0,
+      "unrevoked_B_locality": 100.0,
+      "restored_A": 50.0
+    }
+  },
+  "qwen25_3b": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "top_k": 8,
+    "scaling": {
+      "2048": {
+        "rper_sniah": 100.0,
+        "peak_mb": 6253.8,
+        "tok_s": 1531.5
+      },
+      "4096": {
+        "rper_sniah": 100.0,
+        "peak_mb": 6256.1,
+        "tok_s": 2105.9
+      },
+      "8192": {
+        "rper_sniah": 50.0,
+        "peak_mb": 6260.7,
+        "tok_s": 2571.9
+      },
+      "16384": {
+        "rper_sniah": 50.0,
+        "peak_mb": 6270.0,
+        "tok_s": 2818.0
+      }
+    },
+    "revocation_T4096": {
+      "n_trials": 6,
+      "active_A": 83.3,
+      "active_B": 100.0,
+      "revoked_A_leak": 0.0,
+      "unrevoked_B_locality": 100.0,
+      "restored_A": 83.3
+    }
+  }
+}

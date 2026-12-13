@@ -1,0 +1,225 @@
+{
+  "qwen35_0.8b": {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "n_wrapped_layers": 6,
+    "is_gated": true,
+    "ppl": {
+      "T512_w512": 23.5743,
+      "T512_rper": 23.5743,
+      "T512_delta": 0.0,
+      "T1536_w512": 26.4019,
+      "T1536_rper": 21.2976,
+      "T1536_full": 20.0072,
+      "T1536_delta_vs_w512": -5.1044
+    },
+    "scaling": {
+      "2048": {
+        "T": 2048,
+        "rper_sniah": 0.5,
+        "rper_peak_mb": 1967.7,
+        "rper_tok_s": 3651.3,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 1974.4,
+        "full_attn_tok_s": 4318.4,
+        "full_attn_sniah_sample": 0.0
+      },
+      "4096": {
+        "T": 4096,
+        "rper_sniah": 1.0,
+        "rper_peak_mb": 1968.4,
+        "rper_tok_s": 5198.3,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 1997.9,
+        "full_attn_tok_s": 6389.4,
+        "full_attn_sniah_sample": 1.0
+      },
+      "8192": {
+        "T": 8192,
+        "rper_sniah": 1.0,
+        "rper_peak_mb": 1969.9,
+        "rper_tok_s": 6316.5,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 2044.9,
+        "full_attn_tok_s": 7589.5,
+        "full_attn_sniah_sample": 1.0
+      },
+      "16384": {
+        "T": 16384,
+        "rper_sniah": 1.0,
+        "rper_peak_mb": 1972.9,
+        "rper_tok_s": 6937.2,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 2140.9,
+        "full_attn_tok_s": 8829.8,
+        "full_attn_sniah_sample": 1.0
+      },
+      "32768": {
+        "T": 32768,
+        "rper_sniah": 1.0,
+        "rper_peak_mb": 1978.9,
+        "rper_tok_s": 7338.7,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 2406.6,
+        "full_attn_tok_s": 8602.0,
+        "full_attn_sniah_sample": 1.0
+      },
+      "65536": {
+        "T": 65536,
+        "rper_sniah": 0.75,
+        "rper_peak_mb": 1990.9,
+        "rper_tok_s": 7062.3,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 3094.6,
+        "full_attn_tok_s": 6990.4,
+        "full_attn_sniah_sample": 1.0
+      }
+    },
+    "revocation_T4096": {
+      "active_A": 0.0,
+      "active_B": 0.0,
+      "revoked_A_leak": 0.0,
+      "unrevoked_B_locality": 0.0,
+      "restored_A": 0.0
+    }
+  },
+  "qwen25_3b_pure_transformer": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "n_wrapped_layers": 36,
+    "is_gated": false,
+    "ppl": {
+      "T512_w512": 11.1793,
+      "T512_rper": 11.1793,
+      "T512_delta": 0.0,
+      "T1536_w512": 41.2128,
+      "T1536_rper": 10.0015,
+      "T1536_full": 9.5621,
+      "T1536_delta_vs_w512": -31.2114
+    },
+    "scaling": {
+      "2048": {
+        "T": 2048,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 6250.0,
+        "rper_tok_s": 1910.5,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 6265.7,
+        "full_attn_tok_s": 5499.1,
+        "full_attn_sniah_sample": 1.0
+      },
+      "4096": {
+        "T": 4096,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 6252.2,
+        "rper_tok_s": 2481.5,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 6338.2,
+        "full_attn_tok_s": 6560.8,
+        "full_attn_sniah_sample": 1.0
+      },
+      "8192": {
+        "T": 8192,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 6256.7,
+        "rper_tok_s": 3002.7,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 6483.2,
+        "full_attn_tok_s": 6683.5,
+        "full_attn_sniah_sample": 1.0
+      },
+      "16384": {
+        "T": 16384,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 6265.7,
+        "rper_tok_s": 3221.2,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 6782.1,
+        "full_attn_tok_s": 5694.0,
+        "full_attn_sniah_sample": 0.0
+      }
+    },
+    "revocation_T4096": {
+      "active_A": 0.5,
+      "active_B": 0.25,
+      "revoked_A_leak": 0.0,
+      "unrevoked_B_locality": 0.25,
+      "restored_A": 0.5
+    }
+  },
+  "qwen35_4b": {
+    "model": "Qwen/Qwen3.5-4B",
+    "n_wrapped_layers": 8,
+    "is_gated": true,
+    "ppl": {
+      "T512_w512": 12.3743,
+      "T512_rper": 12.3743,
+      "T512_delta": 0.0,
+      "T1536_w512": 14.5805,
+      "T1536_rper": 12.278,
+      "T1536_full": 11.7387,
+      "T1536_delta_vs_w512": -2.3025
+    },
+    "scaling": {
+      "2048": {
+        "T": 2048,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 8617.9,
+        "rper_tok_s": 2236.0,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 8633.9,
+        "full_attn_tok_s": 2887.2,
+        "full_attn_sniah_sample": 0.0
+      },
+      "4096": {
+        "T": 4096,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 8619.9,
+        "rper_tok_s": 2969.1,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 8697.9,
+        "full_attn_tok_s": 3645.3,
+        "full_attn_sniah_sample": 0.0
+      },
+      "8192": {
+        "T": 8192,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 8623.9,
+        "rper_tok_s": 3523.7,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 8825.9,
+        "full_attn_tok_s": 4098.9,
+        "full_attn_sniah_sample": 0.0
+      },
+      "16384": {
+        "T": 16384,
+        "rper_sniah": 0.0,
+        "rper_peak_mb": 8631.9,
+        "rper_tok_s": 3841.4,
+        "w512_sniah_sample": 0.0,
+        "full_attn_oom": false,
+        "full_attn_peak_mb": 9144.5,
+        "full_attn_tok_s": 4094.5,
+        "full_attn_sniah_sample": 0.0
+      }
+    },
+    "revocation_T4096": {
+      "active_A": 0.0,
+      "active_B": 0.0,
+      "revoked_A_leak": 0.0,
+      "unrevoked_B_locality": 0.0,
+      "restored_A": 0.0
+    }
+  }
+}

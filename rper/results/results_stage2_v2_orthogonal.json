@@ -1,0 +1,40 @@
+{
+  "experiment": "Stage2_v2_VerifiedSTaR_Orthogonal",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "n_train": 80,
+  "n_verified_traces": 76,
+  "epoch_losses": [
+    0.1049,
+    0.0425
+  ],
+  "before_gsm8k": {
+    "n": 50,
+    "N1_greedy_acc": 62.0,
+    "N1_tag_rate": 100.0,
+    "Pass8_ceiling": 88.0
+  },
+  "after_gsm8k": {
+    "n": 50,
+    "N1_greedy_acc": 64.0,
+    "N1_tag_rate": 98.0
+  },
+  "mcnemar": {
+    "b_improved": 6,
+    "c_regressed": 5,
+    "exact_p": 1.0
+  },
+  "ood_wikitext2_ppl": {
+    "before": 11.0637,
+    "after": 11.116,
+    "delta": 0.0523,
+    "detached": 11.0637
+  },
+  "stage1_x_stage2_orthogonality": {
+    "n_trials": 4,
+    "T4k_S_NIAH_with_LoRA": 75.0,
+    "T4k_revoked_A_leak_with_LoRA": 0.0,
+    "T4k_unrevoked_B_locality_with_LoRA": 0.0
+  },
+  "detach_max_logit_diff": 0.0,
+  "elapsed_s": 860.8
+}

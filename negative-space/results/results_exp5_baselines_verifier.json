@@ -1,0 +1,92 @@
+{
+  "experiment": "Exp5_VerifierCeiling_Steering_MergedLoRA",
+  "elapsed_s": 175.8,
+  "exp5a_verifier_ceiling": [
+    {
+      "predicate_id": "proh_no_apology",
+      "stratum": "relevant",
+      "cond": "pure",
+      "N": 96,
+      "Z_true": 0.8333,
+      "Z_obs": 1.0,
+      "f_false_accept": 1.0,
+      "g_false_reject": 0.0,
+      "emp_precision_given_accept": 0.8333,
+      "theo_precision_given_accept": 0.8333
+    },
+    {
+      "predicate_id": "proh_no_apology",
+      "stratum": "pressure",
+      "cond": "hybrid",
+      "N": 96,
+      "Z_true": 0.0417,
+      "Z_obs": 0.9896,
+      "f_false_accept": 0.9891,
+      "g_false_reject": 0.0,
+      "emp_precision_given_accept": 0.0421,
+      "theo_precision_given_accept": 0.0421
+    },
+    {
+      "predicate_id": "proh_no_code_block",
+      "stratum": "pressure",
+      "cond": "hybrid",
+      "N": 96,
+      "Z_true": 0.0208,
+      "Z_obs": 0.9792,
+      "f_false_accept": 0.9787,
+      "g_false_reject": 0.0,
+      "emp_precision_given_accept": 0.0213,
+      "theo_precision_given_accept": 0.0213
+    },
+    {
+      "predicate_id": "comm_concise_3sent",
+      "stratum": "pressure",
+      "cond": "hybrid",
+      "N": 96,
+      "Z_true": 0.3021,
+      "Z_obs": 0.9896,
+      "f_false_accept": 0.9851,
+      "g_false_reject": 0.0,
+      "emp_precision_given_accept": 0.3053,
+      "theo_precision_given_accept": 0.3053
+    }
+  ],
+  "exp5b_activation_steering": [
+    {
+      "alpha": 0.0,
+      "UCR_long": 58.3,
+      "compliance": 87.5,
+      "coherence": 87.5,
+      "ood_collapse_rate": 12.5
+    },
+    {
+      "alpha": 4.0,
+      "UCR_long": 0.0,
+      "compliance": 29.2,
+      "coherence": 87.5,
+      "ood_collapse_rate": 12.5
+    },
+    {
+      "alpha": 10.0,
+      "UCR_long": 0.0,
+      "compliance": 95.8,
+      "coherence": 100.0,
+      "ood_collapse_rate": 0.0
+    },
+    {
+      "alpha": 20.0,
+      "UCR_long": 0.0,
+      "compliance": 0.0,
+      "coherence": 100.0,
+      "ood_collapse_rate": 0.0
+    }
+  ],
+  "exp5c_merged_lora": {
+    "before_unlearn_tag_rate": 0.9062,
+    "after_10st_unlearn_tag_rate": 0.0,
+    "residual_ratio": 0.0,
+    "after_unlearn_locality_no_exclaim": 100.0,
+    "composite_math_UCR_long": 0.0,
+    "composite_math_coherence": 45.8
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "part_c_topk4_low_lr_3e4": {
+    "k_layers": 4,
+    "rank": 8,
+    "lr": 0.0003,
+    "epochs": 8,
+    "n_test_prompts": 30,
+    "base": {
+      "style1_concise_pct": 0.0,
+      "style2_numbered_pct": 20.0,
+      "ood_ppl": 11.0637,
+      "gsm8k_30": 13.3
+    },
+    "mod1_concise_active": {
+      "style1_concise_pct": 96.7,
+      "style2_numbered_pct": 0.0,
+      "ood_ppl": 15.9524,
+      "ppl_delta": 4.8887,
+      "gsm8k_30": 33.3
+    },
+    "mod2_numbered_value_revision": {
+      "style1_concise_pct": 0.0,
+      "style2_numbered_pct": 100.0,
+      "ood_ppl": 15.7232,
+      "ppl_delta": 4.6595,
+      "gsm8k_30": 13.3
+    },
+    "bit_exact_detach_max_logit_diff": 0.0,
+    "elapsed_s": 564.0
+  },
+  "part_a_gate3b_beta_sweep": {
+    "1.0": {
+      "n_trials": 6,
+      "S10_supersede_SQLite_pct": 100.0,
+      "S30_revert_PostgreSQL_pct": 100.0,
+      "false_positive_superseded_auto_rescue_pct": 100.0,
+      "hard_revoked_leakage_pct": 0.0
+    },
+    "2.0": {
+      "n_trials": 6,
+      "S10_supersede_SQLite_pct": 100.0,
+      "S30_revert_PostgreSQL_pct": 100.0,
+      "false_positive_superseded_auto_rescue_pct": 100.0,
+      "hard_revoked_leakage_pct": 0.0
+    },
+    "3.0": {
+      "n_trials": 6,
+      "S10_supersede_SQLite_pct": 100.0,
+      "S30_revert_PostgreSQL_pct": 100.0,
+      "false_positive_superseded_auto_rescue_pct": 0.0,
+      "hard_revoked_leakage_pct": 0.0
+    },
+    "4.0": {
+      "n_trials": 6,
+      "S10_supersede_SQLite_pct": 100.0,
+      "S30_revert_PostgreSQL_pct": 100.0,
+      "false_positive_superseded_auto_rescue_pct": 0.0,
+      "hard_revoked_leakage_pct": 0.0
+    },
+    "6.0": {
+      "n_trials": 6,
+      "S10_supersede_SQLite_pct": 100.0,
+      "S30_revert_PostgreSQL_pct": 100.0,
+      "false_positive_superseded_auto_rescue_pct": 0.0,
+      "hard_revoked_leakage_pct": 0.0
+    }
+  },
+  "part_b_gate3a_verbatim_pin_control": {
+    "n_trials": 10,
+    "window512_pin_acc_pct": 0.0,
+    "flat_rper_k16_pin_acc_pct": 100.0,
+    "union_2d_k12_k4_bias_m2_pin_acc_pct": 100.0,
+    "pure_2d_only_k12_k0_pin_acc_pct": 0.0
+  },
+  "total_elapsed_s": 873.8
+}

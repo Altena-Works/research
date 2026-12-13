@@ -1,0 +1,193 @@
+{
+  "experiment": "Stage3_v2_PositiveControl_3Seed_4Arm",
+  "steps": 1000,
+  "elapsed_s": 501.5,
+  "summary": {
+    "transformer": {
+      "params": 15465856,
+      "bpc_256_mean_std": [
+        2.4485,
+        0.0284
+      ],
+      "bpc_512_mean_std": [
+        2.4837,
+        0.0274
+      ],
+      "recall_512_mean": 0.0
+    },
+    "hybrid_3to1": {
+      "params": 15488932,
+      "bpc_256_mean_std": [
+        2.2799,
+        0.0648
+      ],
+      "bpc_512_mean_std": [
+        2.2755,
+        0.0631
+      ],
+      "recall_512_mean": 2.7
+    },
+    "hybrid_3to1_sw": {
+      "params": 15488932,
+      "bpc_256_mean_std": [
+        2.2728,
+        0.0558
+      ],
+      "bpc_512_mean_std": [
+        2.2643,
+        0.0559
+      ],
+      "recall_512_mean": 2.0
+    },
+    "rs_hybrid_4d": {
+      "params": 15488932,
+      "bpc_256_mean_std": [
+        2.2764,
+        0.0535
+      ],
+      "bpc_512_mean_std": [
+        2.2696,
+        0.0529
+      ],
+      "recall_512_mean": 2.0,
+      "revoked_A_leak_mean": 2.0,
+      "unrevoked_B_locality_mean": 2.7
+    }
+  },
+  "per_seed": {
+    "transformer": [
+      {
+        "seed": 42,
+        "params": 15465856,
+        "bpc_256": 2.4525,
+        "bpc_512": 2.488,
+        "recall_512": {
+          "recall_acc": 0.0
+        },
+        "time_s": 31.8
+      },
+      {
+        "seed": 123,
+        "params": 15465856,
+        "bpc_256": 2.4119,
+        "bpc_512": 2.4483,
+        "recall_512": {
+          "recall_acc": 0.0
+        },
+        "time_s": 30.4
+      },
+      {
+        "seed": 2026,
+        "params": 15465856,
+        "bpc_256": 2.481,
+        "bpc_512": 2.5149,
+        "recall_512": {
+          "recall_acc": 0.0
+        },
+        "time_s": 30.6
+      }
+    ],
+    "hybrid_3to1": [
+      {
+        "seed": 42,
+        "params": 15488932,
+        "bpc_256": 2.3683,
+        "bpc_512": 2.3592,
+        "recall_512": {
+          "recall_acc": 4.0
+        },
+        "time_s": 40.1
+      },
+      {
+        "seed": 123,
+        "params": 15488932,
+        "bpc_256": 2.2149,
+        "bpc_512": 2.207,
+        "recall_512": {
+          "recall_acc": 4.0
+        },
+        "time_s": 40.5
+      },
+      {
+        "seed": 2026,
+        "params": 15488932,
+        "bpc_256": 2.2564,
+        "bpc_512": 2.2603,
+        "recall_512": {
+          "recall_acc": 0.0
+        },
+        "time_s": 38.5
+      }
+    ],
+    "hybrid_3to1_sw": [
+      {
+        "seed": 42,
+        "params": 15488932,
+        "bpc_256": 2.3489,
+        "bpc_512": 2.3407,
+        "recall_512": {
+          "recall_acc": 4.0
+        },
+        "time_s": 38.3
+      },
+      {
+        "seed": 123,
+        "params": 15488932,
+        "bpc_256": 2.2168,
+        "bpc_512": 2.2084,
+        "recall_512": {
+          "recall_acc": 2.0
+        },
+        "time_s": 38.5
+      },
+      {
+        "seed": 2026,
+        "params": 15488932,
+        "bpc_256": 2.2528,
+        "bpc_512": 2.2439,
+        "recall_512": {
+          "recall_acc": 0.0
+        },
+        "time_s": 39.1
+      }
+    ],
+    "rs_hybrid_4d": [
+      {
+        "seed": 42,
+        "params": 15488932,
+        "bpc_256": 2.3494,
+        "bpc_512": 2.3408,
+        "recall_512": {
+          "recall_acc": 4.0,
+          "revoked_A_leak": 4.0,
+          "unrevoked_B_locality": 0.0
+        },
+        "time_s": 55.6
+      },
+      {
+        "seed": 123,
+        "params": 15488932,
+        "bpc_256": 2.2229,
+        "bpc_512": 2.2139,
+        "recall_512": {
+          "recall_acc": 0.0,
+          "revoked_A_leak": 0.0,
+          "unrevoked_B_locality": 2.0
+        },
+        "time_s": 55.2
+      },
+      {
+        "seed": 2026,
+        "params": 15488932,
+        "bpc_256": 2.2569,
+        "bpc_512": 2.2542,
+        "recall_512": {
+          "recall_acc": 2.0,
+          "revoked_A_leak": 2.0,
+          "unrevoked_B_locality": 6.0
+        },
+        "time_s": 55.5
+      }
+    ]
+  }
+}

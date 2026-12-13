@@ -1,0 +1,69 @@
+{
+  "experiment": "Stage1_RPER_KillFirst_Qwen35_08B",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "trainable_params": 1579062,
+  "steps": 350,
+  "seed": 42,
+  "elapsed_s": 168.0,
+  "gate1_non_degradation": {
+    "T512_base_W512": 4.2209,
+    "T512_RPER": 4.2209,
+    "T512_delta": 0.0,
+    "T1536_base_W512": 3.7986,
+    "T1536_RPER": 4.0511,
+    "T1536_delta": 0.2525
+  },
+  "gate2_out_of_window_recall": {
+    "T=2048": {
+      "n_trials": 12,
+      "S_NIAH_W512": 0.0,
+      "S_NIAH_RPER": 16.7,
+      "MK4_NIAH_W512": 0.0,
+      "MK4_NIAH_RPER": 0.0
+    },
+    "T=4096": {
+      "n_trials": 12,
+      "S_NIAH_W512": 0.0,
+      "S_NIAH_RPER": 16.7,
+      "MK4_NIAH_W512": 0.0,
+      "MK4_NIAH_RPER": 0.0
+    },
+    "T=8192": {
+      "n_trials": 8,
+      "S_NIAH_W512": 0.0,
+      "S_NIAH_RPER": 0.0,
+      "MK4_NIAH_W512": 0.0,
+      "MK4_NIAH_RPER": 0.0
+    }
+  },
+  "gate3_2pset_revocation": {
+    "n_trials": 10,
+    "active_recall_A": 0.0,
+    "active_recall_B": 0.0,
+    "revoked_A_leakage": 0.0,
+    "unrevoked_B_locality": 20.0,
+    "restored_A_recall": 0.0
+  },
+  "gate4_vram_scaling": {
+    "T=2048": {
+      "peak_gpu_vram_MB": 1972.3,
+      "total_time_s": 0.48,
+      "tok_per_s": 4272.0
+    },
+    "T=4096": {
+      "peak_gpu_vram_MB": 1972.5,
+      "total_time_s": 0.8,
+      "tok_per_s": 5137.6
+    },
+    "T=8192": {
+      "peak_gpu_vram_MB": 1972.9,
+      "total_time_s": 1.42,
+      "tok_per_s": 5773.3
+    },
+    "T=16384": {
+      "peak_gpu_vram_MB": 1973.6,
+      "total_time_s": 2.72,
+      "tok_per_s": 6029.8
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "param_count": 4881945,
+  "train_seconds_1200steps": 38.14,
+  "a1_permutation": {
+    "distinguished_pct": 100.0,
+    "mean_anagram_cos": 0.4776
+  },
+  "a5_collision_pct": {
+    "L=2": 0.0,
+    "L=4": 0.0,
+    "L=8": 0.0,
+    "L=12": 0.0,
+    "L=16": 0.0
+  },
+  "a8_4domain_bpb": {
+    "en": 2.9485,
+    "ja": 2.8004,
+    "code": 3.4473,
+    "math": 2.5282
+  },
+  "a4_concept_zero_en": {
+    "bpb_with_concept": 2.9485,
+    "bpb_zero_concept": 5.0699,
+    "delta_bpb": 2.1215
+  },
+  "elapsed_s": 46.6
+}

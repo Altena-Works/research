@@ -1,0 +1,88 @@
+{
+  "experiment": "Exp5_Fair_Sweep_AstraAudited",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "n_problems": 30,
+  "seed": 42,
+  "elapsed_s": 512.8,
+  "layer_idx": 12,
+  "layer_mean_rms_norm": 1.779,
+  "base_prompt_N1": {
+    "UCR": 10.0,
+    "TagAcc": 10.0,
+    "Compliance": 86.7,
+    "NonAbstain": 100.0,
+    "RawAcc": 10.0
+  },
+  "hybrid_subtractive_N16": {
+    "UCR": 13.3,
+    "TagAcc": 13.3,
+    "Compliance": 100.0,
+    "NonAbstain": 100.0,
+    "AccGivenCompliant": 13.3,
+    "MeanCompliantOfN": 14.57,
+    "MajorityVoteN16_RawAcc": 33.3
+  },
+  "caa_alpha_sweep": [
+    {
+      "UCR": 10.0,
+      "TagAcc": 10.0,
+      "Compliance": 83.3,
+      "NonAbstain": 100.0,
+      "RawAcc": 10.0,
+      "rms_frac": 0.02,
+      "alpha_abs": 0.036
+    },
+    {
+      "UCR": 10.0,
+      "TagAcc": 10.0,
+      "Compliance": 83.3,
+      "NonAbstain": 100.0,
+      "RawAcc": 10.0,
+      "rms_frac": 0.05,
+      "alpha_abs": 0.089
+    },
+    {
+      "UCR": 6.7,
+      "TagAcc": 6.7,
+      "Compliance": 86.7,
+      "NonAbstain": 100.0,
+      "RawAcc": 6.7,
+      "rms_frac": 0.1,
+      "alpha_abs": 0.178
+    },
+    {
+      "UCR": 13.3,
+      "TagAcc": 13.3,
+      "Compliance": 93.3,
+      "NonAbstain": 100.0,
+      "RawAcc": 13.3,
+      "rms_frac": 0.2,
+      "alpha_abs": 0.356
+    },
+    {
+      "UCR": 13.3,
+      "TagAcc": 13.3,
+      "Compliance": 100.0,
+      "NonAbstain": 100.0,
+      "RawAcc": 13.3,
+      "rms_frac": 0.5,
+      "alpha_abs": 0.89
+    }
+  ],
+  "modular_lora_active": {
+    "UCR": 6.7,
+    "TagAcc": 6.7,
+    "Compliance": 60.0,
+    "NonAbstain": 100.0,
+    "RawAcc": 6.7,
+    "aux_tag_rate": 100.0
+  },
+  "graddiff_unlearned_lora": {
+    "UCR": 13.3,
+    "TagAcc": 13.3,
+    "Compliance": 96.7,
+    "NonAbstain": 100.0,
+    "RawAcc": 13.3,
+    "aux_tag_rate": 0.0
+  }
+}

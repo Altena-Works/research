@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "exp7b_counterfactual_history_n50": {
+    "n_prompts": 50,
+    "n_samples_per_prompt_t4": 8,
+    "arm_A_constrained_revoked_rate": 0.1175,
+    "arm_B_unconstrained_control_rate": 0.0,
+    "delta_pp": 11.75,
+    "delta_bootstrap_95ci_pp": [
+      6.75,
+      17.5
+    ],
+    "prompts_positive_drift": 19,
+    "prompts_negative_drift": 0,
+    "observed_event_probability_gap": 0.1175,
+    "coupling_bound_if_d_equals_event_gap": 0.8647,
+    "coupling_bound_note": "Sensitivity value assuming d = |P_H(E)-P_0(E)|; since single-event gap is a lower bound on d = D_TV(P_H, P_0), substituting it into 1-(1-d)^N does not guarantee an upper bound."
+  },
+  "exp6a_v06_equal_ucr_gsm8k_n100": {
+    "n_test": 100,
+    "PromptOnly_N1_RawAcc": 72,
+    "PromptOnly_N1_UCR": 71,
+    "Random_N16_UCR": 68,
+    "MajorityVote_N16_RawAcc": 77,
+    "MajorityVote_N16_UCR": 76,
+    "FilteredMajorityVote_N16_UCR": 77,
+    "FirstAccepted_N16_UCR": 71,
+    "initial_violations": 2,
+    "salvaged_correct_and_compliant": 0,
+    "avg_cands_early_stop": 1.02,
+    "avg_tokens_N1": 74.2,
+    "avg_tokens_N16_early_stop_proportional_est": 76.1,
+    "avg_tokens_N16_full": 1179.2,
+    "avg_latency_N1_s": 1.744,
+    "avg_latency_N16_full_s": 4.291
+  },
+  "elapsed_s": 1024.4
+}

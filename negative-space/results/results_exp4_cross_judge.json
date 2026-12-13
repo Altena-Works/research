@@ -1,0 +1,32 @@
+{
+  "experiment": "Exp4_CrossModel_Independent_Judge",
+  "gen_model": "Qwen/Qwen3.5-0.8B",
+  "judge_model": "Qwen/Qwen3.5-4B",
+  "elapsed_s": 114.9,
+  "conflictqa_16": {
+    "prompt_N1_judge_pass": 25.0,
+    "prompt_N1_ci95": [
+      10.2,
+      49.5
+    ],
+    "sub_N16_non_abstain": 100.0,
+    "sub_N16_judge_overall_pass": 37.5,
+    "sub_N16_ci95": [
+      18.5,
+      61.4
+    ]
+  },
+  "multiturn_s1_16": {
+    "prompt_N1_judge_pass": 12.5,
+    "prompt_N1_ci95": [
+      3.5,
+      36.0
+    ],
+    "sub_N16_non_abstain": 75.0,
+    "sub_N16_judge_overall_pass": 31.2,
+    "sub_N16_ci95": [
+      14.2,
+      55.6
+    ]
+  }
+}

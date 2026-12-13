@@ -1,0 +1,500 @@
+/-
+  Paper 5: Phase-CP & Entropy-Guided Character-Preserving Byte Chunking (E-CPBC)
+  ===============================================================================
+  Standalone Lean 4.36.0 formalization (zero Mathlib, 0 gaps, 0 custom axioms).
+  Machine-checks the 4 core structural theorems of Phase-CP / E-CPBC:
+
+    Theorem P5-1 : Unit-Norm Closure & Common-Byte Phase Cancellation (`Phase-CP`)
+    Theorem P5-2 : UTF-8 Continuation Guard Preserves Character Boundaries (`E-CPBC`)
+    Theorem P5-3 : Hard-Flush Lossless Byte Bijection & Revocation Isolation
+    Theorem P5-4 : Iso-Information Patch Count Upper Bound (Division-Free)
+-/
+
+universe u
+
+namespace Paper5PhaseCP
+
+/-! ============================================================================
+    Prelude: Minimal Self-Contained Commutative Ring Foundation
+    ============================================================================ -/
+
+class CommRing (R : Type u) extends Add R, Mul R, Neg R, Zero R, One R where
+  add_assoc    : ∀ a b c : R, (a + b) + c = a + (b + c)
+  add_comm     : ∀ a b : R, a + b = b + a
+  zero_add     : ∀ a : R, 0 + a = a
+  add_left_neg : ∀ a : R, -a + a = 0
+  mul_assoc    : ∀ a b c : R, (a * b) * c = a * (b * c)
+  mul_comm     : ∀ a b : R, a * b = b * a
+  one_mul      : ∀ a : R, 1 * a = a
+  left_distrib : ∀ a b c : R, a * (b + c) = a * b + a * c
+
+instance [CommRing R] : Sub R where
+  sub a b := a + (-b)
+
+/-- Consistency witness: `Int` satisfies `CommRing`. -/
+instance : CommRing Int where
+  add_assoc    := Int.add_assoc
+  add_comm     := Int.add_comm
+  zero_add     := Int.zero_add
+  add_left_neg := Int.add_left_neg
+  mul_assoc    := Int.mul_assoc
+  mul_comm     := Int.mul_comm
+  one_mul      := Int.one_mul
+  left_distrib := Int.mul_add
+
+namespace CommRing
+
+variable {R : Type u} [CommRing R]
+
+theorem sub_eq_add_neg (a b : R) : a - b = a + (-b) := rfl
+
+theorem add_zero (a : R) : a + 0 = a := by
+  rw [add_comm, zero_add]
+
+theorem add_right_neg (a : R) : a + (-a) = 0 := by
+  rw [add_comm, add_left_neg]
+
+theorem mul_one (a : R) : a * 1 = a := by
+  rw [mul_comm, one_mul]
+
+theorem right_distrib (a b c : R) : (a + b) * c = a * c + b * c := by
+  rw [mul_comm, left_distrib, mul_comm c a, mul_comm c b]
+
+theorem add_left_cancel {a b c : R} (h : a + b = a + c) : b = c := by
+  have h1 := congrArg (-a + ·) h
+  rw [← add_assoc, ← add_assoc, add_left_neg, zero_add, zero_add] at h1
+  exact h1
+
+theorem mul_zero (a : R) : a * 0 = 0 := by
+  apply add_left_cancel (a := a * 0)
+  rw [← left_distrib, add_zero, add_zero]
+
+theorem zero_mul (a : R) : 0 * a = 0 := by
+  rw [mul_comm, mul_zero]
+
+theorem neg_eq_of_add_eq_zero {a b : R} (h : a + b = 0) : -a = b := by
+  apply add_left_cancel (a := a)
+  rw [add_right_neg, h]
+
+theorem neg_neg (a : R) : -(-a) = a :=
+  neg_eq_of_add_eq_zero (add_left_neg a)
+
+theorem mul_neg (a b : R) : a * (-b) = -(a * b) := by
+  symm
+  apply neg_eq_of_add_eq_zero
+  rw [← left_distrib, add_right_neg, mul_zero]
+
+theorem neg_mul (a b : R) : (-a) * b = -(a * b) := by
+  rw [mul_comm, mul_neg, mul_comm]
+
+theorem neg_mul_neg (a b : R) : (-a) * (-b) = a * b := by
+  rw [neg_mul, mul_neg, neg_neg]
+
+theorem left_distrib_sub (a b c : R) : a * (b - c) = a * b - a * c := by
+  rw [sub_eq_add_neg, left_distrib, mul_neg, sub_eq_add_neg]
+
+theorem right_distrib_sub (a b c : R) : (a - b) * c = a * c - b * c := by
+  rw [sub_eq_add_neg, right_distrib, neg_mul, sub_eq_add_neg]
+
+end CommRing
+
+/-! ============================================================================
+    THEOREM P5-1: Phase-CP Unit-Norm Closure & Common-Byte Phase Cancellation
+    ============================================================================ -/
+
+section TheoremP5_1
+
+open CommRing
+
+variable {R : Type u} [CommRing R]
+
+/-- 2D phase phasor `(c, s)` representing a point on the unit circle `c² + s² = 1`. -/
+structure PhaseVec (R : Type u) where
+  c : R
+  s : R
+
+/-- Complex rotation product `(c1, s1) ⊗ (c2, s2) = (c1·c2 - s1·s2, c1·s2 + s1·c2)`. -/
+def phaseMul (u v : PhaseVec R) : PhaseVec R :=
+  ⟨u.c * v.c - u.s * v.s, u.c * v.s + u.s * v.c⟩
+
+/-- Identity phasor `(1, 0)`. -/
+def phaseOne : PhaseVec R := ⟨1, 0⟩
+
+/-- Squared Euclidean norm `c² + s²`. -/
+def normSq (u : PhaseVec R) : R :=
+  u.c * u.c + u.s * u.s
+
+/-- Real inner product `c1·c2 + s1·s2`. -/
+def phaseInner (u v : PhaseVec R) : R :=
+  u.c * v.c + u.s * v.s
+
+/-- Arbitrary-length n-gram phase product fold `z_1 ⊗ z_2 ⊗ ... ⊗ z_K`. -/
+def foldPhase : List (PhaseVec R) → PhaseVec R
+  | []      => phaseOne
+  | x :: xs => phaseMul x (foldPhase xs)
+
+theorem normSq_phaseOne : normSq (phaseOne (R := R)) = 1 := by
+  unfold normSq phaseOne
+  rw [mul_one, mul_zero, add_zero]
+
+/-- Key algebraic identity: `inner (z ⊗ u) (z ⊗ v) = normSq z · inner u v`. -/
+theorem phaseInner_phaseMul_left (z u v : PhaseVec R) :
+    phaseInner (phaseMul z u) (phaseMul z v) = normSq z * phaseInner u v := by
+  unfold phaseInner phaseMul normSq
+  -- Expand LHS: (zc*uc - zs*us)*(zc*vc - zs*vs) + (zc*us + zs*uc)*(zc*vs + zs*vc)
+  have h1 : (z.c * u.c - z.s * u.s) * (z.c * v.c - z.s * v.s) =
+      (z.c * z.c) * (u.c * v.c) + (z.s * z.s) * (u.s * v.s) +
+      (-((z.c * z.s) * (u.c * v.s)) + -((z.c * z.s) * (u.s * v.c))) := by
+    rw [right_distrib_sub, left_distrib_sub, left_distrib_sub]
+    rw [sub_eq_add_neg, sub_eq_add_neg, sub_eq_add_neg]
+    rw [show -((z.s * u.s) * (z.c * v.c) + -((z.s * u.s) * (z.s * v.s))) =
+        -((z.s * u.s) * (z.c * v.c)) + (z.s * u.s) * (z.s * v.s) by
+      apply neg_eq_of_add_eq_zero
+      rw [add_assoc, ← add_assoc (-((z.s * u.s) * (z.s * v.s))), add_comm (-((z.s * u.s) * (z.s * v.s))),
+          add_assoc, add_left_neg, add_zero, add_right_neg]]
+    have e1 : (z.c * u.c) * (z.c * v.c) = (z.c * z.c) * (u.c * v.c) := by
+      rw [mul_assoc, ← mul_assoc u.c z.c v.c, mul_comm u.c z.c, mul_assoc z.c u.c v.c, ← mul_assoc]
+    have e2 : (z.c * u.c) * (z.s * v.s) = (z.c * z.s) * (u.c * v.s) := by
+      rw [mul_assoc, ← mul_assoc u.c z.s v.s, mul_comm u.c z.s, mul_assoc z.s u.c v.s, ← mul_assoc]
+    have e3 : (z.s * u.s) * (z.c * v.c) = (z.c * z.s) * (u.s * v.c) := by
+      rw [mul_assoc, ← mul_assoc u.s z.c v.c, mul_comm u.s z.c, mul_assoc z.c u.s v.c, ← mul_assoc,
+          mul_comm z.s z.c]
+    have e4 : (z.s * u.s) * (z.s * v.s) = (z.s * z.s) * (u.s * v.s) := by
+      rw [mul_assoc, ← mul_assoc u.s z.s v.s, mul_comm u.s z.s, mul_assoc z.s u.s v.s, ← mul_assoc]
+    rw [e1, e2, e3, e4]
+    let A := (z.c * z.c) * (u.c * v.c)
+    let B := (z.s * z.s) * (u.s * v.s)
+    let C := (z.c * z.s) * (u.c * v.s)
+    let D := (z.c * z.s) * (u.s * v.c)
+    change (A + -C) + (-D + B) = (A + B) + (-C + -D)
+    calc
+      (A + -C) + (-D + B) = A + (-C + (-D + B)) := add_assoc A (-C) (-D + B)
+      _ = A + ((-C + -D) + B) := by rw [add_assoc (-C) (-D) B]
+      _ = A + (B + (-C + -D)) := by rw [add_comm (-C + -D) B]
+      _ = (A + B) + (-C + -D) := (add_assoc A B (-C + -D)).symm
+  have h2 : (z.c * u.s + z.s * u.c) * (z.c * v.s + z.s * v.c) =
+      (z.c * z.c) * (u.s * v.s) + (z.s * z.s) * (u.c * v.c) +
+      ((z.c * z.s) * (u.c * v.s) + (z.c * z.s) * (u.s * v.c)) := by
+    rw [right_distrib, left_distrib, left_distrib]
+    have e1 : (z.c * u.s) * (z.c * v.s) = (z.c * z.c) * (u.s * v.s) := by
+      rw [mul_assoc, ← mul_assoc u.s z.c v.s, mul_comm u.s z.c, mul_assoc z.c u.s v.s, ← mul_assoc]
+    have e2 : (z.c * u.s) * (z.s * v.c) = (z.c * z.s) * (u.s * v.c) := by
+      rw [mul_assoc, ← mul_assoc u.s z.s v.c, mul_comm u.s z.s, mul_assoc z.s u.s v.c, ← mul_assoc]
+    have e3 : (z.s * u.c) * (z.c * v.s) = (z.c * z.s) * (u.c * v.s) := by
+      rw [mul_assoc, ← mul_assoc u.c z.c v.s, mul_comm u.c z.c, mul_assoc z.c u.c v.s, ← mul_assoc,
+          mul_comm z.s z.c]
+    have e4 : (z.s * u.c) * (z.s * v.c) = (z.s * z.s) * (u.c * v.c) := by
+      rw [mul_assoc, ← mul_assoc u.c z.s v.c, mul_comm u.c z.s, mul_assoc z.s u.c v.c, ← mul_assoc]
+    rw [e1, e2, e3, e4]
+    let A := (z.c * z.c) * (u.s * v.s)
+    let B := (z.s * z.s) * (u.c * v.c)
+    let C := (z.c * z.s) * (u.c * v.s)
+    let D := (z.c * z.s) * (u.s * v.c)
+    change (A + D) + (C + B) = (A + B) + (C + D)
+    calc
+      (A + D) + (C + B) = A + (D + (C + B)) := add_assoc A D (C + B)
+      _ = A + (D + (B + C)) := by rw [add_comm C B]
+      _ = A + ((D + B) + C) := by rw [add_assoc D B C]
+      _ = A + ((B + D) + C) := by rw [add_comm D B]
+      _ = A + (B + (D + C)) := by rw [add_assoc B D C]
+      _ = (A + B) + (C + D) := by rw [← add_assoc A B (D + C), add_comm D C]
+  rw [h1, h2]
+  let P1 := (z.c * z.c) * (u.c * v.c)
+  let P2 := (z.s * z.s) * (u.s * v.s)
+  let P3 := (z.c * z.c) * (u.s * v.s)
+  let P4 := (z.s * z.s) * (u.c * v.c)
+  let C := (z.c * z.s) * (u.c * v.s)
+  let D := (z.c * z.s) * (u.s * v.c)
+  have hcancel : (-C + -D) + (C + D) = 0 := by
+    calc
+      (-C + -D) + (C + D) = (-C + C) + (-D + D) := by
+        rw [add_assoc (-C) (-D) (C + D), ← add_assoc (-D) C D, add_comm (-D) C,
+            add_assoc C (-D) D, ← add_assoc (-C) C (-D + D)]
+      _ = 0 + 0 := by rw [add_left_neg, add_left_neg]
+      _ = 0 := add_zero 0
+  have hcomb : ((P1 + P2) + (-C + -D)) + ((P3 + P4) + (C + D)) = (P1 + P3) + (P4 + P2) := by
+    calc
+      ((P1 + P2) + (-C + -D)) + ((P3 + P4) + (C + D))
+          = ((P1 + P2) + (P3 + P4)) + ((-C + -D) + (C + D)) := by
+            rw [add_assoc (P1 + P2), ← add_assoc (-C + -D) (P3 + P4),
+                add_comm (-C + -D) (P3 + P4), add_assoc (P3 + P4), ← add_assoc (P1 + P2)]
+      _ = (P1 + P2) + (P3 + P4) := by rw [hcancel, add_zero]
+      _ = (P1 + P3) + (P4 + P2) := by
+            rw [add_assoc P1 P2 (P3 + P4), ← add_assoc P2 P3 P4, add_comm P2 P3,
+                add_assoc P3 P2 P4, add_comm P2 P4, ← add_assoc P1 P3 (P4 + P2)]
+  change ((P1 + P2) + (-C + -D)) + ((P3 + P4) + (C + D)) = _
+  rw [hcomb]
+  have hrhs : (z.c * z.c + z.s * z.s) * (u.c * v.c + u.s * v.s) = (P1 + P3) + (P4 + P2) := by
+    rw [right_distrib, left_distrib, left_distrib]
+  rw [hrhs]
+
+/-- Brahmagupta–Fibonacci multiplicativity: `normSq (u ⊗ v) = normSq u · normSq v`. -/
+theorem normSq_phaseMul (u v : PhaseVec R) :
+    normSq (phaseMul u v) = normSq u * normSq v := by
+  exact phaseInner_phaseMul_left u v v
+
+/-- Theorem P5-1 (Phase-CP Unit-Norm Closure & Common-Byte Phase Cancellation):
+    (a) Any product or arbitrary-length fold of unit-norm phasors stays strictly unit-norm
+        (`normSq = 1`), preventing kurtosis explosion for any n-gram length `K`.
+    (b) Left-multiplying two phasors by a common unit-norm byte phasor `z` preserves their
+        inner product identically: `phaseInner (z ⊗ u) (z ⊗ v) = phaseInner u v`. -/
+theorem phase_cp_unit_norm_and_common_byte_cancel
+    (xs : List (PhaseVec R)) (z u v : PhaseVec R)
+    (hxs : ∀ x : PhaseVec R, x ∈ xs → normSq x = 1)
+    (hz : normSq z = 1) :
+    normSq (foldPhase xs) = 1 ∧
+    phaseInner (phaseMul z u) (phaseMul z v) = phaseInner u v := by
+  constructor
+  · induction xs with
+    | nil => exact normSq_phaseOne
+    | cons x rest ih =>
+      simp only [foldPhase]
+      rw [normSq_phaseMul, hxs x (List.Mem.head rest),
+          ih (fun y hy => hxs y (List.Mem.tail x hy)), mul_one]
+  · rw [phaseInner_phaseMul_left, hz, one_mul]
+
+end TheoremP5_1
+
+/-! ============================================================================
+    THEOREM P5-2: UTF-8 Continuation Guard Preserves Character Boundaries
+    ============================================================================ -/
+
+section TheoremP5_2
+
+/-- UTF-8 continuation byte predicate (`0x80..0xBF`, top two bits `10`). -/
+def isContinuation (b : UInt8) : Bool :=
+  (b &&& 0xC0) == 0x80
+
+/-- A patch is valid iff it is non-empty and starts with a non-continuation leading byte. -/
+def StartsWithLeadingByte : List UInt8 → Prop
+  | []     => False
+  | b :: _ => isContinuation b = false
+
+/-- E-CPBC patcher loop: never emits a patch boundary immediately before a continuation byte. -/
+def patchLoop (wantFlush : List UInt8 → UInt8 → Bool)
+    (acc : List UInt8) : List UInt8 → List (List UInt8)
+  | [] => if acc.isEmpty then [] else [acc.reverse]
+  | b :: bs =>
+    if !acc.isEmpty && !isContinuation b && wantFlush acc b then
+      acc.reverse :: patchLoop wantFlush [b] bs
+    else
+      patchLoop wantFlush (b :: acc) bs
+
+/-- Top-level E-CPBC byte-stream patcher. -/
+def ecpbcPatch (wantFlush : List UInt8 → UInt8 → Bool) (bs : List UInt8) : List (List UInt8) :=
+  patchLoop wantFlush [] bs
+
+theorem startsWithLeadingByte_append {p q : List UInt8} (hp : StartsWithLeadingByte p) :
+    StartsWithLeadingByte (p ++ q) := by
+  cases p with
+  | nil => exact False.elim hp
+  | cons b rest => exact hp
+
+theorem patchLoop_preserves_char_boundaries
+    (wantFlush : List UInt8 → UInt8 → Bool)
+    (bs acc : List UInt8)
+    (h_acc : acc = [] ∨ StartsWithLeadingByte acc.reverse)
+    (h_start : acc = [] → match bs with | [] => True | b :: _ => isContinuation b = false) :
+    ∀ p : List UInt8, p ∈ patchLoop wantFlush acc bs → StartsWithLeadingByte p := by
+  induction bs generalizing acc with
+  | nil =>
+    intro p hp
+    unfold patchLoop at hp
+    cases acc with
+    | nil => simp at hp
+    | cons a as =>
+      simp only [List.isEmpty_cons, Bool.false_eq_true, ↓reduceIte, List.mem_singleton] at hp
+      subst hp
+      rcases h_acc with h_nil | h_ok
+      · cases h_nil
+      · exact h_ok
+  | cons b rest ih =>
+    intro p hp
+    unfold patchLoop at hp
+    cases hcut : (!acc.isEmpty && !isContinuation b && wantFlush acc b)
+    · simp only [hcut, Bool.false_eq_true, ↓reduceIte] at hp
+      have h_acc' : (b :: acc) = [] ∨ StartsWithLeadingByte (b :: acc).reverse := by
+        right
+        cases acc with
+        | nil =>
+          have hb : isContinuation b = false := h_start rfl
+          exact hb
+        | cons a as =>
+          rcases h_acc with h_nil | h_ok
+          · cases h_nil
+          · rw [List.reverse_cons]
+            exact startsWithLeadingByte_append h_ok
+      exact ih (b :: acc) h_acc' (fun h => by cases h) p hp
+    · simp only [hcut, ↓reduceIte, List.mem_cons] at hp
+      have h_ne : acc ≠ [] := by
+        intro hnil
+        rw [hnil] at hcut
+        simp at hcut
+      have h_lead : isContinuation b = false := by
+        cases hcb : isContinuation b
+        · rfl
+        · rw [hcb] at hcut
+          simp at hcut
+      rcases hp with rfl | hp_rest
+      · rcases h_acc with h_nil | h_ok
+        · exact absurd h_nil h_ne
+        · exact h_ok
+      · refine ih [b] (Or.inr h_lead) (fun h => by cases h) p hp_rest
+
+/-- Theorem P5-2 (UTF-8 Continuation Guard Preserves Character Boundaries):
+    For any input byte stream starting at a valid UTF-8 leading byte (and any boundary
+    trigger oracle `wantFlush`), every emitted patch is non-empty and begins with a
+    non-continuation leading byte (zero mid-character UTF-8 splits). -/
+theorem utf8_continuation_guard_preserves_char_boundaries
+    (wantFlush : List UInt8 → UInt8 → Bool) (bs : List UInt8)
+    (h_valid_start : match bs with | [] => True | b :: _ => isContinuation b = false) :
+    ∀ p : List UInt8, p ∈ ecpbcPatch wantFlush bs → StartsWithLeadingByte p :=
+  patchLoop_preserves_char_boundaries wantFlush bs [] (Or.inl rfl) (fun _ => h_valid_start)
+
+end TheoremP5_2
+
+/-! ============================================================================
+    THEOREM P5-3: Hard-Flush Lossless Bijection & Revocation Isolation
+    ============================================================================ -/
+
+section TheoremP5_3
+
+theorem patchLoop_flatten (wantFlush : List UInt8 → UInt8 → Bool) (bs acc : List UInt8) :
+    (patchLoop wantFlush acc bs).flatten = acc.reverse ++ bs := by
+  induction bs generalizing acc with
+  | nil =>
+    unfold patchLoop
+    cases acc with
+    | nil => simp
+    | cons a as => simp
+  | cons b rest ih =>
+    unfold patchLoop
+    cases hcut : (!acc.isEmpty && !isContinuation b && wantFlush acc b)
+    · simp only [Bool.false_eq_true, ↓reduceIte, ih (b :: acc), List.reverse_cons,
+                 List.append_assoc, List.singleton_append]
+    · simp only [↓reduceIte, List.flatten_cons, ih [b], List.reverse_singleton,
+                 List.singleton_append]
+
+/-- Exact lossless byte reconstruction: `List.flatten (ecpbcPatch wantFlush bs) = bs`. -/
+theorem ecpbcPatch_flatten (wantFlush : List UInt8 → UInt8 → Bool) (bs : List UInt8) :
+    (ecpbcPatch wantFlush bs).flatten = bs := by
+  unfold ecpbcPatch
+  rw [patchLoop_flatten, List.reverse_nil, List.nil_append]
+
+/-- Session-boundary hard-flush patcher: each session `(sid, bs)` is flushed independently
+    and tagged with its provenance session ID `sid`. -/
+def packSessions {Sid : Type u} (wantFlush : List UInt8 → UInt8 → Bool)
+    (sessions : List (Sid × List UInt8)) : List (Sid × List UInt8) :=
+  sessions.flatMap (fun sb => (ecpbcPatch wantFlush sb.2).map (fun p => (sb.1, p)))
+
+/-- Theorem P5-3 (Hard-Flush Lossless Bijection & Revocation Isolation):
+    (a) `ecpbcPatch` is a lossless byte bijection (`flatten (ecpbcPatch bs) = bs`, hence injective).
+    (b) Session-boundary hard-flush is strictly compositional across sessions:
+          `packSessions (s1 ++ s2) = packSessions s1 ++ packSessions s2`.
+    (c) Revoking session `s_rev` removes every patch tagged `s_rev` with zero cross-session
+        byte contamination, and flattening the surviving patches reproduces the exact
+        byte concatenation of all non-revoked sessions. -/
+theorem hard_flush_lossless_bijection_and_revocation_isolation
+    {Sid : Type u} [DecidableEq Sid]
+    (wantFlush : List UInt8 → UInt8 → Bool)
+    (bs₁ bs₂ : List UInt8)
+    (s₁ s₂ : List (Sid × List UInt8))
+    (s_rev : Sid) :
+    ((ecpbcPatch wantFlush bs₁).flatten = bs₁) ∧
+    (ecpbcPatch wantFlush bs₁ = ecpbcPatch wantFlush bs₂ → bs₁ = bs₂) ∧
+    (packSessions wantFlush (s₁ ++ s₂) =
+      packSessions wantFlush s₁ ++ packSessions wantFlush s₂) ∧
+    (∀ entry : Sid × List UInt8,
+      entry ∈ (packSessions wantFlush s₁).filter (fun e => decide (e.1 ≠ s_rev)) →
+      entry.1 ≠ s_rev) ∧
+    (((packSessions wantFlush s₁).filter (fun e => decide (e.1 ≠ s_rev))).map Prod.snd).flatten =
+      ((s₁.filter (fun e => decide (e.1 ≠ s_rev))).map Prod.snd).flatten := by
+  refine ⟨ecpbcPatch_flatten wantFlush bs₁, ?_, ?_, ?_, ?_⟩
+  · intro heq
+    have h1 := ecpbcPatch_flatten wantFlush bs₁
+    have h2 := ecpbcPatch_flatten wantFlush bs₂
+    rw [heq] at h1
+    exact h1.symm.trans h2
+  · unfold packSessions
+    exact List.flatMap_append
+  · intro entry hmem
+    have hf := List.mem_filter.mp hmem
+    exact of_decide_eq_true hf.2
+  · induction s₁ with
+    | nil => rfl
+    | cons sb rest ih =>
+      unfold packSessions at ih ⊢
+      simp only [List.flatMap_cons, List.filter_append, List.map_append, List.flatten_append]
+      rw [ih]
+      by_cases hneq : sb.1 ≠ s_rev
+      · have hfilt :
+            ((ecpbcPatch wantFlush sb.2).map (fun p => (sb.1, p))).filter
+              (fun e => decide (e.1 ≠ s_rev)) =
+            (ecpbcPatch wantFlush sb.2).map (fun p => (sb.1, p)) := by
+          rw [List.filter_eq_self]
+          intro e he
+          rw [List.mem_map] at he
+          rcases he with ⟨p, _, rfl⟩
+          simp [hneq]
+        rw [hfilt, List.map_map]
+        have hcomp : (Prod.snd ∘ fun p : List UInt8 => (sb.1, p)) = id := rfl
+        rw [hcomp, List.map_id, ecpbcPatch_flatten]
+        simp [hneq]
+      · have hfilt :
+            ((ecpbcPatch wantFlush sb.2).map (fun p => (sb.1, p))).filter
+              (fun e => decide (e.1 ≠ s_rev)) = [] := by
+          rw [List.filter_eq_nil_iff]
+          intro e he
+          rw [List.mem_map] at he
+          rcases he with ⟨p, _, rfl⟩
+          simp [hneq]
+        rw [hfilt]
+        simp [hneq]
+
+end TheoremP5_3
+
+/-! ============================================================================
+    THEOREM P5-4: Iso-Information Patch Count Upper Bound (Division-Free)
+    ============================================================================ -/
+
+section TheoremP5_4
+
+/-- Sum of discrete information units (e.g., quantized bits/nats) in a sequence. -/
+def sumInfo : List Nat → Nat
+  | []      => 0
+  | x :: xs => x + sumInfo xs
+
+theorem sumInfo_append (xs ys : List Nat) :
+    sumInfo (xs ++ ys) = sumInfo xs + sumInfo ys := by
+  induction xs with
+  | nil => simp [sumInfo]
+  | cons x rest ih =>
+    simp only [List.cons_append, sumInfo, ih]
+    omega
+
+/-- Number of entropy-triggered patches whose accumulated information meets or exceeds `B`. -/
+def entropyPatchCount (B : Nat) (patches : List (List Nat)) : Nat :=
+  (patches.filter (fun p => decide (B ≤ sumInfo p))).length
+
+/-- Theorem P5-4 (Iso-Information Patch Count Upper Bound, Division-Free):
+    For any information threshold `B : Nat` and any patch partition `patches` of an
+    information stream `xs = List.flatten patches`, the count `M_ent` of entropy-triggered
+    patches (each consuming at least `B` units of information) satisfies:
+      `M_ent * B ≤ sumInfo (List.flatten patches)`.
+    Consequently, lower total stream entropy directly tightens the patch count upper bound. -/
+theorem iso_info_patch_count_upper_bound (B : Nat) (patches : List (List Nat)) :
+    entropyPatchCount B patches * B ≤ sumInfo patches.flatten := by
+  induction patches with
+  | nil => simp [entropyPatchCount, sumInfo]
+  | cons p ps ih =>
+    unfold entropyPatchCount at ih ⊢
+    simp only [List.filter_cons, List.flatten_cons, sumInfo_append]
+    by_cases hB : B ≤ sumInfo p
+    · simp only [hB, decide_true, ↓reduceIte, List.length_cons, Nat.succ_mul]
+      omega
+    · simp only [hB, decide_false, Bool.false_eq_true, ↓reduceIte]
+      omega
+
+end TheoremP5_4
+
+end Paper5PhaseCP

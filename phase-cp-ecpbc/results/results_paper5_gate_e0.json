@@ -1,0 +1,69 @@
+{
+  "device": "cuda",
+  "steps": 450,
+  "param_counts": {
+    "byte": 6411200,
+    "bpe": 6323040,
+    "pixelomni": 6041024,
+    "ecpbc": 7081473
+  },
+  "train_seconds": {
+    "byte": 6.41,
+    "bpe": 3.53,
+    "pixelomni": 4.51,
+    "ecpbc": 6.13
+  },
+  "axis1_shift_invariance_1byte_insert": {
+    "pixelomni_fixed_24B": {
+      "boundary_resync_pct": 0.0,
+      "bpb_orig": 4.4792,
+      "bpb_shifted": 4.4776,
+      "abs_delta_bpb_shift": 0.0016,
+      "downstream_key_cosine_sim": 0.4864,
+      "bytes_per_concept": 24.0
+    },
+    "ecpbc_phase_cp": {
+      "boundary_resync_pct": 99.88,
+      "bpb_orig": 4.1809,
+      "bpb_shifted": 4.1779,
+      "abs_delta_bpb_shift": 0.003,
+      "downstream_key_cosine_sim": 0.9984,
+      "utf8_split_corruptions": 0,
+      "bytes_per_concept": 4.78
+    }
+  },
+  "axis2_3domain_bpb_and_compression": {
+    "en": {
+      "byte_bpb": 4.2846,
+      "bpe_bpb": 3.4582,
+      "pixelomni_bpb": 4.5106,
+      "ecpbc_bpb": 4.1921,
+      "bpe_bytes_per_tok": 2.14,
+      "ecpbc_bytes_per_concept": 4.77
+    },
+    "ja": {
+      "byte_bpb": 4.2827,
+      "bpe_bpb": 3.643,
+      "pixelomni_bpb": 4.9263,
+      "ecpbc_bpb": 3.7778,
+      "bpe_bytes_per_tok": 2.3,
+      "ecpbc_bytes_per_concept": 5.57
+    },
+    "code": {
+      "byte_bpb": 4.458,
+      "bpe_bpb": 3.8494,
+      "pixelomni_bpb": 4.5822,
+      "ecpbc_bpb": 4.4267,
+      "bpe_bytes_per_tok": 1.96,
+      "ecpbc_bytes_per_concept": 4.36
+    }
+  },
+  "axis3_decode_throughput": {
+    "byte_bytes_per_s": 691.4,
+    "pixelomni_bytes_per_s": 8240.7,
+    "ecpbc_speculative_bytes_per_s": 2916.7,
+    "ecpbc_vs_byte_speedup": 4.22
+  },
+  "ecpbc_speculative_draft_match_rate": 0.4456,
+  "elapsed_s": 31.9
+}

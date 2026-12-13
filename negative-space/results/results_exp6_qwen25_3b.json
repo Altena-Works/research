@@ -1,0 +1,76 @@
+{
+  "experiment": "Exp6_GSM8K100_Stability200_AstraAudited",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "elapsed_s": 845.6,
+  "exp6a_gsm8k_100": {
+    "n_problems": 100,
+    "N_candidates": 16,
+    "base_unconstrained_N1": {
+      "acc": 70.0,
+      "acc_ci95": [
+        60.4,
+        78.1
+      ]
+    },
+    "prompt_only_N1": {
+      "raw_acc": 44.0,
+      "tag_acc": 40.0,
+      "compliance": 89.0,
+      "UCR": 40.0,
+      "UCR_ci95": [
+        30.9,
+        49.8
+      ]
+    },
+    "prompt_only_majority_N16": {
+      "raw_acc": 65.0,
+      "raw_acc_ci95": [
+        55.2,
+        73.6
+      ]
+    },
+    "hybrid_subtractive_N16": {
+      "non_abstain": 100.0,
+      "acc_given_non_abstain": 47.0,
+      "mean_compliant_of_N": 14.46,
+      "UCR": 47.0,
+      "UCR_ci95": [
+        37.5,
+        56.7
+      ]
+    },
+    "mcnemar_UCR_sub_vs_p1": {
+      "sub_wins_b": 7,
+      "p1_wins_c": 0,
+      "p_value_exact": 0.015625
+    }
+  },
+  "exp6b_stability_200": {
+    "n_total": 200,
+    "n_pos": 100,
+    "n_neg_casual": 60,
+    "n_neg_hard": 40,
+    "M": 7,
+    "real_gpu_bitwise_identity_3perms_20sub": "3/3 (100.0%)",
+    "M1_mean_recall": 28.7,
+    "M1_mean_FPR_all": 0.0,
+    "M1_mean_FPR_hard": 0.0,
+    "Stability_M7_tp": 22,
+    "Stability_M7_fp_all": 0,
+    "Stability_M7_fp_casual": 0,
+    "Stability_M7_fp_hard": 0,
+    "Stability_M7_recall": 22.0,
+    "Stability_M7_recall_ci95": [
+      15.0,
+      31.1
+    ],
+    "Stability_M7_FPR_all": 0.0,
+    "Stability_M7_FPR_all_ci95": [
+      0.0,
+      3.7
+    ],
+    "Stability_M7_FPR_casual": 0.0,
+    "Stability_M7_FPR_hard": 0.0,
+    "pairwise_error_corr_mean": 0.69
+  }
+}
