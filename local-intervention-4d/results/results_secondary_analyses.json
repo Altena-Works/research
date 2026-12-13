@@ -1,0 +1,18 @@
+{
+  "2x2_transfer_vs_recall_acc_pct": {
+    "init_no_memo": 41.90,
+    "init_with_memo": 55.60,
+    "upd_no_memo": 74.35,
+    "upd_with_memo": 75.00
+  },
+  "pure_transfer_gain_no_memo_pp": 32.45,
+  "pure_recall_gain_init_pp": 13.70,
+  "2layer_gate_extension": {"acc_pct": 68.65, "rel_cost": 1.1918},
+  "lambda_sensitivity_L_util": {"0.0": 0.7435, "0.01": 0.7407, "0.05": 0.7293},
+  "revocation_replay_32clusters": {
+    "max_coeff_diff_vs_clean": 0.0,
+    "max_behavior_diff_vs_clean": 0.0,
+    "mean_rebuild_ms": 8.192,
+    "revoked_leak_rate": 0.0
+  }
+}
