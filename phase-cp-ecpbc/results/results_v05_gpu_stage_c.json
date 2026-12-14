@@ -1,0 +1,97 @@
+{
+  "version": "v0.5",
+  "gpu": "NVIDIA L4 (23.66 GB VRAM, BF16, PyTorch 2.14.1+cu130)",
+  "corpus": "Disjoint Altena-Works/research EN / JA UTF-8 / Python (cal=4 topics, eval=4 topics)",
+  "conditional_feedback_unit_test_max_diff": 0.6736,
+  "arms": {
+    "byte_lm_k1": {
+      "params_M": 6.311,
+      "mean_patch_bytes": 1.0,
+      "bpb": {
+        "en": 3.9597,
+        "ja": 3.9501,
+        "py": 3.1421
+      },
+      "mean_bpb": 3.684,
+      "free_gen_bytes_per_sec": 256.1,
+      "emitted_bytes_measured": 256,
+      "peak_vram_mb": 554.4,
+      "train_sec": 15.0
+    },
+    "fixed_5b_su2_cond": {
+      "params_M": 6.621,
+      "mean_patch_bytes": 5.0,
+      "bpb": {
+        "en": 4.5266,
+        "ja": 4.5795,
+        "py": 4.0765
+      },
+      "mean_bpb": 4.3942,
+      "free_gen_bytes_per_sec": 507.7,
+      "emitted_bytes_measured": 515,
+      "peak_vram_mb": 291.7,
+      "train_sec": 15.8
+    },
+    "fixed_12b_su2_cond": {
+      "params_M": 6.621,
+      "mean_patch_bytes": 12.0,
+      "bpb": {
+        "en": 4.2073,
+        "ja": 4.3086,
+        "py": 3.7532
+      },
+      "mean_bpb": 4.0897,
+      "free_gen_bytes_per_sec": 699.6,
+      "emitted_bytes_measured": 516,
+      "peak_vram_mb": 362.5,
+      "train_sec": 16.1
+    },
+    "fixed_24b_su2_cond": {
+      "params_M": 6.621,
+      "mean_patch_bytes": 24.0,
+      "bpb": {
+        "en": 4.1191,
+        "ja": 4.2545,
+        "py": 3.5997
+      },
+      "mean_bpb": 3.9911,
+      "free_gen_bytes_per_sec": 794.1,
+      "emitted_bytes_measured": 524,
+      "peak_vram_mb": 484.1,
+      "train_sec": 19.3
+    },
+    "learned_causal_ecpbc_su2_cond": {
+      "params_M": 6.621,
+      "mean_patch_bytes": 5.63,
+      "bpb": {
+        "en": 4.8349,
+        "ja": 4.5847,
+        "py": 4.385
+      },
+      "mean_bpb": 4.6015,
+      "free_gen_bytes_per_sec": 394.8,
+      "emitted_bytes_measured": 512,
+      "peak_vram_mb": 404.5,
+      "train_sec": 20.7
+    }
+  },
+  "same_index_rper_1b_prefix_ins": {
+    "note": "128 non-overlapping 64B spans on identical eval stream; SU(2) 8-channel dot product normalized by 8 for unit cosine",
+    "fixed_24b_meanpool": {
+      "rper_post_1b_ins_top1_pct": 100.0,
+      "mean_key_cos": 0.9978
+    },
+    "fixed_24b_su2_int4": {
+      "rper_post_1b_ins_top1_pct": 100.0,
+      "mean_key_cos": 0.8097
+    },
+    "fixed_5b_su2_int4": {
+      "rper_post_1b_ins_top1_pct": 98.44,
+      "mean_key_cos": 0.9832
+    },
+    "learned_causal_ecpbc_su2_int4": {
+      "rper_post_1b_ins_top1_pct": 100.0,
+      "mean_key_cos": 0.9969
+    }
+  }
+}
