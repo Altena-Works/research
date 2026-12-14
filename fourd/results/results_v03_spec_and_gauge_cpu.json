@@ -1,0 +1,35 @@
+{
+  "version": "v0.3",
+  "hardware": "Pure-Rust CPU-Only (rustc -O, Zero GPU)",
+  "complex_wy_spec_4tok": {
+    "fp64_max_diff": 0.0,
+    "argmax_mismatches": 0,
+    "weight_read_amortization_x": 4.0,
+    "seq_4tok_us": 363.84,
+    "spec_4tok_us": 182.77,
+    "cpu_speedup_x": 1.99
+  },
+  "gauge_manifold_g4_16L": {
+    "dense_16L_weights_MB": 16.0,
+    "gauge_g4_weights_MB": 5.06,
+    "weight_compression_x": 3.16,
+    "dense_16L_step_ms": 1.404,
+    "gauge_g4_step_ms": 1.476,
+    "o1_state_bytes_per_layer": 131072,
+    "o1_state_growth_1k_to_128k_bytes": 0,
+    "o1_ssm_step_us_by_ctx": {
+      "1024": 1.777,
+      "4096": 1.763,
+      "16384": 1.767,
+      "65536": 1.772,
+      "131072": 1.769
+    }
+  },
+  "y_axis_storage_tradeoff_128k": {
+    "rper_offloaded_kv_host_GB": 4.0,
+    "rper_gpu_envelope_MB": 8.0,
+    "rper_revocation_pass": "O(1) 2-bit mask (-inf), 0 recompute",
+    "source_text_only_host_MB": 0.5,
+    "source_text_recompute_cost": "O(M) prefill per retrieved doc, 0 host KV RAM"
+  }
+}

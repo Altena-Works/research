@@ -3,7 +3,7 @@
   ===================================================
   Standalone Lean 4.36.0 (Zero Mathlib, 0 sorry, 0 custom axioms).
 
-  Five core theorem families matching the FourD v0.2 architecture 1:1:
+  Six core theorem families matching the FourD v0.3 architecture 1:1:
     Theorem 1 (primePowerProd_eq_imp_exps_eq):
       Arbitrary finite-list multiplicative independence of pairwise-coprime primes over Nat
       (algebraic core of Q-linear independence of {alpha * ln(p_h)} for any alpha in Q\{0};
@@ -24,6 +24,10 @@
     Theorem 5 (o1_state_footprint_invariant, o1_state_strictly_below_kv_from_threshold):
       Exact sequence-length invariance of FourD's O(1) recurrent state footprint and
       strict dominance over O(T) KV caches for all T' >= T past the crossover threshold.
+    Theorem 6 (complex_add_normSq_le_two_sum, complex_stateflow_damped_bound):
+      Strictly causal 1-pass inter-layer StateFlow transport S_tilde = w * S_curr + g * S_prev
+      preserves quadratic energy bounds via Cauchy-Schwarz (|a+b|^2 <= 2|a|^2 + 2|b|^2),
+      and under damped step contraction |w|^2 <= 1 yields exact bounded state norm.
 -/
 
 namespace FourD
@@ -362,5 +366,40 @@ theorem o1_state_strictly_below_kv_from_threshold
   unfold o1StateBytes kvCacheBytes at *
   have hmono : kvPerTok * T ≤ kvPerTok * T' := Nat.mul_le_mul_left kvPerTok hle
   exact Nat.lt_of_lt_of_le hcross hmono
+
+
+/-! ============================================================================
+    Theorem 6: Strictly Causal Inter-Layer Complex StateFlow Energy Bound
+    ============================================================================ -/
+
+/-- Theorem 6a (Complex Parallelogram / Cauchy-Schwarz Energy Bound):
+    For any two complex state vectors `a, b : Complex2`,
+    `|a + b|^2 ≤ 2 * |a|^2 + 2 * |b|^2`. -/
+theorem complex_add_normSq_le_two_sum (a b : Complex2) :
+    (Complex2.add a b).normSq ≤ 2 * a.normSq + 2 * b.normSq := by
+  unfold Complex2.add Complex2.normSq
+  simp only
+  have h1 : 0 ≤ (a.re - b.re) * (a.re - b.re) := int_sq_nonneg (a.re - b.re)
+  have h2 : 0 ≤ (a.im - b.im) * (a.im - b.im) := int_sq_nonneg (a.im - b.im)
+  have heq : (2 * (a.re * a.re + a.im * a.im) + 2 * (b.re * b.re + b.im * b.im))
+             - ((a.re + b.re) * (a.re + b.re) + (a.im + b.im) * (a.im + b.im))
+             = (a.re - b.re) * (a.re - b.re) + (a.im - b.im) * (a.im - b.im) := by
+    grind
+  omega
+
+/-- Theorem 6b (Strictly Causal 1-Pass Complex StateFlow Damped Bound):
+    For inter-layer transport `S_tilde = w * S_curr + g * S_prev` with damped recurrence
+    `|w|^2 ≤ 1` and bounded transport gain `|g|^2 ≤ 1`,
+    `|S_tilde|^2 ≤ 2 * |S_curr|^2 + 2 * |S_prev|^2` (exact 1-step energy bound). -/
+theorem complex_stateflow_damped_bound
+    (w g sCurr sPrev : Complex2)
+    (hw : w.normSq ≤ 1)
+    (hg : g.normSq ≤ 1) :
+    (Complex2.add (Complex2.mul w sCurr) (Complex2.mul g sPrev)).normSq ≤
+      2 * sCurr.normSq + 2 * sPrev.normSq := by
+  have htri := complex_add_normSq_le_two_sum (Complex2.mul w sCurr) (Complex2.mul g sPrev)
+  have hc1 := complex_damped_contraction w sCurr hw
+  have hc2 := complex_damped_contraction g sPrev hg
+  omega
 
 end FourD

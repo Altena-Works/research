@@ -68,13 +68,13 @@ TOPICS = [
     },
     {
         "topic": "fourd",
-        "version": "v0.2",
-        "en_pdf": "FourD_v0_2_EN.pdf",
-        "ja_pdf": "FourD_v0_2_JA.pdf",
-        "html_script": "scripts/build_fourd_v02_pdfs.py",
+        "version": "v0.3",
+        "en_pdf": "FourD_v0_3_EN.pdf",
+        "ja_pdf": "FourD_v0_3_JA.pdf",
+        "html_script": "scripts/build_fourd_v03_pdfs.py",
         "en_fn": "build_en",
         "ja_fn": "build_ja",
-        "keywords": ["fourd", "tokenizer-free", "o1-state", "prime-log", "complex-ssm", "2d-rper", "cuda", "rust", "lean4"],
+        "keywords": ["fourd", "tokenizer-free", "o1-state", "prime-log", "complex-ssm", "complex-wy-spec", "gauge-manifold", "stateflow", "2d-rper", "cuda", "rust", "lean4"],
     },
     {
         "topic": "local-intervention-4d",

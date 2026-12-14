@@ -438,8 +438,77 @@ def make_fig4():
 </svg>'''
     render_svg_and_png("fig4_fourd_v02_multilingual_and_scaling", svg)
 
+def make_fig5():
+    # Panel 01: Lossless Complex-WY-Spec (4-tok, 0.0 FP64 diff) + Gauge-Manifold G=4 (3.16x compression)
+    bars1 = [
+        ("Seq 4-Tok SSM",        363.84, "#9A9A9A", "363.8 us (1.00x)"),
+        ("Complex-WY-Spec 4T",   182.77, "#4A7FD4", "182.8 us (1.99x | 0.0 diff)"),
+        ("Dense 16L Weights",     16.00, "#9A9A9A", "16.00 MB (1.404 ms/step)"),
+        ("Gauge-Manifold G=4",     5.06, "#4C9675", "5.06 MB (3.16x comp | 1.476 ms)"),
+    ]
+    p1 = []
+    for idx, (lbl, val, col, txt) in enumerate(bars1):
+        by = 124 + idx * 54 + (14 if idx >= 2 else 0)
+        denom = 400.0 if idx < 2 else 18.0
+        bw = max(12.0, (val / denom) * 180.0)
+        p1.append(f'<text x="36" y="{by+14}" font-family="{FONT}" font-size="10" font-weight="{"600" if idx in (1,3) else "400"}" fill="#1A1A1A">{lbl}</text>')
+        p1.append(f'<rect x="164" y="{by}" width="{bw:.1f}" height="20" fill="{col}" stroke="#CCCCCC" stroke-width="0.5"/>')
+        p1.append(f'<text x="{164+bw+8:.1f}" y="{by+14}" font-family="{FONT}" font-size="9.5" font-weight="{"600" if idx in (1,3) else "400"}" fill="#1A1A1A">{txt}</text>')
+    p1.append('<line x1="36" y1="234" x2="555" y2="234" stroke="#EEEEEE" stroke-width="1"/>')
+    p1.append(f'<text x="36" y="372" font-family="{FONT}" font-size="9.2" fill="#636363">Pure-Rust CPU (rustc -O, zero GPU): 0 argmax mismatches, 4.0x weight-read amortization.</text>')
+
+    # Panel 02: Strictly O(1) Prime-Log Complex SSM Step Latency Across 1k -> 128k (0 B state growth!)
+    ctxs = ["1k", "4k", "16k", "64k", "128k"]
+    vals = [1.777, 1.763, 1.767, 1.772, 1.769]
+    def tx(i): return 668.0 + i * 84.0
+    def ty(us): return 325.0 - (us / 2.5) * 190.0
+    p2 = []
+    for v in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]:
+        y = ty(v)
+        p2.append(f'<line x1="652" y1="{y:.1f}" x2="1028" y2="{y:.1f}" stroke="#EFEFEF" stroke-width="1"/>')
+        p2.append(f'<text x="644" y="{y+3.5:.1f}" text-anchor="end" font-family="{FONT}" font-size="9" fill="#636363">{v:.1f} us</text>')
+    p2.append('<line x1="652" y1="130" x2="652" y2="325" stroke="#1A1A1A" stroke-width="1"/>')
+    p2.append('<line x1="652" y1="325" x2="1028" y2="325" stroke="#1A1A1A" stroke-width="1"/>')
+    pts = " ".join(f"{tx(i):.1f},{ty(v):.1f}" for i, v in enumerate(vals))
+    p2.append(f'<polyline points="{pts}" fill="none" stroke="#4A7FD4" stroke-width="2.5"/>')
+    for i, (lab, v) in enumerate(zip(ctxs, vals)):
+        x, y = tx(i), ty(v)
+        p2.append(f'<rect x="{x-3.5:.1f}" y="{y-3.5:.1f}" width="7" height="7" fill="#4A7FD4"/>')
+        p2.append(f'<text x="{x:.1f}" y="{y-10:.1f}" text-anchor="middle" font-family="{FONT}" font-size="9" font-weight="600" fill="#4A7FD4">{v:.3f}</text>')
+        p2.append(f'<text x="{x:.1f}" y="344" text-anchor="middle" font-family="{FONT}" font-size="9.5" fill="#1A1A1A">{lab}</text>')
+    p2.append(f'<text x="615" y="372" font-family="{FONT}" font-size="9.2" fill="#636363">O(1) state = 128 KB/layer (0 B growth from 1k to 128k); Lean Thm 6 StateFlow bounded.</text>')
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="405" viewBox="0 0 1080 405">
+  <rect width="1080" height="405" fill="#FFFFFF"/>
+  <text x="36" y="40" font-family="{FONT}" font-size="18.5" font-weight="300" fill="#1A1A1A">Pure-Rust CPU: Complex-WY-Spec, Gauge-Manifold &amp; O(1) 128k Scaling</text>
+  <line x1="36" y1="56" x2="1044" y2="56" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="665" y="32" font-family="{FONT}" font-size="10" fill="#636363">WY-SPEC 4T</text>
+  <text x="665" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4A7FD4">1.99x / 0.0 Diff</text>
+  <line x1="782" y1="20" x2="782" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="796" y="32" font-family="{FONT}" font-size="10" fill="#636363">GAUGE G=4</text>
+  <text x="796" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4C9675">3.16x Comp</text>
+  <line x1="900" y1="20" x2="900" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="914" y="32" font-family="{FONT}" font-size="10" fill="#636363">1k-&gt;128k STATE</text>
+  <text x="914" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#1A1A1A">+0 B Flat</text>
+
+  <text x="36" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4A7FD4">01</text>
+  <text x="56" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">4-Token Spec Verification &amp; G=4 Weights</text>
+  <text x="555" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">PURE-RUST CPU</text>
+  {"".join(p1)}
+
+  <line x1="585" y1="72" x2="585" y2="380" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="615" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4C9675">02</text>
+  <text x="635" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">Prime-Log O(1) Step Latency (1k - 128k)</text>
+  <text x="1044" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">ZERO KV GROWTH</text>
+  {"".join(p2)}
+</svg>'''
+    render_svg_and_png("fig5_fourd_v03_spec_and_gauge_manifold", svg)
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
+    make_fig5()
