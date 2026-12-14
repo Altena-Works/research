@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #1A1A1A; }
+    .title { font-family: 'Segoe UI Light', 'Segoe UI', Arial, sans-serif; font-size: 14.5px; font-weight: 300; }
+    .ax { font-size: 9.2px; fill: #636363; }
+    .lbl { font-size: 9.4px; fill: #1A1A1A; }
+    .val { font-size: 8.8px; font-weight: 600; fill: #1A1A1A; }
+    .muted { font-size: 8.6px; fill: #636363; }
+  </style>
+</defs>
+<rect width="640" height="260" rx="0" fill="#FFFFFF"/>
+<text x="20" y="26" class="title" font-family="Segoe UI Light, Segoe UI, Arial, sans-serif" font-weight="300">Synthetic Separation Margin: Analytic θ*(L) vs. Fixed θ = 0.500 rad</text>
+<line x1="20" y1="36" x2="620" y2="36" stroke="#DCDCDC" stroke-width="1"/>
+<text x="165" y="80" text-anchor="end" class="lbl">L = 5  (θ* = 0.613 rad)</text>
+<rect x="175" y="62" width="200.8" height="15" rx="0" fill="#4A7FD4"/>
+<text x="381.8" y="73.5" class="val">0.5284</text>
+<rect x="175" y="80" width="187.3" height="15" rx="0" fill="#B8B8B8"/>
+<text x="368.3" y="91.5" class="muted">0.4928</text>
+<text x="165" y="134" text-anchor="end" class="lbl">L = 16 (θ* = 0.423 rad)</text>
+<rect x="175" y="116" width="294.9" height="15" rx="0" fill="#4A7FD4"/>
+<text x="475.9" y="127.5" class="val">0.7761</text>
+<rect x="175" y="134" width="285.2" height="15" rx="0" fill="#B8B8B8"/>
+<text x="466.2" y="145.5" class="muted">0.7506</text>
+<text x="165" y="188" text-anchor="end" class="lbl">L = 48 (θ* = 0.285 rad)</text>
+<rect x="175" y="170" width="340.6" height="15" rx="0" fill="#4A7FD4"/>
+<text x="521.6" y="181.5" class="val">0.8962</text>
+<rect x="175" y="188" width="291.1" height="15" rx="0" fill="#B8B8B8"/>
+<text x="472.1" y="199.5" class="muted">0.7662</text>
+<rect x="175" y="232" width="9" height="9" rx="0" fill="#4A7FD4"/><text x="189" y="240" class="muted">Analytic θ*(L)</text>
+<rect x="295" y="232" width="9" height="9" rx="0" fill="#B8B8B8"/><text x="309" y="240" class="muted">Fixed θ = 0.500 rad</text>
+</svg>

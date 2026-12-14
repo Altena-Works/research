@@ -687,4 +687,68 @@ theorem affine32_invertible_of_mul_inv (f : Affine32) (aInv : UInt32)
 
 end TheoremP5_6
 
+/-! ============================================================================
+    THEOREM P5-7: Quaternion Associativity, Parallel Binary-Tree Reduction
+                  Equivalence & Power Norm Multiplicativity (v0.6)
+    ============================================================================ -/
+
+section TheoremP5_7
+
+/-- Left identity: `1 * q = q`. -/
+theorem quat_one_mul (q : Quat) : Quat.mul Quat.one q = q := by
+  cases q
+  unfold Quat.mul Quat.one
+  simp only [Quat.mk.injEq]
+  refine ⟨by grind, by grind, by grind, by grind⟩
+
+/-- Right identity: `q * 1 = q`. -/
+theorem quat_mul_one (q : Quat) : Quat.mul q Quat.one = q := by
+  cases q
+  unfold Quat.mul Quat.one
+  simp only [Quat.mk.injEq]
+  refine ⟨by grind, by grind, by grind, by grind⟩
+
+/-- Theorem P5-7a (Quaternion Associativity): `(a * b) * c = a * (b * c)`. -/
+theorem quat_mul_assoc (a b c : Quat) :
+    Quat.mul (Quat.mul a b) c = Quat.mul a (Quat.mul b c) := by
+  cases a; cases b; cases c
+  unfold Quat.mul
+  simp only [Quat.mk.injEq]
+  refine ⟨by grind, by grind, by grind, by grind⟩
+
+/-- Ordered quaternion product of a byte-patch list. -/
+def quatProd : List Quat → Quat
+  | [] => Quat.one
+  | x :: xs => Quat.mul x (quatProd xs)
+
+/-- Theorem P5-7b (Parallel Binary-Tree Reduction Equivalence):
+    Any associative binary-tree split `xs ++ ys` evaluates to the exact same
+    quaternion product as sequential composition. -/
+theorem quat_prod_append (xs ys : List Quat) :
+    quatProd (xs ++ ys) = Quat.mul (quatProd xs) (quatProd ys) := by
+  induction xs with
+  | nil =>
+    simp [quatProd, quat_one_mul]
+  | cons x rest ih =>
+    simp only [List.cons_append, quatProd, ih, quat_mul_assoc]
+
+/-- Exact integer-exponent quaternion power `q^n`. -/
+def quatPow (q : Quat) : Nat → Quat
+  | 0 => Quat.one
+  | n + 1 => Quat.mul q (quatPow q n)
+
+/-- Theorem P5-7c (Power Norm Multiplicativity):
+    `|q^n|^2 = (|q|^2)^n`, the exact ring-level backbone of the fixed-table
+    mean-axis expectation `‖q̄^L‖² = (cos²θ + sin²θ ‖ū‖²)^L`. -/
+theorem quat_pow_normSq (q : Quat) (n : Nat) :
+    (quatPow q n).normSq = q.normSq ^ n := by
+  induction n with
+  | zero =>
+    unfold quatPow Quat.one Quat.normSq
+    simp [Int.pow_zero]
+  | succ k ih =>
+    simp only [quatPow, quat_mul_normSq, ih, Int.pow_succ, Int.mul_comm]
+
+end TheoremP5_7
+
 end Paper5PhaseCP

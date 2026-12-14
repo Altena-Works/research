@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="290" viewBox="0 0 640 290" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #1A1A1A; }
+    .title { font-family: 'Segoe UI Light', 'Segoe UI', Arial, sans-serif; font-size: 14.5px; font-weight: 300; }
+    .ax { font-size: 9.2px; fill: #636363; }
+    .lbl { font-size: 9.4px; fill: #1A1A1A; }
+    .val { font-size: 8.8px; font-weight: 600; fill: #1A1A1A; }
+    .muted { font-size: 8.6px; fill: #636363; }
+  </style>
+</defs>
+<rect width="640" height="290" rx="0" fill="#FFFFFF"/>
+<text x="20" y="26" class="title" font-family="Segoe UI Light, Segoe UI, Arial, sans-serif" font-weight="300">Persistent Packed INT4 Key Storage vs. 2,000-Passage Mean Top-1</text>
+<line x1="20" y1="36" x2="620" y2="36" stroke="#DCDCDC" stroke-width="1"/>
+<line x1="64" y1="216.7" x2="604" y2="216.7" stroke="#EFEFEF" stroke-width="1"/>
+<text x="56" y="219.7" text-anchor="end" class="ax">80%</text>
+<line x1="64" y1="173.3" x2="604" y2="173.3" stroke="#EFEFEF" stroke-width="1"/>
+<text x="56" y="176.3" text-anchor="end" class="ax">85%</text>
+<line x1="64" y1="130.0" x2="604" y2="130.0" stroke="#EFEFEF" stroke-width="1"/>
+<text x="56" y="133.0" text-anchor="end" class="ax">90%</text>
+<line x1="64" y1="86.7" x2="604" y2="86.7" stroke="#EFEFEF" stroke-width="1"/>
+<text x="56" y="89.7" text-anchor="end" class="ax">95%</text>
+<line x1="78.4" y1="52" x2="78.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="78.4" y="248" text-anchor="middle" class="ax">0.5×</text>
+<line x1="150.4" y1="52" x2="150.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="150.4" y="248" text-anchor="middle" class="ax">1×</text>
+<line x1="222.4" y1="52" x2="222.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="222.4" y="248" text-anchor="middle" class="ax">1.5×</text>
+<line x1="294.4" y1="52" x2="294.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="294.4" y="248" text-anchor="middle" class="ax">2×</text>
+<line x1="366.4" y1="52" x2="366.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="366.4" y="248" text-anchor="middle" class="ax">2.5×</text>
+<line x1="438.4" y1="52" x2="438.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="438.4" y="248" text-anchor="middle" class="ax">3×</text>
+<line x1="510.4" y1="52" x2="510.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="510.4" y="248" text-anchor="middle" class="ax">3.5×</text>
+<line x1="582.4" y1="52" x2="582.4" y2="234" stroke="#F4F4F4" stroke-width="1"/>
+<text x="582.4" y="248" text-anchor="middle" class="ax">4×</text>
+<rect x="64" y="52" width="540" height="182" rx="0" fill="none" stroke="#B8B8B8" stroke-width="1"/>
+<text x="334.0" y="264" text-anchor="middle" class="ax">Persistent Packed INT4 Key Bytes / Raw Text (excluding temporary search buffers)</text>
+<text x="18" y="143.0" text-anchor="middle" class="ax" transform="rotate(-90 18 143.0)">Mean Top-1 (%)</text>
+<rect x="103.7" y="220.6" width="7.0" height="7.0" rx="0" fill="#636363" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="115.2" y="227.1" class="val" style="font-size:8.2px; fill:#636363;">Fixed-24B (79.1%)</text>
+<rect x="151.2" y="162.4" width="7.0" height="7.0" rx="0" fill="#636363" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="162.7" y="168.9" class="val" style="font-size:8.2px; fill:#636363;">Fixed-16B (85.9%)</text>
+<rect x="200.2" y="146.7" width="7.0" height="7.0" rx="0" fill="#636363" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="211.7" y="153.2" class="val" style="font-size:8.2px; fill:#636363;">Fixed-12B (87.7%)</text>
+<rect x="295.2" y="111.9" width="7.0" height="7.0" rx="0" fill="#636363" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="306.7" y="124.4" class="val" style="font-size:8.2px; fill:#636363;">Fixed-8B (91.7%)</text>
+<rect x="481.0" y="78.1" width="7.0" height="7.0" rx="0" fill="#636363" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="492.5" y="84.6" class="val" style="font-size:8.2px; fill:#636363;">Fixed-5B (95.6%)</text>
+<rect x="298.1" y="90.6" width="7.0" height="7.0" rx="0" fill="#E58343" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="229.6" y="86.1" class="val" style="font-size:8.2px; fill:#E58343;">CDC (94.1%)</text>
+<rect x="359.3" y="74.3" width="8.5" height="8.5" rx="0" fill="#4A7FD4" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="345.5" y="68.5" class="val" style="font-size:8.2px; fill:#4A7FD4;">UTF8-Heuristic (95.9%)</text>
+<rect x="450.7" y="115.0" width="7.0" height="7.0" rx="0" fill="#7E6BC4" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="356.2" y="130.5" class="val" style="font-size:8.2px; fill:#7E6BC4;">ECPBC-Reset (91.3%)</text>
+<rect x="550.1" y="109.2" width="7.0" height="7.0" rx="0" fill="#4C9675" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="449.6" y="104.7" class="val" style="font-size:8.2px; fill:#4C9675;">ECPBC-Carry (92.0%)</text>
+</svg>

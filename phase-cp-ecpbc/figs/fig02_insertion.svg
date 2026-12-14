@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="290" viewBox="0 0 680 290" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #1A1A1A; }
+    .title { font-family: 'Segoe UI Light', 'Segoe UI', Arial, sans-serif; font-size: 14.5px; font-weight: 300; }
+    .ax { font-size: 9.2px; fill: #636363; }
+    .lbl { font-size: 9.4px; fill: #1A1A1A; }
+    .val { font-size: 8.8px; font-weight: 600; fill: #1A1A1A; }
+    .muted { font-size: 8.6px; fill: #636363; }
+  </style>
+</defs>
+<rect width="680" height="290" rx="0" fill="#FFFFFF"/>
+<text x="20" y="26" class="title" font-family="Segoe UI Light, Segoe UI, Arial, sans-serif" font-weight="300">Prefix-Insertion Top-1 under Shared Axes (3 Seeds, Packed INT4)</text>
+<line x1="20" y1="36" x2="660" y2="36" stroke="#DCDCDC" stroke-width="1"/>
+<line x1="62" y1="219.5" x2="650" y2="219.5" stroke="#EFEFEF" stroke-width="1"/>
+<text x="54" y="222.5" text-anchor="end" class="ax">40%</text>
+<line x1="62" y1="169.3" x2="650" y2="169.3" stroke="#EFEFEF" stroke-width="1"/>
+<text x="54" y="172.3" text-anchor="end" class="ax">60%</text>
+<line x1="62" y1="119.2" x2="650" y2="119.2" stroke="#EFEFEF" stroke-width="1"/>
+<text x="54" y="122.2" text-anchor="end" class="ax">80%</text>
+<line x1="62" y1="69.0" x2="650" y2="69.0" stroke="#EFEFEF" stroke-width="1"/>
+<text x="54" y="72.0" text-anchor="end" class="ax">100%</text>
+<rect x="62" y="54" width="588" height="178" rx="0" fill="none" stroke="#B8B8B8" stroke-width="1"/>
+<text x="18" y="143.0" text-anchor="middle" class="ax" transform="rotate(-90 18 143.0)">head_ins Top-1 (%)</text>
+<rect x="80.0" y="79.1" width="22" height="152.9" rx="0" fill="#4A7FD4"/>
+<line x1="91.0" y1="77.3" x2="91.0" y2="80.9" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="88.0" y1="77.3" x2="94.0" y2="77.3" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="88.0" y1="80.9" x2="94.0" y2="80.9" stroke="#1A1A1A" stroke-width="1"/>
+<text x="91.0" y="73.3" text-anchor="middle" class="val" style="font-size:7.6px;">96.0</text>
+<rect x="106.0" y="82.1" width="22" height="149.9" rx="0" fill="#B8B8B8"/>
+<line x1="117.0" y1="80.4" x2="117.0" y2="83.8" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="114.0" y1="80.4" x2="120.0" y2="80.4" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="114.0" y1="83.8" x2="120.0" y2="83.8" stroke="#1A1A1A" stroke-width="1"/>
+<text x="117.0" y="76.4" text-anchor="middle" class="val" style="font-size:7.6px;">94.8</text>
+<text x="104.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">UTF8-Heur</text>
+<rect x="164.0" y="84.6" width="22" height="147.4" rx="0" fill="#4A7FD4"/>
+<line x1="175.0" y1="83.6" x2="175.0" y2="85.7" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="172.0" y1="83.6" x2="178.0" y2="83.6" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="172.0" y1="85.7" x2="178.0" y2="85.7" stroke="#1A1A1A" stroke-width="1"/>
+<text x="175.0" y="79.6" text-anchor="middle" class="val" style="font-size:7.6px;">93.8</text>
+<rect x="190.0" y="86.6" width="22" height="145.4" rx="0" fill="#B8B8B8"/>
+<line x1="201.0" y1="84.8" x2="201.0" y2="88.4" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="198.0" y1="84.8" x2="204.0" y2="84.8" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="198.0" y1="88.4" x2="204.0" y2="88.4" stroke="#1A1A1A" stroke-width="1"/>
+<text x="201.0" y="80.8" text-anchor="middle" class="val" style="font-size:7.6px;">93.0</text>
+<text x="188.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">CDC</text>
+<rect x="248.0" y="89.7" width="22" height="142.3" rx="0" fill="#4A7FD4"/>
+<line x1="259.0" y1="87.6" x2="259.0" y2="91.7" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="256.0" y1="87.6" x2="262.0" y2="87.6" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="256.0" y1="91.7" x2="262.0" y2="91.7" stroke="#1A1A1A" stroke-width="1"/>
+<text x="259.0" y="83.6" text-anchor="middle" class="val" style="font-size:7.6px;">91.8</text>
+<rect x="274.0" y="109.2" width="22" height="122.8" rx="0" fill="#B8B8B8"/>
+<line x1="285.0" y1="105.1" x2="285.0" y2="113.2" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="282.0" y1="105.1" x2="288.0" y2="105.1" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="282.0" y1="113.2" x2="288.0" y2="113.2" stroke="#1A1A1A" stroke-width="1"/>
+<text x="285.0" y="101.1" text-anchor="middle" class="val" style="font-size:7.6px;">84.0</text>
+<text x="272.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">Fixed-5B</text>
+<rect x="332.0" y="94.7" width="22" height="137.3" rx="0" fill="#4A7FD4"/>
+<line x1="343.0" y1="92.5" x2="343.0" y2="96.8" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="340.0" y1="92.5" x2="346.0" y2="92.5" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="340.0" y1="96.8" x2="346.0" y2="96.8" stroke="#1A1A1A" stroke-width="1"/>
+<text x="343.0" y="88.5" text-anchor="middle" class="val" style="font-size:7.6px;">89.8</text>
+<rect x="358.0" y="113.1" width="22" height="118.9" rx="0" fill="#B8B8B8"/>
+<line x1="369.0" y1="111.4" x2="369.0" y2="114.8" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="366.0" y1="111.4" x2="372.0" y2="111.4" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="366.0" y1="114.8" x2="372.0" y2="114.8" stroke="#1A1A1A" stroke-width="1"/>
+<text x="369.0" y="107.4" text-anchor="middle" class="val" style="font-size:7.6px;">82.4</text>
+<text x="356.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">ECPBC-Car</text>
+<rect x="416.0" y="107.2" width="22" height="124.8" rx="0" fill="#4A7FD4"/>
+<line x1="427.0" y1="105.8" x2="427.0" y2="108.6" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="424.0" y1="105.8" x2="430.0" y2="105.8" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="424.0" y1="108.6" x2="430.0" y2="108.6" stroke="#1A1A1A" stroke-width="1"/>
+<text x="427.0" y="101.8" text-anchor="middle" class="val" style="font-size:7.6px;">84.8</text>
+<rect x="442.0" y="132.0" width="22" height="100.0" rx="0" fill="#B8B8B8"/>
+<line x1="453.0" y1="129.6" x2="453.0" y2="134.4" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="450.0" y1="129.6" x2="456.0" y2="129.6" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="450.0" y1="134.4" x2="456.0" y2="134.4" stroke="#1A1A1A" stroke-width="1"/>
+<text x="453.0" y="125.6" text-anchor="middle" class="val" style="font-size:7.6px;">74.9</text>
+<text x="440.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">ECPBC-Res</text>
+<rect x="500.0" y="144.5" width="22" height="87.5" rx="0" fill="#4A7FD4"/>
+<line x1="511.0" y1="142.8" x2="511.0" y2="146.2" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="508.0" y1="142.8" x2="514.0" y2="142.8" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="508.0" y1="146.2" x2="514.0" y2="146.2" stroke="#1A1A1A" stroke-width="1"/>
+<text x="511.0" y="138.8" text-anchor="middle" class="val" style="font-size:7.6px;">69.9</text>
+<rect x="526.0" y="167.1" width="22" height="64.9" rx="0" fill="#B8B8B8"/>
+<line x1="537.0" y1="162.3" x2="537.0" y2="171.9" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="534.0" y1="162.3" x2="540.0" y2="162.3" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="534.0" y1="171.9" x2="540.0" y2="171.9" stroke="#1A1A1A" stroke-width="1"/>
+<text x="537.0" y="158.3" text-anchor="middle" class="val" style="font-size:7.6px;">60.9</text>
+<text x="524.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">Fixed-12B</text>
+<rect x="584.0" y="183.0" width="22" height="49.0" rx="0" fill="#4A7FD4"/>
+<line x1="595.0" y1="172.5" x2="595.0" y2="193.4" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="592.0" y1="172.5" x2="598.0" y2="172.5" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="592.0" y1="193.4" x2="598.0" y2="193.4" stroke="#1A1A1A" stroke-width="1"/>
+<text x="595.0" y="168.5" text-anchor="middle" class="val" style="font-size:7.6px;">54.6</text>
+<rect x="610.0" y="213.6" width="22" height="18.4" rx="0" fill="#B8B8B8"/>
+<line x1="621.0" y1="203.5" x2="621.0" y2="223.7" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="618.0" y1="203.5" x2="624.0" y2="203.5" stroke="#1A1A1A" stroke-width="1"/>
+<line x1="618.0" y1="223.7" x2="624.0" y2="223.7" stroke="#1A1A1A" stroke-width="1"/>
+<text x="621.0" y="199.5" text-anchor="middle" class="val" style="font-size:7.6px;">42.3</text>
+<text x="608.0" y="247" text-anchor="middle" class="lbl" style="font-size:8.6px;">Fixed-24B</text>
+<rect x="62" y="266" width="9" height="9" rx="0" fill="#4A7FD4"/><text x="76" y="274" class="muted">θ = 0.425 rad (mean ± 1 SD across 3 shared-axis seeds)</text>
+<rect x="382" y="266" width="9" height="9" rx="0" fill="#B8B8B8"/><text x="396" y="274" class="muted">θ = 0.500 rad (identical axes)</text>
+</svg>

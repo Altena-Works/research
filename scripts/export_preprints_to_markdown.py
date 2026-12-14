@@ -51,13 +51,13 @@ TOPICS = [
     },
     {
         "topic": "phase-cp-ecpbc",
-        "version": "v0.5",
-        "en_pdf": "Phase_CP_ECPBC_v0_5_en.pdf",
-        "ja_pdf": "Phase_CP_ECPBC_v0_5_ja.pdf",
-        "html_script": "scripts/build_paper5_v05.py",
+        "version": "v0.6",
+        "en_pdf": "Phase_CP_ECPBC_v0_6_en.pdf",
+        "ja_pdf": "Phase_CP_ECPBC_v0_6_ja.pdf",
+        "html_script": "scripts/build_paper5_v06.py",
         "en_fn": "build_en",
         "ja_fn": "build_ja",
-        "keywords": ["phase-cp", "ecpbc", "tokenizer-free", "su2-quaternion", "theta-star", "packed-int4", "gpu-free-gen", "edit-resync", "lean4"],
+        "keywords": ["phase-cp", "ecpbc", "tokenizer-free", "su2-quaternion", "theta-star", "packed-int4", "shared-axes", "gpu-free-gen", "edit-resync", "lean4"],
     },
     {
         "topic": "prompt0-reversible-control",
