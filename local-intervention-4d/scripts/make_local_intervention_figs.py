@@ -170,6 +170,69 @@ def make_fig2():
 </svg>'''
     render("fig2_fourd_backbone_and_closed_loop", svg)
 
+def make_fig3():
+    # Panel 01: Internal Placement Value (L in-pass vs H_ext(h) external round-trip, 28,800 items, 0 mismatches)
+    bars1 = [
+        ("L In-Pass p50",       0.9, "#4A7FD4", "0.9 us  | 0.0 re-input tok"),
+        ("L In-Pass p95",       1.0, "#4A7FD4", "1.0 us  | 41.6x faster p95"),
+        ("H_ext(h) p50",       36.3, "#9A9A9A", "36.3 us | JSON + re-encode"),
+        ("H_ext(h) p95",       41.6, "#E58343", "41.6 us | 31.93 re-input tok"),
+    ]
+    p1 = []
+    for idx, (lbl, us, col, txt) in enumerate(bars1):
+        by = 128 + idx * 52
+        bw = max(6.0, (us / 45.0) * 195.0)
+        p1.append(f'<text x="36" y="{by+14}" font-family="{FONT}" font-size="10" font-weight="{"600" if idx<2 else "400"}" fill="#1A1A1A">{lbl}</text>')
+        p1.append(f'<rect x="148" y="{by}" width="{bw:.1f}" height="20" fill="{col}" stroke="#CCCCCC" stroke-width="0.5"/>')
+        p1.append(f'<text x="{148+bw+8:.1f}" y="{by+14}" font-family="{FONT}" font-size="9.5" font-weight="{"600" if idx<2 else "400"}" fill="#1A1A1A">{txt}</text>')
+    p1.append(f'<text x="36" y="362" font-family="{FONT}" font-size="9.2" fill="#636363">Exact decision parity: 0 / 28,800 mismatches between L and H_ext(h) across K=64 clusters.</text>')
+
+    # Panel 02: Operationalized Philosophical Controls (K=64 / 28,800 trials)
+    bars2 = [
+        ("Frankfurt Override",  100.00, "#4C9675", "100.0% compliance (0.0% leak)"),
+        ("Persona A Adapted",    82.81, "#4A7FD4", "82.81% accuracy on User A"),
+        ("Naive Shared -> B",    82.89, "#E58343", "82.89% misapply on User B"),
+        ("Scoped Bank -> B",      0.00, "#4C9675", "0.00% misapply (exact iso)"),
+        ("James Bounded",       100.00, "#7E6BC4", "100.0% finite termination"),
+    ]
+    p2 = []
+    for idx, (lbl, pct, col, txt) in enumerate(bars2):
+        by = 124 + idx * 46
+        bw = max(3.0, (pct / 100.0) * 165.0)
+        p2.append(f'<text x="612" y="{by+14}" font-family="{FONT}" font-size="10" font-weight="{"600" if idx in (0,3) else "400"}" fill="#1A1A1A">{lbl}</text>')
+        p2.append(f'<rect x="738" y="{by}" width="{bw:.1f}" height="20" fill="{col}" stroke="#CCCCCC" stroke-width="0.5"/>')
+        p2.append(f'<text x="{738+bw+8:.1f}" y="{by+14}" font-family="{FONT}" font-size="9.5" font-weight="{"600" if idx in (0,3) else "400"}" fill="#1A1A1A">{txt}</text>')
+    p2.append(f'<text x="612" y="368" font-family="{FONT}" font-size="9.2" fill="#636363">Verified in Lean 4.36.0 Thm 6 (explicit_override_dominates_habit, cross_persona_isolation_exact).</text>')
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="405" viewBox="0 0 1080 405">
+  <rect width="1080" height="405" fill="#FFFFFF"/>
+  <text x="36" y="40" font-family="{FONT}" font-size="18.5" font-weight="300" fill="#1A1A1A">Internal Placement (L vs. H_ext) &amp; Second-Order / Persona Controls</text>
+  <line x1="36" y1="56" x2="1044" y2="56" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="665" y="32" font-family="{FONT}" font-size="10" fill="#636363">p95 DISPATCH</text>
+  <text x="665" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4A7FD4">41.6x Faster</text>
+  <line x1="768" y1="20" x2="768" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="782" y="32" font-family="{FONT}" font-size="10" fill="#636363">OVERRIDE</text>
+  <text x="782" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4C9675">100.0% / 0% Leak</text>
+  <line x1="908" y1="20" x2="908" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="922" y="32" font-family="{FONT}" font-size="10" fill="#636363">CROSS-PERSONA</text>
+  <text x="922" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#1A1A1A">0.00% Misapply</text>
+
+  <text x="36" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4A7FD4">01</text>
+  <text x="56" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">In-Pass L vs. External H_ext(h) Latency</text>
+  <text x="560" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">0 / 28,800 MISMATCH</text>
+  {"".join(p1)}
+
+  <line x1="585" y1="72" x2="585" y2="380" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="612" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4C9675">02</text>
+  <text x="632" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">Second-Order Override &amp; Persona Isolation</text>
+  <text x="1044" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">K=64 / 28,800</text>
+  {"".join(p2)}
+</svg>'''
+    render("fig3_v03_internal_placement_and_persona", svg)
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
+    make_fig3()

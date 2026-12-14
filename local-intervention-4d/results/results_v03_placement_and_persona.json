@@ -1,0 +1,36 @@
+{
+  "version": "v0.3",
+  "hardware": "CPU-Only (Zero Local GPU)",
+  "internal_placement_L_vs_Hext": {
+    "total_items_checked": 28800,
+    "decision_mismatches_L_vs_Hext": 0,
+    "L_in_pass_p50_us": 0.9,
+    "L_in_pass_p95_us": 1.0,
+    "H_ext_roundtrip_p50_us": 36.3,
+    "H_ext_roundtrip_p95_us": 41.6,
+    "p95_dispatch_speedup_x": 41.6,
+    "reinput_tokens_per_turn_L": 0.0,
+    "reinput_tokens_per_turn_Hext": 31.93
+  },
+  "philosophical_controls": {
+    "K_clusters": 64,
+    "total_trials": 28800,
+    "frankfurt_second_order_override": {
+      "strong_habit_trials": 12342,
+      "override_compliance_pct": 100.0,
+      "habit_leakage_pct": 0.0
+    },
+    "cross_persona_isolation": {
+      "persona_A_adapted_acc_pct": 82.81,
+      "naive_shared_B_misapply_pct": 82.89,
+      "persona_scoped_B_misapply_pct": 0.0,
+      "naive_shared_B_acc_pct": 17.19,
+      "persona_scoped_B_acc_pct": 50.09
+    },
+    "james_abstention_horizon": {
+      "unbounded_stall_rate_pct": 100.0,
+      "bounded_deadline_termination_pct": 100.0
+    }
+  },
+  "elapsed_sec": 0.17
+}

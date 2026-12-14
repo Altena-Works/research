@@ -4,7 +4,7 @@
   =======================================================================
   Standalone Lean 4.36.0 (Zero Mathlib, 0 sorry, 0 custom axioms).
 
-  Five core theorem families matching Section 2 of the v0.2 preprint:
+  Six core theorem families matching Section 2 of the v0.3 preprint:
     Theorem 1 (teacher_0101_emits_Y_pos, teacher_0011_emits_Z_pos,
                teacher_ambiguous_always_abstains, teacher_all_masked_never_emits_Y):
       The 16-pattern conservative teacher rule never emits a teacher on
@@ -26,6 +26,10 @@
       on an interaction-ambiguous item (0,0,0,1) where L conservatively abstains,
       the soft-branch mixture reduces identically to p_Y * p_Z (coupling Y's signal
       multiplicatively to p_Z and vanishing when p_Z = 0).
+    Theorem 6 (explicit_override_dominates_habit, cross_persona_isolation_exact):
+      Second-order explicit user directives strictly override learned habit gates
+      regardless of habit probability, and updating Persona A's scoped gate bank
+      leaves any distinct Persona B's gate parameters bit-identically unchanged.
 -/
 
 namespace LocalIntervention4D
@@ -205,5 +209,48 @@ theorem soft_branch_0001_coupled_gradient (S pY pZ : Int) :
     softBranchMix S pY 0  0 0 0 1 = 0 := by
   unfold softBranchMix
   constructor <;> grind
+
+
+/-! ============================================================================
+    Theorem 6: Second-Order Explicit Override & Cross-Persona Isolation
+    ============================================================================ -/
+
+/-- Explicit second-order user directive overriding learned first-order habit gates. -/
+inductive ExplicitDirective where
+  | none
+  | forceOff
+  | forceOn
+deriving DecidableEq
+
+/-- Effective gate firing decision combining explicit directive and learned habit decision. -/
+def effectiveGateDecision (dir : ExplicitDirective) (habitFire : Bool) : Bool :=
+  match dir with
+  | ExplicitDirective.none     => habitFire
+  | ExplicitDirective.forceOff => false
+  | ExplicitDirective.forceOn  => true
+
+/-- Theorem 6a (Frankfurt Second-Order Override Dominance):
+    An explicit user directive (`forceOff` / `forceOn`) strictly determines the effective
+    gate decision regardless of the learned first-order habit `habitFire`. -/
+theorem explicit_override_dominates_habit (habitFire : Bool) :
+    effectiveGateDecision ExplicitDirective.forceOff habitFire = false ∧
+    effectiveGateDecision ExplicitDirective.forceOn  habitFire = true :=
+  ⟨rfl, rfl⟩
+
+/-- Persona-scoped gate bank update: updates only `targetPersona`'s parameters. -/
+def updatePersonaBank {Persona GateState : Type} [DecidableEq Persona]
+    (bank : Persona → GateState) (target : Persona) (newState : GateState) : Persona → GateState :=
+  fun p => if p = target then newState else bank p
+
+/-- Theorem 6b (Exact Cross-Persona Isolation):
+    Updating Persona `A`'s scoped gate bank leaves any distinct Persona `B ≠ A`'s
+    gate parameters bit-identically unchanged (`0.0` cross-persona contamination). -/
+theorem cross_persona_isolation_exact
+    {Persona GateState : Type} [DecidableEq Persona]
+    (bank : Persona → GateState) (pA pB : Persona) (newState : GateState)
+    (hneq : pB ≠ pA) :
+    updatePersonaBank bank pA newState pB = bank pB := by
+  unfold updatePersonaBank
+  simp [hneq]
 
 end LocalIntervention4D

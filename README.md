@@ -13,7 +13,7 @@ This repository collects standalone research preprints (**English & Japanese PDF
 | [`phase-cp-ecpbc/`](phase-cp-ecpbc/) | `v0.3` | `10.5281/zenodo.25148415` (`v0.1` archive) | Preprints (EN/JA), Lean 4.36.0 proofs, Gate E0/E1 & 2×2 edit-robustness scripts & JSON results |
 | [`prompt0-reversible-control/`](prompt0-reversible-control/) | `v0.1` | `—` | Preprints (EN/JA), Lean 4.36.0 proofs, Woodbury P_λ + latched g_c 2×2 unseen-OOD scripts, CUDA kernel & JSON results |
 | [`fourd/`](fourd/) | `v0.2` | `—` | Preprints (EN/JA), Lean 4.36.0 proofs (5 theorems), 3-seed Colab L4 + Pure-Rust/CUDA sm_89 + H=8..64 resonance & 5-script resync results, figures & build scripts |
-| [`local-intervention-4d/`](local-intervention-4d/) | `v0.2` | `—` | Preprints (EN/JA), Lean 4.36.0 proofs (5 theorems), dual-backbone (Attention + O(1) FourD) K=64 (28,800) + G2 + closed-loop 4-turn results, figures & build scripts |
+| [`local-intervention-4d/`](local-intervention-4d/) | `v0.3` | `—` | Preprints (EN/JA PDF+MD), Lean 4.36.0 proofs (6 theorems), dual-backbone K=64 (28,800) + G2 + closed-loop + L vs H_ext + persona isolation results |
 
 > **Note**: New versions and future research topics are maintained exclusively in this repository (`Zenodo Archive` column is `—` for future additions).
 

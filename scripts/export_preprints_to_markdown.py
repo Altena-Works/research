@@ -78,13 +78,13 @@ TOPICS = [
     },
     {
         "topic": "local-intervention-4d",
-        "version": "v0.2",
-        "en_pdf": "Local_Intervention_4D_v0_2_EN.pdf",
-        "ja_pdf": "Local_Intervention_4D_v0_2_JA.pdf",
-        "html_script": "scripts/build_local_intervention_v02_pdfs.py",
+        "version": "v0.3",
+        "en_pdf": "Local_Intervention_4D_v0_3_EN.pdf",
+        "ja_pdf": "Local_Intervention_4D_v0_3_JA.pdf",
+        "html_script": "scripts/build_local_intervention_v03_pdfs.py",
         "en_fn": "build_en",
         "ja_fn": "build_ja",
-        "keywords": ["local-intervention", "counterfactual", "projected-local-backprop", "g2-soft-branch", "closed-loop", "revocation", "lean4"],
+        "keywords": ["local-intervention", "counterfactual", "projected-local-backprop", "g2-soft-branch", "closed-loop", "internal-placement", "persona-isolation", "revocation", "lean4"],
     },
 ]
 

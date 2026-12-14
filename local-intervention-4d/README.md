@@ -1,4 +1,4 @@
-# Local Intervention 4D (`v0.2`)
+# Local Intervention 4D (`v0.3`)
 
 **Title:** *Counterfactual Dual-Axis Intervention and Projected Local Backpropagation for Frozen-Backbone Adaptation*
 
@@ -19,8 +19,12 @@
 - **E1 Dev Suite (2,000 problems):** `0` NFKC overlap, `0` leaks, `y_solo=443`, `z_solo=500` (100% Z-rescue, `82.45%` coverage).
 - **E2/E3 Final (`K=64` clusters, `28,800` problems, incl. `G2` Soft-Branch Proxy & full `K=64` secondary):**
   - **`L vs. H1` (No-Tool):** **`+23.14 pp` `[+21.75, +24.16]`**, cost **`0.7434×` `[0.7195, 0.7696]`** (**PASS Quality & Cost**)
-  - **`L vs. G1` / `L vs. G2` (Soft-Branch Proxy):** `-0.45 pp [-1.42, +0.05]` at **`0.8362×`** (`-16.4%` cost) / `-0.85 pp [-2.11, -0.00]` at **`0.8316×`** (`-16.8%` cost) — strictly lowest-cost Pareto frontier.
+  - **`L vs. G1` / `L vs. G2` (Soft-Branch Proxy):** `-0.45 pp [-1.42, +0.05]` at **`0.8362×`** (`-16.4%` cost) / `-0.85 pp [-2.11, 0.00]` at **`0.8316×`** (`-16.8%` cost) — strictly lowest-cost Pareto frontier.
   - **Full `K=64` 2×2 Transfer & Revocation:** **`+45.15 pp`** pure zero-memo transfer (`41.78% → 86.92%`), **`0 / 28,800`** leaks, **`0.0`** revocation replay diff (`2.832 ms` across all 64 clusters).
 - **Closed-Loop 4-Turn Feedback ($Input_n + Output_{n-1} \to Output_n$, `3,200` chains / `12,800` live turns):**
   - Turn-4 chain survival: **`L = 94.78%` (`5.18×`)** vs. **`H1 = 7.53%` (`6.72×`, `+87.25 pp [+79.29, +92.78]` at `0.7671×` cost)** vs. **`Init = 0.00%` (`4.00×`)**; **`L`** cuts cost by **`16.8% / 17.0%`** vs. `G1` (`97.09% @ 6.20×`) / `G2` (`99.38% @ 6.21×`).
-- **Standalone Lean 4.36.0 (`lean/Local_Intervention_4D_Proofs.lean`):** 5 theorem families (9 identifiers), `0 sorry`, `0 warnings`, zero Mathlib.
+- **Internal Placement (`L` vs. `H_ext(h)`) & Agency Controls (`v0.3` NEW, `K=64 / 28,800` trials):**
+  - **Internal Placement (`L` vs. feature-identical external `H_ext(h)`):** `0 / 28,800` decision mismatches, **`41.6×` lower p95 dispatch latency** (`1.0 µs` vs `41.6 µs`), **`0.0` vs `31.93` re-input tokens/turn**.
+  - **Frankfurt Second-Order Override (`12,342` strong-habit trials):** **`100.0%`** explicit override compliance, **`0.0%`** habit leakage.
+  - **Cross-Persona Isolation (`64` opposing persona pairs):** **`0.00%`** misapplication with persona-scoped banks vs **`82.89%`** under naive shared gates; **James Bounded Abstention:** **`100.0%`** finite termination.
+- **Standalone Lean 4.36.0 (`lean/Local_Intervention_4D_Proofs.lean`):** 6 theorem families (11 identifiers), `0 sorry`, `0 warnings`, zero Mathlib.
