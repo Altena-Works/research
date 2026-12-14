@@ -51,10 +51,13 @@ TOPICS = [
     },
     {
         "topic": "phase-cp-ecpbc",
-        "version": "v0.3",
-        "en_pdf": "Phase_CP_ECPBC_v0_3_en.pdf",
-        "ja_pdf": "Phase_CP_ECPBC_v0_3_ja.pdf",
-        "keywords": ["phase-cp", "ecpbc", "tokenizer-free", "su2-quaternion", "edit-resync", "byte-patching", "lean4"],
+        "version": "v0.4",
+        "en_pdf": "Phase_CP_ECPBC_v0_4_en.pdf",
+        "ja_pdf": "Phase_CP_ECPBC_v0_4_ja.pdf",
+        "html_script": "scripts/build_paper5_v04.py",
+        "en_fn": "build_en",
+        "ja_fn": "build_ja",
+        "keywords": ["phase-cp", "ecpbc", "tokenizer-free", "su2-quaternion", "small-angle", "int4-quantization", "edit-resync", "byte-patching", "lean4"],
     },
     {
         "topic": "prompt0-reversible-control",
@@ -350,7 +353,7 @@ def make_frontmatter(topic: str, version: str, lang: str, title: str, pdf_name: 
     safe_title = title.replace('"', '\\"')
     kw_str = ", ".join(keywords)
     lean_line = f'lean: "../{lean_rel}"\n' if lean_rel else ""
-    thm_line = f"lean_theorems: [{', '.join(thms[:12])}]\n" if thms else ""
+    thm_line = f"lean_theorems: [{', '.join(thms[:32])}]\n" if thms else ""
     return (
         "---\n"
         f'title: "{safe_title}"\n'

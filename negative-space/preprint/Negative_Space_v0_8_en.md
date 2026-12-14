@@ -5,7 +5,7 @@ version: "v0.8"
 lang: "en"
 pdf: "Negative_Space_v0_8_en.pdf"
 lean: "../lean/Negative_Space_Proofs.lean"
-lean_theorems: [twop_set_order_invariant, twop_set_exact_revocation, ringPow_one_sub_bounds, sample_bounded_amplification, truncated_event_amplification, ehard_memory_independence, verifier_precision_ceiling_iff, verifier_precision_ceiling, conditional_latent_trajectory_invariance, capacity_abstention_antitone, capacity_nonabstention_iff_abstention, verifier_precision_threshold_iff]
+lean_theorems: [twop_set_order_invariant, twop_set_exact_revocation, ringPow_one_sub_bounds, sample_bounded_amplification, truncated_event_amplification, ehard_memory_independence, verifier_precision_ceiling_iff, verifier_precision_ceiling, conditional_latent_trajectory_invariance, capacity_abstention_antitone, capacity_nonabstention_iff_abstention, verifier_precision_threshold_iff, geomSum_mul_ident, geomSum_antitone, revocation_finite_N_tv_identity, common_mass_min_eq_max, generalized_finite_N_tv_identity, generalized_finite_N_tv_subsumes_lemma8, coupling_bernoulli_bound, trajectory_irreversibility_coupling_bound]
 keywords: [negative-space, subtractive-adaptation, w-axis, behavioral-control, lean4]
 ---
 

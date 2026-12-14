@@ -2,12 +2,16 @@
   Paper 5: Phase-CP & Entropy-Guided Character-Preserving Byte Chunking (E-CPBC)
   ===============================================================================
   Standalone Lean 4.36.0 formalization (zero Mathlib, 0 gaps, 0 custom axioms).
-  Machine-checks the 4 core structural theorems of Phase-CP / E-CPBC:
+  Machine-checks the 6 core structural theorem families of Phase-CP / E-CPBC (v0.4):
 
     Theorem P5-1 : Unit-Norm Closure & Common-Byte Phase Cancellation (`Phase-CP`)
     Theorem P5-2 : UTF-8 Continuation Guard Preserves Character Boundaries (`E-CPBC`)
     Theorem P5-3 : Hard-Flush Lossless Byte Bijection & Revocation Isolation
     Theorem P5-4 : Iso-Information Patch Count Upper Bound (Division-Free)
+    Theorem P5-5 : Unit-Quaternion Left/Right Context Isometry, Substitution/Swap
+                   Identities & Pure-Imaginary AABB=BBAA Counterexample (v0.4)
+    Theorem P5-6 : Integer Affine Fingerprint Associativity, Identity & Odd
+                   Coefficient Mod-2^k Invertibility (v0.4)
 -/
 
 universe u
@@ -496,5 +500,191 @@ theorem iso_info_patch_count_upper_bound (B : Nat) (patches : List (List Nat)) :
       omega
 
 end TheoremP5_4
+
+
+/-! ============================================================================
+    THEOREM P5-5: Unit-Quaternion Isometry, Substitution/Swap Identities &
+                  Pure-Imaginary AABB = BBAA Counterexample (v0.4)
+    ============================================================================ -/
+
+section TheoremP5_5
+
+/-- Quaternion over exact integers `(w, x, y, z)`. -/
+structure Quat where
+  w : Int
+  x : Int
+  y : Int
+  z : Int
+deriving DecidableEq
+
+def Quat.one : Quat := ⟨1, 0, 0, 0⟩
+def Quat.negOne : Quat := ⟨-1, 0, 0, 0⟩
+
+def Quat.mul (a b : Quat) : Quat :=
+  ⟨ a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+    a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+    a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+    a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w ⟩
+
+def Quat.sub (a b : Quat) : Quat :=
+  ⟨a.w - b.w, a.x - b.x, a.y - b.y, a.z - b.z⟩
+
+def Quat.normSq (q : Quat) : Int :=
+  q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z
+
+def Quat.dot (a b : Quat) : Int :=
+  a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z
+
+/-- Euler's four-square identity: `|a * b|^2 = |a|^2 * |b|^2`. -/
+theorem quat_mul_normSq (a b : Quat) :
+    (Quat.mul a b).normSq = a.normSq * b.normSq := by
+  unfold Quat.mul Quat.normSq
+  simp only
+  grind
+
+/-- Left/right distributivity of quaternion product over subtraction. -/
+theorem quat_mul_sub_left (p x y : Quat) :
+    Quat.sub (Quat.mul p x) (Quat.mul p y) = Quat.mul p (Quat.sub x y) := by
+  cases p; cases x; cases y
+  unfold Quat.mul Quat.sub
+  simp only [Quat.mk.injEq]
+  refine ⟨by grind, by grind, by grind, by grind⟩
+
+theorem quat_mul_sub_right (x y r : Quat) :
+    Quat.sub (Quat.mul x r) (Quat.mul y r) = Quat.mul (Quat.sub x y) r := by
+  cases x; cases y; cases r
+  unfold Quat.mul Quat.sub
+  simp only [Quat.mk.injEq]
+  refine ⟨by grind, by grind, by grind, by grind⟩
+
+/-- Theorem P5-5a (Left/Right Common-Context Isometry):
+    For unit-norm context quaternions `|p|^2 = 1` and `|r|^2 = 1`,
+    `|p * x * r - p * y * r|^2 = |x - y|^2` identically. -/
+theorem quat_left_right_isometry (p x y r : Quat)
+    (hp : p.normSq = 1) (hr : r.normSq = 1) :
+    (Quat.sub (Quat.mul (Quat.mul p x) r) (Quat.mul (Quat.mul p y) r)).normSq =
+      (Quat.sub x y).normSq := by
+  rw [quat_mul_sub_right, quat_mul_sub_left, quat_mul_normSq, quat_mul_normSq, hp, hr]
+  grind
+
+/-- Scaled small-angle quaternion `q(c, s, u) = (c, s*ux, s*uy, s*uz)`. -/
+def smallAngleQuat (c s ux uy uz : Int) : Quat :=
+  ⟨c, s * ux, s * uy, s * uz⟩
+
+/-- Theorem P5-5b (1-Byte Substitution Inner-Product Identity):
+    `⟨q(c, s, u), q(c, s, v)⟩ = c^2 + s^2 * (u · v)`. -/
+theorem quat_sub_inner_formula (c s ux uy uz vx vy vz : Int) :
+    Quat.dot (smallAngleQuat c s ux uy uz) (smallAngleQuat c s vx vy vz) =
+      c * c + s * s * (ux * vx + uy * vy + uz * vz) := by
+  unfold Quat.dot smallAngleQuat
+  simp only
+  grind
+
+/-- Theorem P5-5c (Adjacent Transposition Commutator Identity):
+    `q_u * q_v - q_v * q_u = (0, 2*s^2*(u × v))` identically. -/
+theorem quat_swap_commutator_formula (c s ux uy uz vx vy vz : Int) :
+    Quat.sub
+      (Quat.mul (smallAngleQuat c s ux uy uz) (smallAngleQuat c s vx vy vz))
+      (Quat.mul (smallAngleQuat c s vx vy vz) (smallAngleQuat c s ux uy uz)) =
+    ⟨ 0,
+      2 * s * s * (uy * vz - uz * vy),
+      2 * s * s * (uz * vx - ux * vz),
+      2 * s * s * (ux * vy - uy * vx) ⟩ := by
+  unfold Quat.sub Quat.mul smallAngleQuat
+  simp only [Quat.mk.injEq]
+  refine ⟨by grind, by grind, by grind, by grind⟩
+
+/-- Theorem P5-5d (Pure-Imaginary Quaternion `AABB = BBAA` Counterexample):
+    For any two unit pure-imaginary quaternions `qA = (0, ax, ay, az)` and `qB = (0, bx, by, bz)`
+    with `normSq = 1`, `qA^2 = -1`, `qB^2 = -1`, and `qA*qA*qB*qB = qB*qB*qA*qA = 1`. -/
+theorem pure_imag_quat_aabb_eq_bbaa (ax ay az bx by_ bz : Int)
+    (hA : ax * ax + ay * ay + az * az = 1)
+    (hB : bx * bx + by_ * by_ + bz * bz = 1) :
+    let qA : Quat := ⟨0, ax, ay, az⟩
+    let qB : Quat := ⟨0, bx, by_, bz⟩
+    Quat.mul (Quat.mul qA qA) (Quat.mul qB qB) = Quat.one ∧
+    Quat.mul (Quat.mul qB qB) (Quat.mul qA qA) = Quat.one := by
+  intro qA qB
+  have hAA : Quat.mul qA qA = Quat.negOne := by
+    unfold Quat.mul Quat.negOne
+    dsimp only [qA]
+    simp only [Quat.mk.injEq]
+    refine ⟨by omega, by grind, by grind, by grind⟩
+  have hBB : Quat.mul qB qB = Quat.negOne := by
+    unfold Quat.mul Quat.negOne
+    dsimp only [qB]
+    simp only [Quat.mk.injEq]
+    refine ⟨by omega, by grind, by grind, by grind⟩
+  rw [hAA, hBB]
+  exact ⟨rfl, rfl⟩
+
+end TheoremP5_5
+
+
+/-! ============================================================================
+    THEOREM P5-6: Integer Affine Fingerprint Associativity, Identity &
+                  Odd-Coefficient Invertibility (v0.4)
+    ============================================================================ -/
+
+section TheoremP5_6
+
+/-- Integer affine map `f(h) = a * h + c` over `UInt32` (exact arithmetic mod `2^32`). -/
+structure Affine32 where
+  a : UInt32
+  c : UInt32
+deriving DecidableEq
+
+def Affine32.id : Affine32 := ⟨1, 0⟩
+
+/-- Function composition `F_Y ∘ F_X`: `(A_Y * A_X, A_Y * C_X + C_Y) (mod 2^32)`. -/
+def Affine32.comp (fY fX : Affine32) : Affine32 :=
+  ⟨fY.a * fX.a, fY.a * fX.c + fY.c⟩
+
+def Affine32.apply (f : Affine32) (h : UInt32) : UInt32 :=
+  f.a * h + f.c
+
+/-- Theorem P5-6a (Associativity of Affine Fingerprint Composition):
+    `(fZ ∘ fY) ∘ fX = fZ ∘ (fY ∘ fX)` identically in `UInt32`, enabling parallel tree reduction. -/
+theorem affine32_comp_assoc (fZ fY fX : Affine32) :
+    Affine32.comp (Affine32.comp fZ fY) fX = Affine32.comp fZ (Affine32.comp fY fX) := by
+  cases fZ; cases fY; cases fX
+  unfold Affine32.comp
+  simp only [Affine32.mk.injEq]
+  constructor
+  · exact UInt32.mul_assoc _ _ _
+  · rw [UInt32.mul_add, UInt32.mul_assoc, UInt32.add_assoc]
+
+/-- Theorem P5-6b (Empty-Sequence Identity Laws): -/
+theorem affine32_comp_id (f : Affine32) :
+    Affine32.comp Affine32.id f = f ∧ Affine32.comp f Affine32.id = f := by
+  cases f
+  unfold Affine32.comp Affine32.id
+  simp only [Affine32.mk.injEq]
+  constructor
+  · exact ⟨UInt32.one_mul _, by rw [UInt32.one_mul, UInt32.add_zero]⟩
+  · exact ⟨UInt32.mul_one _, by rw [UInt32.mul_zero, UInt32.zero_add]⟩
+
+/-- Theorem P5-6c (Exact Composition Semantics): `(fY ∘ fX)(h) = fY(fX(h))`. -/
+theorem affine32_comp_apply (fY fX : Affine32) (h : UInt32) :
+    (Affine32.comp fY fX).apply h = fY.apply (fX.apply h) := by
+  unfold Affine32.comp Affine32.apply
+  simp only
+  rw [UInt32.mul_add, UInt32.mul_assoc, UInt32.add_assoc]
+
+/-- Theorem P5-6d (Exact Invertibility Given Modular Inverse `aInv * a = 1`):
+    Any affine map whose multiplier has a modular inverse `aInv` (guaranteed for every odd `a`
+    in `Z / 2^32 Z`) is bijectively inverted by `fInv = (aInv, -(aInv * c))`. -/
+theorem affine32_invertible_of_mul_inv (f : Affine32) (aInv : UInt32)
+    (hinv : aInv * f.a = 1) (h : UInt32) :
+    let fInv : Affine32 := ⟨aInv, 0 - aInv * f.c⟩
+    fInv.apply (f.apply h) = h := by
+  intro fInv
+  rw [← affine32_comp_apply]
+  unfold Affine32.comp Affine32.apply
+  dsimp only [fInv]
+  rw [hinv, UInt32.one_mul, UInt32.add_comm (aInv * f.c) (0 - aInv * f.c),
+      UInt32.sub_add_cancel, UInt32.add_zero]
+
+end TheoremP5_6
 
 end Paper5PhaseCP

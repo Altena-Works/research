@@ -5,7 +5,7 @@ version: "v0.3"
 lang: "ja"
 pdf: "RPER_v0_3_ja.pdf"
 lean: "../lean/RPER_Proofs.lean"
-lean_theorems: [coord_envelope_le, minmax_envelope_sound, minmax_envelope_block_upper_bound, no_valid_archive_within_window, rper_exact_non_degradation_within_window, revocation_zero_leakage, revocation_locality, revocation_exact_restoration, stabilized_lora_zero_init_B_identity, stabilized_lora_zero_init_alpha_identity, stabilized_lora_exact_revocation, rper_archive_strict_causality]
+lean_theorems: [coord_envelope_le, minmax_envelope_sound, minmax_envelope_block_upper_bound, no_valid_archive_within_window, rper_exact_non_degradation_within_window, revocation_zero_leakage, revocation_locality, revocation_exact_restoration, stabilized_lora_zero_init_B_identity, stabilized_lora_zero_init_alpha_identity, stabilized_lora_exact_revocation, rper_archive_strict_causality, rper_valid_archive_block_strict_causality]
 keywords: [rper, 2d-paged-retrieval, envelope-pruning, kv-cache, provenance, revocation, lean4]
 ---
 

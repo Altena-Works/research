@@ -5,7 +5,7 @@ version: "v0.3"
 lang: "en"
 pdf: "FourD_v0_3_EN.pdf"
 lean: "../lean/FourD_Unified_Proofs.lean"
-lean_theorems: [prime_factor_eq_of_coprime, primePowerProd_eq_imp_exps_eq, complex_normSq_nonneg, complex_mul_normSq, complex_unit_rotation_isometry, complex_damped_contraction, complex_add_comm, complex_mul_zero, complex_one_mul, complex_mul_assoc, complex_mul_add_left, ssmParallelAux_shift]
+lean_theorems: [prime_factor_eq_of_coprime, primePowerProd_eq_imp_exps_eq, complex_normSq_nonneg, complex_mul_normSq, complex_unit_rotation_isometry, complex_damped_contraction, complex_add_comm, complex_mul_zero, complex_one_mul, complex_mul_assoc, complex_mul_add_left, ssmParallelAux_shift, complex_ssm_recurrent_eq_parallel, rper_coord_envelope_sound, rper_union_mem, rper_revocation_zero_leak, nullspace_lora_exact_detach_inactive, nullspace_lora_exact_detach_zero_gate, dotInt_scale_right, nullspace_orthogonality_zero_proj, o1_state_footprint_invariant, o1_state_strictly_below_kv_from_threshold, complex_add_normSq_le_two_sum, complex_stateflow_damped_bound]
 keywords: [fourd, tokenizer-free, o1-state, prime-log, complex-ssm, complex-wy-spec, gauge-manifold, stateflow, 2d-rper, cuda, rust, lean4]
 ---
 
