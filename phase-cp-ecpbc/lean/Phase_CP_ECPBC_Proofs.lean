@@ -751,4 +751,126 @@ theorem quat_pow_normSq (q : Quat) (n : Nat) :
 
 end TheoremP5_7
 
+/-!
+## Theorem P5-8: S³ 3-Component Sign-Bit Recovery & BCH-2 Non-Commutative Monoid Law
+
+Mechanizes two algebraic foundations introduced in v0.7:
+1. `s3_normSq_recovery`: From `q.normSq = R`, the scalar component satisfies
+   `q.w^2 = R - (q.x^2 + q.y^2 + q.z^2)`, justifying lossless 3-component + 1-bit sign
+   compression of unit quaternions on S³ (16 B → 13 B INT4 / 10 B INT3).
+2. `bch2_cross_antisymm` & `bch2_swap_flips_omega2` & `bch2_omega2_append`:
+   The 2nd-order BCH feature `(Ω₁, Ω₂)` with `Ω₁ = ∑ u_i`, `Ω₂ = ∑_{i<j} (u_i × u_j)`
+   is order-sensitive (`Ω₂(v, u) = -Ω₂(u, v)` while `Ω₁(v, u) = Ω₁(u, v)`) and obeys
+   the exact associative monoid composition `Ω₂(xs ++ ys) = Ω₂(xs) + Ω₂(ys) + Ω₁(xs) × Ω₁(ys)`.
+-/
+section TheoremP5_8
+
+/-- Theorem P5-8a (S³ Scalar-Square Recovery): `q.w^2` is uniquely determined by
+    the norm squared `R` and the three imaginary coordinates `(q.x, q.y, q.z)`. -/
+theorem s3_normSq_recovery (q : Quat) (R : Int) (h : q.normSq = R) :
+    q.w * q.w = R - (q.x * q.x + q.y * q.y + q.z * q.z) := by
+  cases q
+  unfold Quat.normSq at h
+  grind
+
+/-- 3D integer vector for ring-level BCH-2 cross-product identities. -/
+structure Vec3 where
+  x : Int
+  y : Int
+  z : Int
+  deriving DecidableEq, Repr
+
+def Vec3.zero : Vec3 := ⟨0, 0, 0⟩
+
+def Vec3.add (a b : Vec3) : Vec3 := ⟨a.x + b.x, a.y + b.y, a.z + b.z⟩
+
+def Vec3.neg (a : Vec3) : Vec3 := ⟨-a.x, -a.y, -a.z⟩
+
+def Vec3.cross (a b : Vec3) : Vec3 :=
+  ⟨a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x⟩
+
+/-- Theorem P5-8b (Cross-Product Antisymmetry): `u × v = -(v × u)`. -/
+theorem bch2_cross_antisymm (u v : Vec3) :
+    Vec3.cross u v = Vec3.neg (Vec3.cross v u) := by
+  cases u; cases v
+  unfold Vec3.cross Vec3.neg
+  simp only [Vec3.mk.injEq]
+  refine ⟨by grind, by grind, by grind⟩
+
+/-- First-order sum `Ω₁(xs) = ∑ u_i`. -/
+def bchOmega1 : List Vec3 → Vec3
+  | [] => Vec3.zero
+  | u :: rest => Vec3.add u (bchOmega1 rest)
+
+/-- Second-order antisymmetric area `Ω₂(xs) = ∑_{i<j} (u_i × u_j)`. -/
+def bchOmega2 : List Vec3 → Vec3
+  | [] => Vec3.zero
+  | u :: rest => Vec3.add (Vec3.cross u (bchOmega1 rest)) (bchOmega2 rest)
+
+theorem vec3_add_zero (a : Vec3) : Vec3.add a Vec3.zero = a := by
+  cases a; unfold Vec3.add Vec3.zero; simp
+
+theorem vec3_zero_add (a : Vec3) : Vec3.add Vec3.zero a = a := by
+  cases a; unfold Vec3.add Vec3.zero; simp
+
+theorem vec3_add_assoc (a b c : Vec3) :
+    Vec3.add (Vec3.add a b) c = Vec3.add a (Vec3.add b c) := by
+  cases a; cases b; cases c; unfold Vec3.add; simp only [Vec3.mk.injEq]; refine ⟨by grind, by grind, by grind⟩
+
+theorem vec3_cross_zero_right (a : Vec3) : Vec3.cross a Vec3.zero = Vec3.zero := by
+  cases a; unfold Vec3.cross Vec3.zero; simp
+
+theorem vec3_cross_zero_left (a : Vec3) : Vec3.cross Vec3.zero a = Vec3.zero := by
+  cases a; unfold Vec3.cross Vec3.zero; simp
+
+theorem vec3_cross_add_right (a b c : Vec3) :
+    Vec3.cross a (Vec3.add b c) = Vec3.add (Vec3.cross a b) (Vec3.cross a c) := by
+  cases a; cases b; cases c; unfold Vec3.cross Vec3.add; simp only [Vec3.mk.injEq]; refine ⟨by grind, by grind, by grind⟩
+
+theorem vec3_cross_add_left (a b c : Vec3) :
+    Vec3.cross (Vec3.add a b) c = Vec3.add (Vec3.cross a c) (Vec3.cross b c) := by
+  cases a; cases b; cases c; unfold Vec3.cross Vec3.add; simp only [Vec3.mk.injEq]; refine ⟨by grind, by grind, by grind⟩
+
+theorem bchOmega1_append (xs ys : List Vec3) :
+    bchOmega1 (xs ++ ys) = Vec3.add (bchOmega1 xs) (bchOmega1 ys) := by
+  induction xs with
+  | nil => simp [bchOmega1, vec3_zero_add]
+  | cons u rest ih => simp only [List.cons_append, bchOmega1, ih, vec3_add_assoc]
+
+/-- Theorem P5-8c (BCH-2 Swap Order Sensitivity):
+    Swapping a two-byte span `[u, v]` to `[v, u]` leaves `Ω₁` invariant while strictly
+    negating `Ω₂`, breaking bag-of-bytes commutativity. -/
+theorem bch2_swap_flips_omega2 (u v : Vec3) :
+    bchOmega1 [u, v] = bchOmega1 [v, u] ∧
+    bchOmega2 [v, u] = Vec3.neg (bchOmega2 [u, v]) := by
+  cases u; cases v
+  simp only [bchOmega1, bchOmega2, Vec3.add, Vec3.cross, Vec3.neg, Vec3.zero, Vec3.mk.injEq]
+  refine ⟨⟨by grind, by grind, by grind⟩, ⟨by grind, by grind, by grind⟩⟩
+
+/-- Theorem P5-8d (BCH-2 Associative Monoid Composition):
+    `Ω₂(xs ++ ys) = Ω₂(xs) + Ω₂(ys) + Ω₁(xs) × Ω₁(ys)`, enabling O(1)-depth parallel
+    reduction and exact O(1)-per-byte online streaming updates. -/
+theorem bch2_omega2_append (xs ys : List Vec3) :
+    bchOmega2 (xs ++ ys) =
+      Vec3.add (Vec3.add (bchOmega2 xs) (bchOmega2 ys))
+               (Vec3.cross (bchOmega1 xs) (bchOmega1 ys)) := by
+  induction xs with
+  | nil =>
+    simp [bchOmega1, bchOmega2, vec3_zero_add, vec3_add_zero, vec3_cross_zero_left]
+  | cons u rest ih =>
+    simp only [List.cons_append, bchOmega2, bchOmega1, bchOmega1_append, ih,
+      vec3_cross_add_right, vec3_cross_add_left]
+    -- Rearrange Vec3 additions componentwise
+    generalize Vec3.cross u (bchOmega1 rest) = a
+    generalize Vec3.cross u (bchOmega1 ys) = b
+    generalize bchOmega2 rest = c
+    generalize bchOmega2 ys = d
+    generalize Vec3.cross (bchOmega1 rest) (bchOmega1 ys) = e
+    cases a; cases b; cases c; cases d; cases e
+    unfold Vec3.add
+    simp only [Vec3.mk.injEq]
+    refine ⟨by grind, by grind, by grind⟩
+
+end TheoremP5_8
+
 end Paper5PhaseCP

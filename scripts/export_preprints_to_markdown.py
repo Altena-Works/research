@@ -51,13 +51,13 @@ TOPICS = [
     },
     {
         "topic": "phase-cp-ecpbc",
-        "version": "v0.6",
-        "en_pdf": "Phase_CP_ECPBC_v0_6_en.pdf",
-        "ja_pdf": "Phase_CP_ECPBC_v0_6_ja.pdf",
-        "html_script": "scripts/build_paper5_v06.py",
+        "version": "v0.7",
+        "en_pdf": "Phase_CP_ECPBC_v0_7_en.pdf",
+        "ja_pdf": "Phase_CP_ECPBC_v0_7_ja.pdf",
+        "html_script": "scripts/build_paper5_v07.py",
         "en_fn": "build_en",
         "ja_fn": "build_ja",
-        "keywords": ["phase-cp", "ecpbc", "tokenizer-free", "su2-quaternion", "theta-star", "packed-int4", "shared-axes", "gpu-free-gen", "edit-resync", "lean4"],
+        "keywords": ["phase-cp", "ecpbc", "tokenizer-free", "su2-quaternion", "s3-compression", "bch2-monoid", "utf8-macro", "packed-int3", "gpu-free-gen", "edit-resync", "lean4"],
     },
     {
         "topic": "prompt0-reversible-control",
@@ -343,6 +343,9 @@ def extract_lean_theorems(topic_dir: Path) -> tuple[str | None, list[str]]:
         "mul_le_mul_of_nonneg_left", "mul_le_mul_of_nonpos_left", "le_ringMax_left",
         "le_ringMax_right", "smul_zero", "one_sub_le_one", "int_sq_nonneg",
         "mul_left_cancel_pos", "natPow_pos",
+        "vec3_add_zero", "vec3_zero_add", "vec3_add_assoc",
+        "vec3_cross_zero_right", "vec3_cross_zero_left",
+        "vec3_cross_add_right", "vec3_cross_add_left",
     }
     domain_thms = [t for t in thms if t not in ring_boiler]
     return f"lean/{lf.name}", (domain_thms if domain_thms else thms)
@@ -353,7 +356,7 @@ def make_frontmatter(topic: str, version: str, lang: str, title: str, pdf_name: 
     safe_title = title.replace('"', '\\"')
     kw_str = ", ".join(keywords)
     lean_line = f'lean: "../{lean_rel}"\n' if lean_rel else ""
-    thm_line = f"lean_theorems: [{', '.join(thms[:32])}]\n" if thms else ""
+    thm_line = f"lean_theorems: [{', '.join(thms)}]\n" if thms else ""
     return (
         "---\n"
         f'title: "{safe_title}"\n'

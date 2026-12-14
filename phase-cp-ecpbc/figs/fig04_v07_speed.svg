@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+<rect width="1280" height="560" fill="#FFFFFF" rx="0"/>
+<text x="40" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="300" fill="#1A1A1A">04  Iso-Byte NVIDIA L4 Relative Free-Generation Speed (512 B Exact, 5 Trials)</text>
+<text x="1190" y="42" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">BYTE-LM = 1.00× (303.9 B/s)</text>
+<rect x="310" y="74" width="880" height="430" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="310.0" y1="74" x2="310.0" y2="504" stroke="#E6E6E6" stroke-width="1"/>
+<text x="310.0" y="526" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">0.0×</text>
+<line x1="489.6" y1="74" x2="489.6" y2="504" stroke="#E6E6E6" stroke-width="1"/>
+<text x="489.6" y="526" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">1.0×</text>
+<line x1="669.2" y1="74" x2="669.2" y2="504" stroke="#E6E6E6" stroke-width="1"/>
+<text x="669.2" y="526" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">2.0×</text>
+<line x1="848.8" y1="74" x2="848.8" y2="504" stroke="#E6E6E6" stroke-width="1"/>
+<text x="848.8" y="526" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">3.0×</text>
+<line x1="1028.4" y1="74" x2="1028.4" y2="504" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1028.4" y="526" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">4.0×</text>
+<line x1="997.6" y1="74" x2="997.6" y2="504" stroke="#E58343" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="991.6" y="90" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E58343">95% StdEmb</text>
+<text x="298" y="101.9" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Byte-LM (K=1)</text>
+<rect x="310" y="83.9" width="179.6" height="28" fill="#BDBDBD" rx="0"/>
+<line x1="489.6" y1="97.9" x2="489.6" y2="97.9" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="497.6" y="101.9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">1.00× (24.8%)</text>
+<text x="298" y="149.7" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">UTF8-Heur + SU(2) Tree</text>
+<rect x="310" y="131.7" width="258.6" height="28" fill="#BDBDBD" rx="0"/>
+<line x1="566.8" y1="145.7" x2="570.4" y2="145.7" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="578.4" y="149.7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">1.44× (35.5%)</text>
+<text x="298" y="197.4" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">UTF8-Macro(12..24) + BCH-2</text>
+<rect x="310" y="179.4" width="551.3" height="28" fill="#4C9675" rx="0"/>
+<line x1="861.3" y1="193.4" x2="864.9" y2="193.4" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="872.9" y="197.4" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">3.07× (75.8%)</text>
+<text x="298" y="245.2" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">UTF8-Macro(14..28) + SU(2) Online</text>
+<rect x="310" y="227.2" width="558.5" height="28" fill="#4A7FD4" rx="0"/>
+<line x1="868.5" y1="241.2" x2="875.7" y2="241.2" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="883.7" y="245.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">3.11× (77.2%)</text>
+<text x="298" y="293.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">UTF8-Macro(16..28) + BCH-2</text>
+<rect x="310" y="275.0" width="616.0" height="28" fill="#4C9675" rx="0"/>
+<line x1="926.0" y1="289.0" x2="933.2" y2="289.0" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="941.2" y="293.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">3.43× (85.1%)</text>
+<text x="298" y="340.8" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Fixed-24B + SU(2) Tree</text>
+<rect x="310" y="322.8" width="644.7" height="28" fill="#BDBDBD" rx="0"/>
+<line x1="947.6" y1="336.8" x2="954.7" y2="336.8" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="962.7" y="340.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">3.59× (88.1%)</text>
+<text x="298" y="388.6" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Fixed-24B + SU(2) Online</text>
+<rect x="310" y="370.6" width="671.7" height="28" fill="#4A7FD4" rx="0"/>
+<line x1="978.1" y1="384.6" x2="985.3" y2="384.6" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="993.3" y="388.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">3.74× (92.3%)</text>
+<text x="298" y="436.3" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Fixed-24B + BCH-2 (95.8% StdEmb)</text>
+<rect x="310" y="418.3" width="700.4" height="28" fill="#E58343" rx="0"/>
+<line x1="1003.2" y1="432.3" x2="1026.6" y2="432.3" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="1034.6" y="436.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">3.90× (95.8%)</text>
+<text x="298" y="484.1" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Fixed-24B + StdEmb (Control)</text>
+<rect x="310" y="466.1" width="723.8" height="28" fill="#1A1A1A" rx="0"/>
+<line x1="1033.8" y1="480.1" x2="1039.1" y2="480.1" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="1047.1" y="484.1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">4.03× (100.0%)</text>
+</svg>
