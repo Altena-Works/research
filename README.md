@@ -1,6 +1,8 @@
 # Altena-Works Research Preprints & Formal Proofs
 
-This repository collects standalone research preprints (English & Japanese PDFs), standalone Lean 4.36.0 formal proofs (`0 sorry`, zero Mathlib), experiment scripts, and intermediate evaluation artifacts organized by research topic.
+This repository collects standalone research preprints (**English & Japanese PDFs + searchable YAML-frontmatter Markdown `.md`**), standalone Lean 4.36.0 formal proofs (`0 sorry`, zero Mathlib), experiment scripts, and intermediate evaluation artifacts organized by research topic.
+
+> **Searchable Full-Text & Theorem Index**: See [`INDEX.md`](INDEX.md) for direct links to all EN/JA Markdown preprints, keywords, and machine-checked Lean 4.36.0 theorem identifiers.
 
 | Topic Folder | Latest Version | Zenodo Archive (Historical) | Contents |
 | :--- | :---: | :--- | :--- |
