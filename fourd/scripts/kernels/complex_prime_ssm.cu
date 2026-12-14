@@ -1,4 +1,4 @@
-// M3b Fused CUDA Kernel (sm_89 Ada Lovelace — RTX 4080):
+// Fused CUDA Kernel (sm_89 Ada Lovelace — RTX 4080):
 //   fourd_complex_prime_ssm_step_f32:
 //     O(1)-Memory Single-Step Complex State Rotation Recurrence with Prime-Logarithmic
 //     Non-Resonant Frequencies (omega_h = ln(p_h)):

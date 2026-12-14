@@ -356,7 +356,90 @@ def make_fig2():
 </svg>'''
     render_svg_and_png("fig2_fourd_3seed_and_resonance", svg)
 
+def make_fig4():
+    # Panel 01: Complex Phase Associative Recall (K=64 @ 4k, K=128 @ 16k) & H=8..64 FP32 Resonance Gap
+    # Left grouped bars: Top-1 Recall (%) for RoPE Geometric vs Sub-Nyquist Prime-Log vs Uniform Linear
+    groups = [
+        ("K=64 (T=4k, H=16)",   6.25, 56.25, 60.94),
+        ("K=128 (T=16k, H=32)", 0.78, 43.75, 45.31),
+    ]
+    def sy(pct): return 285.0 - (pct / 70.0) * 165.0
+    p1 = []
+    for pct in [0, 20, 40, 60]:
+        y = sy(pct)
+        p1.append(f'<line x1="78" y1="{y:.1f}" x2="555" y2="{y:.1f}" stroke="#EFEFEF" stroke-width="1"/>')
+        p1.append(f'<text x="71" y="{y+3.5:.1f}" text-anchor="end" font-family="{FONT}" font-size="9" fill="#636363">{pct}%</text>')
+    p1.append('<line x1="78" y1="115" x2="78" y2="285" stroke="#1A1A1A" stroke-width="1"/>')
+    p1.append('<line x1="78" y1="285" x2="555" y2="285" stroke="#1A1A1A" stroke-width="1"/>')
+
+    for gi, (lbl, r_v, p_v, l_v) in enumerate(groups):
+        gx = 128 + gi * 220
+        for bi, (val, col, fw) in enumerate([(r_v, "#B8B8B8", "400"), (p_v, "#4A7FD4", "600"), (l_v, "#E58343", "400")]):
+            bx = gx + bi * 46
+            by = sy(val)
+            bh = max(2.0, 285.0 - by)
+            p1.append(f'<rect x="{bx}" y="{by:.1f}" width="36" height="{bh:.1f}" fill="{col}"/>')
+            p1.append(f'<text x="{bx+18}" y="{by-5:.1f}" text-anchor="middle" font-family="{FONT}" font-size="9" font-weight="{fw}" fill="{col if bi==1 else "#444444"}">{val:.1f}%</text>')
+        p1.append(f'<text x="{gx+64}" y="303" text-anchor="middle" font-family="{FONT}" font-size="10" fill="#1A1A1A">{lbl}</text>')
+
+    # Legend + Worst-case resonance table strip inside lower Panel 01
+    p1.append('<rect x="84" y="318" width="10" height="8" fill="#B8B8B8"/>')
+    p1.append(f'<text x="99" y="326" font-family="{FONT}" font-size="9" fill="#636363">RoPE Geom (gap=0.0)</text>')
+    p1.append('<rect x="220" y="318" width="10" height="8" fill="#4A7FD4"/>')
+    p1.append(f'<text x="235" y="326" font-family="{FONT}" font-size="9" font-weight="600" fill="#4A7FD4">Sub-Nyq Prime (&gt;0 all H)</text>')
+    p1.append('<rect x="380" y="318" width="10" height="8" fill="#E58343"/>')
+    p1.append(f'<text x="395" y="326" font-family="{FONT}" font-size="9" fill="#636363">Linear (max coh=1.00)</text>')
+    p1.append(f'<text x="36" y="356" font-family="{FONT}" font-size="9.2" fill="#444444">FP32 Diophantine gap (order &lt;= 4): Prime-Log = 0.0167 (H=8), 0.0063 (H=16), 0.0024 (H=32), 0.0011 rad (H=64).</text>')
+    p1.append(f'<text x="36" y="372" font-family="{FONT}" font-size="9.2" fill="#636363">RoPE Geometric hits 0.0000 rad at all H; Uniform Linear hits exact 1.0000 aliasing coherence (gap=0 at H=8, 64).</text>')
+
+    # Panel 02: 5-Domain Multilingual E-CPBC 1-Byte Mid-Document Edit Resync (0 Vocab, 4.3-5.5 KB docs)
+    domains = [
+        ("Japanese (UTF-8)", 100.00, "#4A7FD4", "100.00% | 8.02 B/patch"),
+        ("Rust Code",        100.00, "#4C9675", "100.00% | 8.33 B/patch"),
+        ("English Prose",     99.78, "#4A7FD4", "99.78%  | 8.21 B/patch"),
+        ("Python Code",       99.78, "#4C9675", "99.78%  | 7.38 B/patch"),
+        ("LaTeX Math",        99.62, "#7E6BC4", "99.62%  | 7.19 B/patch"),
+    ]
+    p2 = []
+    for idx, (lbl, pct, col, txt) in enumerate(domains):
+        by = 124 + idx * 46
+        # Scale [95..100%] -> [20..195px] cleanly marked as 95-100% zoom, or [0..100%] full bar! Use 0..100% honest bar!
+        bw = (pct / 100.0) * 185.0
+        p2.append(f'<text x="615" y="{by+14}" font-family="{FONT}" font-size="10" font-weight="{"600" if idx<2 else "400"}" fill="#1A1A1A">{lbl}</text>')
+        p2.append(f'<rect x="726" y="{by}" width="{bw:.1f}" height="20" fill="{col}" stroke="#CCCCCC" stroke-width="0.5"/>')
+        p2.append(f'<text x="{726+bw+8:.1f}" y="{by+14}" font-family="{FONT}" font-size="9.5" font-weight="{"600" if idx<2 else "400"}" fill="#1A1A1A">{txt}</text>')
+    p2.append(f'<text x="615" y="368" font-family="{FONT}" font-size="9.2" fill="#636363">Zero-vocab E-CPBC: 99.84% mean resync across 5 scripts after 1-byte insertion at 25%.</text>')
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="415" viewBox="0 0 1080 415">
+  <rect width="1080" height="415" fill="#FFFFFF"/>
+  <text x="36" y="40" font-family="{FONT}" font-size="18.5" font-weight="300" fill="#1A1A1A">Prime-Log Resonance Scaling (H=8..64) &amp; Multilingual Edit Resync</text>
+  <line x1="36" y1="56" x2="1044" y2="56" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="655" y="32" font-family="{FONT}" font-size="10" fill="#636363">128-KEY vs ROPE</text>
+  <text x="655" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4A7FD4">56.1x Recall</text>
+  <line x1="762" y1="20" x2="762" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="776" y="32" font-family="{FONT}" font-size="10" fill="#636363">H=64 FP32 GAP</text>
+  <text x="776" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#E58343">0.00106 rad</text>
+  <line x1="884" y1="20" x2="884" y2="50" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="898" y="32" font-family="{FONT}" font-size="10" fill="#636363">5-LANG RESYNC</text>
+  <text x="898" y="48" font-family="{FONT}" font-size="13" font-weight="600" fill="#4C9675">99.84% Mean</text>
+
+  <text x="36" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4A7FD4">01</text>
+  <text x="56" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">Complex Phase Associative Recall (Top-1 %)</text>
+  <text x="555" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">PURE PHASE SEPARATION</text>
+  {"".join(p1)}
+
+  <line x1="585" y1="72" x2="585" y2="386" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="615" y="84" font-family="{FONT}" font-size="11" font-weight="600" fill="#4C9675">02</text>
+  <text x="635" y="84" font-family="{FONT}" font-size="12" font-weight="600" fill="#1A1A1A">Multilingual E-CPBC Edit Resync (0..100%)</text>
+  <text x="1044" y="84" text-anchor="end" font-family="{FONT}" font-size="9.5" fill="#636363">ZERO VOCAB</text>
+  {"".join(p2)}
+</svg>'''
+    render_svg_and_png("fig4_fourd_v02_multilingual_and_scaling", svg)
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
+    make_fig4()

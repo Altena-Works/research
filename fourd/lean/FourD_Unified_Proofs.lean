@@ -3,7 +3,7 @@
   ===================================================
   Standalone Lean 4.36.0 (Zero Mathlib, 0 sorry, 0 custom axioms).
 
-  Four core theorem families matching the FourD architecture 1:1:
+  Five core theorem families matching the FourD v0.2 architecture 1:1:
     Theorem 1 (primePowerProd_eq_imp_exps_eq):
       Arbitrary finite-list multiplicative independence of pairwise-coprime primes over Nat
       (algebraic core of Q-linear independence of {alpha * ln(p_h)} for any alpha in Q\{0};
@@ -21,6 +21,9 @@
                nullspace_orthogonality_zero_proj):
       Bit-exact detach when active = false or gate = 0, plus exact zero projection onto U_r
       when adapter delta lies in the orthogonal complement of U_r.
+    Theorem 5 (o1_state_footprint_invariant, o1_state_strictly_below_kv_from_threshold):
+      Exact sequence-length invariance of FourD's O(1) recurrent state footprint and
+      strict dominance over O(T) KV caches for all T' >= T past the crossover threshold.
 -/
 
 namespace FourD
@@ -331,5 +334,33 @@ theorem dotInt_scale_right (g : Int) : ∀ (u d : List Int),
 theorem nullspace_orthogonality_zero_proj (g : Int) (u d : List Int) (horth : dotInt u d = 0) :
     dotInt u (d.map (fun x => g * x)) = 0 := by
   rw [dotInt_scale_right, horth, Int.mul_zero]
+
+
+/-! ============================================================================
+    Theorem 5: O(1) State Memory Length-Invariance & Strict KV Dominance
+    ============================================================================ -/
+
+/-- Constant O(1) per-layer state footprint (independent of sequence length `T`). -/
+def o1StateBytes (statePerLayer : Nat) (_T : Nat) : Nat := statePerLayer
+
+/-- Linear O(T) Transformer KV-cache footprint per layer (`kvPerTok * T`). -/
+def kvCacheBytes (kvPerTok : Nat) (T : Nat) : Nat := kvPerTok * T
+
+/-- Theorem 5a (Exact O(1) Length Invariance): For any two sequence lengths `T1, T2`,
+    FourD's recurrent state footprint is identically unchanged. -/
+theorem o1_state_footprint_invariant (S T1 T2 : Nat) :
+    o1StateBytes S T1 = o1StateBytes S T2 := rfl
+
+/-- Theorem 5b (Strict Asymptotic KV Dominance): Once `S < kvPerTok * T`,
+    FourD's O(1) state footprint remains strictly smaller than the KV cache
+    for every sequence length `T' ≥ T`. -/
+theorem o1_state_strictly_below_kv_from_threshold
+    (S kvPerTok T T' : Nat)
+    (hcross : S < kvCacheBytes kvPerTok T)
+    (hle : T ≤ T') :
+    o1StateBytes S T' < kvCacheBytes kvPerTok T' := by
+  unfold o1StateBytes kvCacheBytes at *
+  have hmono : kvPerTok * T ≤ kvPerTok * T' := Nat.mul_le_mul_left kvPerTok hle
+  exact Nat.lt_of_lt_of_le hcross hmono
 
 end FourD

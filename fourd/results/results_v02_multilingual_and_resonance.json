@@ -1,0 +1,119 @@
+{
+  "version": "v0.2",
+  "hardware": "CPU-Only (Zero Local GPU)",
+  "resonance_scaling_H8_to_H64": {
+    "H=8": {
+      "prime_log_fp32_rad": 0.016684,
+      "prime_log_fp64_rad": 0.016684,
+      "rope_geom_fp32_rad": 0.0,
+      "uniform_lin_fp32_rad": 0.0,
+      "ratio_vs_rope": 166838.5
+    },
+    "H=16": {
+      "prime_log_fp32_rad": 0.006251,
+      "prime_log_fp64_rad": 0.006251,
+      "rope_geom_fp32_rad": 0.0,
+      "uniform_lin_fp32_rad": 0.006667,
+      "ratio_vs_rope": 1218093.3
+    },
+    "H=32": {
+      "prime_log_fp32_rad": 0.002381,
+      "prime_log_fp64_rad": 0.002381,
+      "rope_geom_fp32_rad": 0.0,
+      "uniform_lin_fp32_rad": 0.009677,
+      "ratio_vs_rope": 825098.0
+    },
+    "H=64": {
+      "prime_log_fp32_rad": 0.001064,
+      "prime_log_fp64_rad": 0.001064,
+      "rope_geom_fp32_rad": 0.0,
+      "uniform_lin_fp32_rad": 0.0,
+      "ratio_vs_rope": 491599.5
+    }
+  },
+  "complex_associative_recall": {
+    "K64_T4096_H16": {
+      "subnyq_prime_log": {
+        "top1_recall_pct": 56.25,
+        "mean_target_cos": 0.5945,
+        "rms_crosstalk": 0.244,
+        "max_coherence": 0.9061
+      },
+      "rope_geometric": {
+        "top1_recall_pct": 6.25,
+        "mean_target_cos": 0.1919,
+        "rms_crosstalk": 0.5914,
+        "max_coherence": 0.908
+      },
+      "uniform_linear": {
+        "top1_recall_pct": 60.94,
+        "mean_target_cos": 0.6211,
+        "rms_crosstalk": 0.2436,
+        "max_coherence": 1.0
+      }
+    },
+    "K128_T16384_H32": {
+      "subnyq_prime_log": {
+        "top1_recall_pct": 43.75,
+        "mean_target_cos": 0.5714,
+        "rms_crosstalk": 0.1751,
+        "max_coherence": 0.8849
+      },
+      "rope_geometric": {
+        "top1_recall_pct": 0.78,
+        "mean_target_cos": 0.1711,
+        "rms_crosstalk": 0.5302,
+        "max_coherence": 0.8889
+      },
+      "uniform_linear": {
+        "top1_recall_pct": 45.31,
+        "mean_target_cos": 0.5838,
+        "rms_crosstalk": 0.1821,
+        "max_coherence": 1.0
+      }
+    }
+  },
+  "multilingual_ecpbc_edit_resync": {
+    "english": {
+      "total_bytes": 5068,
+      "total_chars": 5068,
+      "bytes_per_char": 1.0,
+      "ecpbc_patches": 617,
+      "avg_bytes_per_patch": 8.21,
+      "post_edit_resync_pct": 99.78
+    },
+    "japanese": {
+      "total_bytes": 5478,
+      "total_chars": 1826,
+      "bytes_per_char": 3.0,
+      "ecpbc_patches": 683,
+      "avg_bytes_per_patch": 8.02,
+      "post_edit_resync_pct": 100.0
+    },
+    "python": {
+      "total_bytes": 4554,
+      "total_chars": 4554,
+      "bytes_per_char": 1.0,
+      "ecpbc_patches": 617,
+      "avg_bytes_per_patch": 7.38,
+      "post_edit_resync_pct": 99.78
+    },
+    "rust": {
+      "total_bytes": 4340,
+      "total_chars": 4340,
+      "bytes_per_char": 1.0,
+      "ecpbc_patches": 521,
+      "avg_bytes_per_patch": 8.33,
+      "post_edit_resync_pct": 100.0
+    },
+    "latex_math": {
+      "total_bytes": 5040,
+      "total_chars": 5040,
+      "bytes_per_char": 1.0,
+      "ecpbc_patches": 701,
+      "avg_bytes_per_patch": 7.19,
+      "post_edit_resync_pct": 99.62
+    }
+  },
+  "elapsed_sec": 0.02
+}
