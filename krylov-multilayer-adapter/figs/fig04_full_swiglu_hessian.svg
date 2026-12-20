@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880">
+<rect x="0" y="0" width="1280" height="880" fill="#FFFFFF" rx="0"/>
+<text x="40" y="45" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="300" fill="#1A1A1A">Full SwiGLU Mixed Hessian, Odd-Order Cancellation &amp; 12L Analytical Audit (Exp 4b)</text>
+<text x="1240" y="41" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#636363">Quintic <tspan font-weight="600" fill="#7E6BC4">t<tspan baseline-shift="super" font-size="72%">5.000</tspan></tspan>  |  12L Hessian Err <tspan font-weight="600" fill="#4C9675">3.28×10⁻⁷</tspan>  |  Omit Coupling <tspan font-weight="600" fill="#E58343">99.50%</tspan></text>
+<line x1="40" y1="62" x2="1240" y2="62" stroke="#DCDCDC" stroke-width="1"/>
+<text x="40" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">01  Crossed-Support Counterexample (G = I₂, U = Swap, D = [1, 1])</text>
+<text x="590" y="96" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">KMA-5c/5d WITNESS</text>
+<rect x="40" y="118" width="550" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<rect x="58" y="156" width="92" height="44" fill="#EDF3FB" stroke="#4A7FD4" stroke-width="1.3" rx="0"/>
+<text x="104" y="175" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#4A7FD4">u = e₁ = (1, 0)</text>
+<text x="104" y="190" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.8" fill="#636363">coord 1 only</text>
+<rect x="58" y="256" width="92" height="44" fill="#FDF1E8" stroke="#E58343" stroke-width="1.3" rx="0"/>
+<text x="104" y="275" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#E58343">v = e₂ = (0, 1)</text>
+<text x="104" y="290" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.8" fill="#636363">coord 2 only</text>
+<rect x="250" y="150" width="150" height="56" fill="#F8F9FB" stroke="#1A1A1A" stroke-width="1.1" rx="0"/>
+<text x="325" y="170" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Neuron 1</text>
+<text x="325" y="188" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" fill="#636363">SiLU(x) · y</text>
+<rect x="250" y="250" width="150" height="56" fill="#F8F9FB" stroke="#1A1A1A" stroke-width="1.1" rx="0"/>
+<text x="325" y="270" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Neuron 2</text>
+<text x="325" y="288" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" fill="#636363">SiLU(y) · x</text>
+<line x1="150" y1="170" x2="250" y2="170" stroke="#4A7FD4" stroke-width="2.0"/>
+<line x1="150" y1="286" x2="250" y2="286" stroke="#E58343" stroke-width="2.0"/>
+<line x1="150" y1="186" x2="250" y2="268" stroke="#4A7FD4" stroke-width="1.8" stroke-dasharray="4,3"/>
+<line x1="150" y1="268" x2="250" y2="188" stroke="#E58343" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="198" y="162" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.6" fill="#4A7FD4">Gate G (I₂)</text>
+<rect x="158" y="218" width="80" height="17" fill="#FFFFFF" rx="0"/>
+<text x="198" y="230" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1A1A1A">Value U (Swap)</text>
+<rect x="454" y="194" width="118" height="68" fill="#FDF1E8" stroke="#E58343" stroke-width="1.4" rx="0"/>
+<text x="513" y="214" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1A1A1A">Output D=[1, 1]</text>
+<text x="513" y="231" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#E58343">D²F(0)[u,v] = 1.0</text>
+<text x="513" y="249" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.8" fill="#636363">meas: t<tspan baseline-shift="super" font-size="72%">2.001</tspan></text>
+<line x1="400" y1="178" x2="454" y2="216" stroke="#1A1A1A" stroke-width="1.5"/>
+<line x1="400" y1="278" x2="454" y2="240" stroke="#1A1A1A" stroke-width="1.5"/>
+<rect x="58" y="334" width="514" height="56" fill="#F8F9FB" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<text x="70" y="353" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.3" font-weight="600" fill="#1A1A1A">Separate Supports Are ALL Disjoint: u⊙v = 0,  (Gu)⊙(Gv) = 0,  (Uu)⊙(Uv) = 0</text>
+<text x="70" y="372" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" fill="#E58343">Yet Gate–Value Cross-Coupling ϕ′(0)·[(Gu)⊙(Uv)+(Gv)⊙(Uu)] = 1 ≠ 0 (requires KMA-5d 3-way routing!)</text>
+<text x="315.0" y="448" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Disjoint Gate &amp; Value Supports Alone Do Not Eliminate SwiGLU Mixed Curvature</text>
+<text x="712" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">02  SwiGLU Odd-Order Cancellation Hierarchy (Exp 4b-A)</text>
+<text x="1220" y="96" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">LOG–LOG (t = 2⁻⁵..2⁻⁹)</text>
+<rect x="712" y="118" width="508" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="712" y1="374.8" x2="1220" y2="374.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="378.8" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻¹²</text>
+<line x1="712" y1="330.5" x2="1220" y2="330.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="334.5" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻¹⁰</text>
+<line x1="712" y1="286.2" x2="1220" y2="286.2" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="290.2" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁸</text>
+<line x1="712" y1="242.0" x2="1220" y2="242.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="246.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁶</text>
+<line x1="712" y1="197.7" x2="1220" y2="197.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="201.7" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁴</text>
+<line x1="712" y1="153.4" x2="1220" y2="153.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="157.4" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻²</text>
+<line x1="774.3" y1="118" x2="774.3" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="774.3" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁹</text>
+<line x1="870.2" y1="118" x2="870.2" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="870.2" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁸</text>
+<line x1="966.0" y1="118" x2="966.0" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="966.0" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁷</text>
+<line x1="1061.8" y1="118" x2="1061.8" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1061.8" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁶</text>
+<line x1="1157.7" y1="118" x2="1157.7" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1157.7" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁵</text>
+<polyline points="1157.7,175.6 1061.8,189.0 966.0,202.4 870.2,215.8 774.3,229.1" fill="none" stroke="#E58343" stroke-width="2.2"/>
+<rect x="1154.7" y="172.6" width="6.0" height="6.0" fill="#E58343" rx="0"/>
+<rect x="1058.8" y="186.0" width="6.0" height="6.0" fill="#E58343" rx="0"/>
+<rect x="963.0" y="199.4" width="6.0" height="6.0" fill="#E58343" rx="0"/>
+<rect x="867.2" y="212.8" width="6.0" height="6.0" fill="#E58343" rx="0"/>
+<rect x="771.3" y="226.1" width="6.0" height="6.0" fill="#E58343" rx="0"/>
+<polyline points="1157.7,182.0 1061.8,195.6 966.0,209.0 870.2,222.4 774.3,235.7" fill="none" stroke="#E8A26A" stroke-width="2.2" stroke-dasharray="5,3"/>
+<rect x="1154.7" y="179.0" width="6.0" height="6.0" fill="#E8A26A" rx="0"/>
+<rect x="1058.8" y="192.6" width="6.0" height="6.0" fill="#E8A26A" rx="0"/>
+<rect x="963.0" y="206.0" width="6.0" height="6.0" fill="#E8A26A" rx="0"/>
+<rect x="867.2" y="219.4" width="6.0" height="6.0" fill="#E8A26A" rx="0"/>
+<rect x="771.3" y="232.7" width="6.0" height="6.0" fill="#E8A26A" rx="0"/>
+<polyline points="1157.7,205.2 1061.8,225.2 966.0,245.2 870.2,265.2 774.3,285.2" fill="none" stroke="#4A7FD4" stroke-width="2.2"/>
+<rect x="1154.7" y="202.2" width="6.0" height="6.0" fill="#4A7FD4" rx="0"/>
+<rect x="1058.8" y="222.2" width="6.0" height="6.0" fill="#4A7FD4" rx="0"/>
+<rect x="963.0" y="242.2" width="6.0" height="6.0" fill="#4A7FD4" rx="0"/>
+<rect x="867.2" y="262.2" width="6.0" height="6.0" fill="#4A7FD4" rx="0"/>
+<rect x="771.3" y="282.2" width="6.0" height="6.0" fill="#4A7FD4" rx="0"/>
+<polyline points="1157.7,252.5 1061.8,285.8 966.0,319.1 870.2,352.4 774.3,385.8" fill="none" stroke="#7E6BC4" stroke-width="2.2"/>
+<rect x="1154.7" y="249.5" width="6.0" height="6.0" fill="#7E6BC4" rx="0"/>
+<rect x="1058.8" y="282.8" width="6.0" height="6.0" fill="#7E6BC4" rx="0"/>
+<rect x="963.0" y="316.1" width="6.0" height="6.0" fill="#7E6BC4" rx="0"/>
+<rect x="867.2" y="349.4" width="6.0" height="6.0" fill="#7E6BC4" rx="0"/>
+<rect x="771.3" y="382.8" width="6.0" height="6.0" fill="#7E6BC4" rx="0"/>
+<rect x="724" y="128" width="246" height="76" fill="#F8F9FB" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="732" y1="142" x2="750" y2="142" stroke="#E58343" stroke-width="2.1"/>
+<text x="757" y="145.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">Crossed Disjoint: <tspan font-weight="600" fill="#E58343">t<tspan baseline-shift="super" font-size="72%">2.001</tspan></tspan></text>
+<line x1="732" y1="158" x2="750" y2="158" stroke="#E8A26A" stroke-width="2.1" stroke-dasharray="5,3"/>
+<text x="757" y="161.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">Single Gate: <tspan font-weight="600" fill="#E8A26A">t<tspan baseline-shift="super" font-size="72%">2.004</tspan></tspan></text>
+<line x1="732" y1="174" x2="750" y2="174" stroke="#4A7FD4" stroke-width="2.1"/>
+<text x="757" y="177.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">2-Gate Cubic Cancel: <tspan font-weight="600" fill="#4A7FD4">t<tspan baseline-shift="super" font-size="72%">3.000</tspan></tspan></text>
+<line x1="732" y1="190" x2="750" y2="190" stroke="#7E6BC4" stroke-width="2.1"/>
+<text x="757" y="193.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">3-Gate Quintic Cancel: <tspan font-weight="600" fill="#7E6BC4">t<tspan baseline-shift="super" font-size="72%">5.000</tspan></tspan></text>
+<rect x="978" y="362" width="230" height="36" fill="#EEF6F2" stroke="#4C9675" stroke-width="1" rx="0"/>
+<text x="986" y="376" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.9" font-weight="600" fill="#4C9675">Sign-Paired Exact Control: (ϕ(z)−ϕ(−z))(x−y)</text>
+<text x="986" y="390" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8.9" fill="#1A1A1A">All-point max |Δ| = 5.55×10⁻¹⁷ (exact zero)</text>
+<text x="966.0" y="448" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Perturbation Amplitude t (Absolute Mixed Difference |Δ(t)|)</text>
+<text x="82" y="492" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">03  12L SwiGLU Analytical Hessian Verification (Exp 4b-B)</text>
+<text x="590" y="492" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">CENTRAL-DIFF REL. ERROR</text>
+<rect x="82" y="514" width="508" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="82" y1="804.0" x2="590" y2="804.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="808.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#636363">10⁻⁷</text>
+<line x1="82" y1="700.4" x2="590" y2="700.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="704.4" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#636363">10⁻⁶</text>
+<line x1="82" y1="596.9" x2="590" y2="596.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="600.9" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#636363">10⁻⁵</text>
+<line x1="159.2" y1="514" x2="159.2" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="159.2" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁸</text>
+<line x1="277.1" y1="514" x2="277.1" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="277.1" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁷</text>
+<line x1="394.9" y1="514" x2="394.9" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="394.9" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁶</text>
+<line x1="512.8" y1="514" x2="512.8" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="512.8" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁵</text>
+<line x1="159.2" y1="733.9" x2="512.8" y2="546.8" stroke="#B0B0B0" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="288.8" y="647.3" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#636363">ref ∝ t² (central diff.)</text>
+<polyline points="512.8,563.5 394.9,625.9 277.1,688.2 159.2,750.6" fill="none" stroke="#4C9675" stroke-width="2.4"/>
+<rect x="508.8" y="559.5" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<rect x="390.9" y="621.9" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<rect x="273.1" y="684.2" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<rect x="155.2" y="746.6" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<text x="169.2" y="754.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#4C9675">3.28×10⁻⁷ (order 2.000)</text>
+<rect x="96" y="528" width="268" height="54" fill="#F8F9FB" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<text x="106" y="545" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.3" font-weight="600" fill="#1A1A1A">O(L) Analytical Reconstruction of Exp 5 (12L)</text>
+<text x="106" y="561" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#636363">Pred I_AB(0.01): <tspan font-weight="600" fill="#4A7FD4">6.48×10⁻⁶</tspan></text>
+<text x="106" y="575" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#636363">Obs  I_AB(0.01): <tspan font-weight="600" fill="#1A1A1A">6.47×10⁻⁶</tspan> (err 0.039%)</text>
+<text x="336.0" y="844" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Central-Difference Step Size t (‖Ĉ(t) − C‖_F / ‖C‖_F)</text>
+<text x="22" y="659.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.4" fill="#636363" transform="rotate(-90 22 659.0)">Relative Hessian Error</text>
+<text x="646" y="492" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">04  12L SwiGLU Hessian Ablations (Exp 4b-B)</text>
+<text x="1220" y="492" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">LOG10 REL. ERROR</text>
+<rect x="786" y="514" width="434" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="814.2" y1="514" x2="814.2" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="814.2" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁷</text>
+<line x1="926.9" y1="514" x2="926.9" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="926.9" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁵</text>
+<line x1="1039.6" y1="514" x2="1039.6" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1039.6" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻³</text>
+<line x1="1152.4" y1="514" x2="1152.4" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1152.4" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻¹</text>
+<line x1="1208.7" y1="514" x2="1208.7" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1208.7" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁰</text>
+<text x="776" y="582.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1A1A1A">Omit Gate–Value Coupling</text>
+<rect x="786" y="556.0" width="422.6" height="44" fill="#E58343" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="1200.6" y="582.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#FFFFFF">99.50% (vs Full C)</text>
+<text x="776" y="660.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1A1A1A">Omit Gate Curvature</text>
+<rect x="786" y="634.0" width="365.6" height="44" fill="#4A7FD4" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="1143.6" y="660.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#FFFFFF">9.71% (vs Full C)</text>
+<text x="776" y="738.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1A1A1A">Full Analytical Hessian</text>
+<rect x="786" y="712.0" width="57.2" height="44" fill="#4C9675" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="851.2" y="738.0" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1A1A1A">3.28×10⁻⁷ (vs Ĉ(2⁻⁸))</text>
+<text x="1003.0" y="844" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Frobenius Relative Error (Full vs Ĉ(2⁻⁸); Ablations vs Full C)</text>
+</svg>

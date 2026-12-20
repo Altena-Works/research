@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880">
+<rect x="0" y="0" width="1280" height="880" fill="#FFFFFF" rx="0"/>
+<text x="40" y="45" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="300" fill="#1A1A1A">Frozen-Backbone Nonlinear Hessian Obstruction, Dichotomy &amp; Depth Reactivation</text>
+<text x="1240" y="41" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#636363">Shared <tspan font-weight="600" fill="#E58343">16.4%</tspan>  |  Decoupled <tspan font-weight="600" fill="#4C9675">1.70×10⁻¹⁷</tspan>  |  Top-4 <tspan font-weight="600" fill="#4A7FD4">158×</tspan>  |  Tangent L=1→12 <tspan font-weight="600" fill="#7E6BC4">t<tspan baseline-shift="super" font-size="72%">3.00</tspan>→t<tspan baseline-shift="super" font-size="72%">2.00</tspan></tspan></text>
+<line x1="40" y1="62" x2="1240" y2="62" stroke="#DCDCDC" stroke-width="1"/>
+<text x="40" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">01  12L Zero-Downstream-Adapter Hessian Anatomy (ε=0.16)</text>
+<text x="590" y="96" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">LOG10 INTERFERENCE</text>
+<rect x="235" y="118" width="355" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="235.0" y1="118" x2="235.0" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="235.0" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻¹⁸</text>
+<line x1="294.2" y1="118" x2="294.2" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="294.2" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻¹⁵</text>
+<line x1="353.3" y1="118" x2="353.3" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="353.3" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻¹²</text>
+<line x1="412.5" y1="118" x2="412.5" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="412.5" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁹</text>
+<line x1="471.7" y1="118" x2="471.7" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="471.7" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻⁶</text>
+<line x1="530.8" y1="118" x2="530.8" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="530.8" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁻³</text>
+<line x1="590.0" y1="118" x2="590.0" y2="408" stroke="#E6E6E6" stroke-width="1"/>
+<text x="590.0" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.8" fill="#636363">10⁰</text>
+<text x="225" y="160.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Dense RMSNorm + SwiGLU</text>
+<rect x="235" y="140.0" width="345.0" height="32" fill="#E58343" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="572.0" y="160.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#FFFFFF">31.1% (ε<tspan baseline-shift="super" font-size="72%">1.97</tspan>)</text>
+<text x="225" y="213.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Block-Expert + Shared RMSNorm</text>
+<rect x="235" y="193.0" width="339.5" height="32" fill="#E8A26A" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="566.5" y="213.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#FFFFFF">16.4% (ε<tspan baseline-shift="super" font-size="72%">1.94</tspan>)</text>
+<text x="225" y="266.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Dense SwiGLU Only (no Norm)</text>
+<rect x="235" y="246.0" width="300.1" height="32" fill="#4A7FD4" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="527.1" y="266.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#FFFFFF">0.165% (ε<tspan baseline-shift="super" font-size="72%">2.00</tspan>)</text>
+<text x="225" y="319.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Linear Orthogonal Backbone</text>
+<rect x="235" y="299.0" width="64.3" height="32" fill="#8C98A9" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="307.3" y="319.0" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1A1A1A">1.83×10⁻¹⁵</text>
+<text x="225" y="372.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1A1A1A">Block-Expert + Decoupled Norm</text>
+<rect x="235" y="352.0" width="24.3" height="32" fill="#4C9675" stroke="#1A1A1A" stroke-width="0.8" rx="0"/>
+<text x="267.3" y="372.0" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1A1A1A">1.70×10⁻¹⁷</text>
+<text x="412.5" y="448" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Cross-Interference I_AB (Zero Downstream Adapters)</text>
+<text x="712" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">02  Late-Layer Top-k Injection Law (12L Dense, ε=0.08)</text>
+<text x="1220" y="96" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">DOWNSTREAM HESSIAN DECAY</text>
+<rect x="712" y="118" width="508" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="712" y1="391.4" x2="1220" y2="391.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="395.4" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻⁴</text>
+<line x1="712" y1="308.6" x2="1220" y2="308.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="312.6" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻³</text>
+<line x1="712" y1="225.7" x2="1220" y2="225.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="229.7" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻²</text>
+<line x1="712" y1="142.9" x2="1220" y2="142.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="146.9" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻¹</text>
+<polyline points="740.0,144.1 822.2,219.4 904.4,262.9 986.5,299.4 1068.7,326.2 1150.9,356.5 1192.0,376.2" fill="none" stroke="#4A7FD4" stroke-width="2.4"/>
+<rect x="736.0" y="140.1" width="8" height="8" fill="#E58343" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="740.0" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=0</text>
+<rect x="818.2" y="215.4" width="8" height="8" fill="#4A7FD4" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="822.2" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=2</text>
+<rect x="900.4" y="258.9" width="8" height="8" fill="#4A7FD4" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="904.4" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=4</text>
+<rect x="982.5" y="295.4" width="8" height="8" fill="#4A7FD4" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="986.5" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=6</text>
+<rect x="1064.7" y="322.2" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="1068.7" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=8</text>
+<rect x="1146.9" y="352.5" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="1150.9" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=10</text>
+<rect x="1188.0" y="372.2" width="8" height="8" fill="#4C9675" stroke="#FFFFFF" stroke-width="0.9" rx="0"/>
+<text x="1192.0" y="425" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">l=11</text>
+<text x="750.0" y="148.1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#E58343">l=0 (12 blocks): 9.66% (1×)</text>
+<text x="1078.7" y="318.2" text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#4C9675">Top-4: 158× lower</text>
+<text x="1182.0" y="390.2" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#4C9675">Top-1: 634× (out: 0)</text>
+<rect x="954" y="132" width="252" height="70" fill="#F8F9FB" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<text x="964" y="148" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1A1A1A">Local Nonlinear Coupling Laws</text>
+<text x="964" y="164" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" fill="#636363">SwiGLU Hadamard (d_ff=2048): <tspan font-weight="600" fill="#E58343">0.574 / 1.00</tspan></text>
+<text x="964" y="179" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" fill="#636363">Disjoint-Support SwiGLU: <tspan font-weight="600" fill="#4C9675">0.000 (exact)</tspan></text>
+<text x="964" y="194" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" fill="#636363">RMSNorm Radial Law: <tspan font-weight="600" fill="#4A7FD4">R²=1.000000</tspan> (1.11×10⁻¹⁶)</text>
+<text x="966.0" y="448" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Adapter Injection Layer l (Downstream Frozen Blocks = 12 − l)</text>
+<text x="82" y="492" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">03  Shared-RMSNorm Quadratic–Cubic Dichotomy (Exp 7A)</text>
+<text x="590" y="492" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">LOG–LOG SCALING (t = 2⁻⁴..2⁻¹¹)</text>
+<rect x="82" y="514" width="508" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="82" y1="787.9" x2="590" y2="787.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="791.9" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻¹⁰</text>
+<line x1="82" y1="723.4" x2="590" y2="723.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="727.4" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻⁸</text>
+<line x1="82" y1="659.0" x2="590" y2="659.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="663.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻⁶</text>
+<line x1="82" y1="594.6" x2="590" y2="594.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="598.6" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻⁴</text>
+<line x1="82" y1="530.1" x2="590" y2="530.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="72" y="534.1" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">10⁻²</text>
+<line x1="127.8" y1="514" x2="127.8" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="127.8" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻¹¹</text>
+<line x1="246.8" y1="514" x2="246.8" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="246.8" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁹</text>
+<line x1="365.7" y1="514" x2="365.7" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="365.7" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁷</text>
+<line x1="484.7" y1="514" x2="484.7" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="484.7" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁵</text>
+<line x1="544.2" y1="514" x2="544.2" y2="804" stroke="#E6E6E6" stroke-width="1"/>
+<text x="544.2" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.0" fill="#1A1A1A">2⁻⁴</text>
+<line x1="127.8" y1="672.5" x2="544.2" y2="536.7" stroke="#B0B0B0" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="127.8" y1="783.2" x2="544.2" y2="579.5" stroke="#B0B0B0" stroke-width="1.2" stroke-dasharray="2,3"/>
+<text x="413.3" y="567.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.0" fill="#636363">ref ∝ t²</text>
+<text x="217.0" y="753.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.0" fill="#636363">ref ∝ t³</text>
+<polyline points="544.2,537.8 484.7,556.9 425.2,576.2 365.7,595.5 306.3,614.9 246.8,634.2 187.3,653.6 127.8,673.0" fill="none" stroke="#E58343" stroke-width="2.1"/>
+<rect x="541.4" y="535.0" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="481.9" y="554.1" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="422.4" y="573.4" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="362.9" y="592.7" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="303.5" y="612.1" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="244.0" y="631.4" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="184.5" y="650.8" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<rect x="125.0" y="670.2" width="5.6" height="5.6" fill="#E58343" rx="0"/>
+<polyline points="544.2,529.0 484.7,548.2 425.2,567.6 365.7,586.9 306.3,606.3 246.8,625.7 187.3,645.1 127.8,664.5" fill="none" stroke="#E8A26A" stroke-width="2.1" stroke-dasharray="5,3"/>
+<rect x="541.4" y="526.2" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="481.9" y="545.4" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="422.4" y="564.8" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="362.9" y="584.1" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="303.5" y="603.5" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="244.0" y="622.9" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="184.5" y="642.3" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<rect x="125.0" y="661.7" width="5.6" height="5.6" fill="#E8A26A" rx="0"/>
+<polyline points="544.2,557.9 484.7,586.9 425.2,616.0 365.7,645.1 306.3,674.2 246.8,703.3 187.3,732.4 127.8,761.5" fill="none" stroke="#4A7FD4" stroke-width="2.1"/>
+<rect x="541.4" y="555.1" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="481.9" y="584.1" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="422.4" y="613.2" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="362.9" y="642.3" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="303.5" y="671.4" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="244.0" y="700.5" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="184.5" y="729.6" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<rect x="125.0" y="758.7" width="5.6" height="5.6" fill="#4A7FD4" rx="0"/>
+<polyline points="544.2,587.7 484.7,616.2 425.2,645.0 365.7,674.0 306.3,703.0 246.8,732.1 187.3,761.2 127.8,790.3" fill="none" stroke="#7E6BC4" stroke-width="2.1" stroke-dasharray="4,3"/>
+<rect x="541.4" y="584.9" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="481.9" y="613.4" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="422.4" y="642.2" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="362.9" y="671.2" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="303.5" y="700.2" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="244.0" y="729.3" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="184.5" y="758.4" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="125.0" y="787.5" width="5.6" height="5.6" fill="#7E6BC4" rx="0"/>
+<rect x="96" y="526" width="248" height="82" fill="#F8F9FB" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="104" y1="541" x2="122" y2="541" stroke="#E58343" stroke-width="2.1"/>
+<text x="129" y="544.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">Generic (p=1, q=1): <tspan font-weight="600" fill="#E58343">t<tspan baseline-shift="super" font-size="72%">1.999</tspan></tspan></text>
+<line x1="104" y1="558" x2="122" y2="558" stroke="#E8A26A" stroke-width="2.1" stroke-dasharray="5,3"/>
+<text x="129" y="561.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">One-tangent (p=0, q=1): <tspan font-weight="600" fill="#E8A26A">t<tspan baseline-shift="super" font-size="72%">2.000</tspan></tspan></text>
+<line x1="104" y1="575" x2="122" y2="575" stroke="#4A7FD4" stroke-width="2.1"/>
+<text x="129" y="578.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">Double-tangent (p=q=0): <tspan font-weight="600" fill="#4A7FD4">t<tspan baseline-shift="super" font-size="72%">3.000</tspan></tspan></text>
+<line x1="104" y1="592" x2="122" y2="592" stroke="#7E6BC4" stroke-width="2.1" stroke-dasharray="4,3"/>
+<text x="129" y="595.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">Stabilizer exc. (3p²=3q²=S): <tspan font-weight="600" fill="#7E6BC4">t<tspan baseline-shift="super" font-size="72%">2.998</tspan></tspan></text>
+<text x="336.0" y="844" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Perturbation Amplitude t (d=64, 4-Point Mixed Difference ‖D(t)‖)</text>
+<text x="22" y="659.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.4" fill="#636363" transform="rotate(-90 22 659.0)">Mixed Difference Norm ‖D(t)‖</text>
+<text x="712" y="492" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1A1A1A">04  Depth Reactivation (Exp 7B, Double-Tangent)</text>
+<text x="1220" y="492" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">MEASURED ORDER vs DEPTH</text>
+<rect x="712" y="514" width="508" height="290" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="712" y1="789.5" x2="1220" y2="789.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="793.5" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">1.5</text>
+<line x1="712" y1="717.0" x2="1220" y2="717.0" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="702" y="721.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">2.0</text>
+<line x1="712" y1="644.5" x2="1220" y2="644.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="702" y="648.5" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">2.5</text>
+<line x1="712" y1="572.0" x2="1220" y2="572.0" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="702" y="576.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#636363">3.0</text>
+<text x="1210" y="566.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" fill="#4A7FD4">Cubic O(ε³) — Local Hessian-Null</text>
+<text x="1210" y="711.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.2" fill="#E58343">Quadratic O(ε²) — Reactivated Mixed Hessian</text>
+<polyline points="752.0,572.0 790.9,717.0 868.7,717.0 1024.4,716.9 1180.0,717.1" fill="none" stroke="#E58343" stroke-width="2.4"/>
+<rect x="747.5" y="567.5" width="9" height="9" fill="#4A7FD4" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<text x="752.0" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1A1A1A">L=1</text>
+<text x="762.0" y="576.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#4A7FD4">3.000 (I=9.75×10⁻⁸)</text>
+<rect x="786.4" y="712.5" width="9" height="9" fill="#E58343" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<text x="790.9" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1A1A1A">L=2</text>
+<text x="800.9" y="733.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#E58343">L=2: 2.000 (reactivated!)</text>
+<rect x="864.2" y="712.5" width="9" height="9" fill="#E58343" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<text x="868.7" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1A1A1A">L=4</text>
+<rect x="1019.9" y="712.4" width="9" height="9" fill="#E58343" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<text x="1024.4" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1A1A1A">L=8</text>
+<rect x="1175.5" y="712.6" width="9" height="9" fill="#E58343" stroke="#FFFFFF" stroke-width="1" rx="0"/>
+<text x="1180.0" y="821" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#1A1A1A">L=12</text>
+<text x="1172.0" y="733.1" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#E58343">1.999 (I=1.11×10⁻⁴)</text>
+<rect x="726" y="746" width="376" height="44" fill="#EEF6F2" stroke="#4C9675" stroke-width="1" rx="0"/>
+<text x="736" y="763" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#4C9675">Block-Expert + Decoupled Block-RMSNorm (L=1..12)</text>
+<text x="736" y="779" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.1" fill="#1A1A1A">Exact machine-zero across all depths (max I<tspan baseline-shift="sub" font-size="72%">AB</tspan> = 2.80×10⁻²¹; slope = N/A)</text>
+<text x="966.0" y="844" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#636363">Frozen Block-Expert Stack Depth L (Inputs Strictly Tangent: |uᵀh₀| &lt; 10⁻¹³)</text>
+</svg>
