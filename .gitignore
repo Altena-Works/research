@@ -4,3 +4,4 @@ __pycache__/
 *.ckpt
 .env
 .DS_Store
+research_ledger.jsonl
