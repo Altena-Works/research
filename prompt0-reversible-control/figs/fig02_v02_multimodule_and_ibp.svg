@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520">
+<rect x="0" y="0" width="1280" height="520" fill="#FFFFFF" rx="0"/>
+<text x="40" y="46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="300" fill="#1A1A1A">Null-Slot Multi-Module Collision Scaling &amp; Gate Safety Certificates</text>
+<text x="1240" y="42" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#636363">M=16 Sample-Max Cut (ρ=0.25) <tspan font-weight="600" fill="#4A7FD4">3.94×</tspan>  |  Envelope <tspan font-weight="600" fill="#4C9675">100%</tspan>  |  ‖w‖₁=36.54 ≤ √D=45.25</text>
+<line x1="40" y1="62" x2="1240" y2="62" stroke="#DCDCDC" stroke-width="1"/>
+<text x="80" y="98" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1A1A1A">01  Multi-Module Sample-Max Norm (2,000 trials/cell)</text>
+<text x="590" y="98" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">NULL-SLOT SIMPLEX</text>
+<text x="710" y="98" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1A1A1A">02  Gate Certificates: ℓ<tspan baseline-shift="sub" font-size="9.5">∞</tspan> Box IBP vs. ℓ₂ Ball Lipschitz (D=2048)</text>
+<text x="1220" y="98" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">BUDGET GEOMETRY</text>
+<rect x="80" y="120" width="510" height="320" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="80" y1="440.0" x2="590" y2="440.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="70" y="444.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.0</text>
+<line x1="80" y1="360.0" x2="590" y2="360.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="70" y="364.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.5</text>
+<line x1="80" y1="280.0" x2="590" y2="280.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="70" y="284.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">1.0</text>
+<line x1="80" y1="200.0" x2="590" y2="200.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="70" y="204.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">1.5</text>
+<line x1="80" y1="120.0" x2="590" y2="120.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="70" y="124.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">2.0</text>
+<line x1="80" y1="280.0" x2="590" y2="280.0" stroke="#4C9675" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="582" y="274.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#4C9675">Null-Slot Universal Cap (‖Δ‖₂ ≤ 1.0)</text>
+<polyline points="135.0,377.4 268.3,339.4 401.7,274.2 535.0,163.7" fill="none" stroke="#E58343" stroke-width="2.2"/>
+<rect x="131.5" y="373.9" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="264.8" y="335.9" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="398.2" y="270.7" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="531.5" y="160.2" width="7" height="7" fill="#E58343" rx="0"/>
+<polyline points="135.0,384.0 268.3,367.0 401.7,336.6 535.0,306.2" fill="none" stroke="#636363" stroke-width="2.2" stroke-dasharray="5,4"/>
+<rect x="131.5" y="380.5" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="264.8" y="363.5" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="398.2" y="333.1" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="531.5" y="302.7" width="7" height="7" fill="#636363" rx="0"/>
+<polyline points="135.0,389.8 268.3,381.3 401.7,374.5 535.0,369.8" fill="none" stroke="#4A7FD4" stroke-width="2.2"/>
+<rect x="131.5" y="386.3" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="264.8" y="377.8" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="398.2" y="371.0" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="531.5" y="366.3" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<polyline points="135.0,395.1 268.3,396.0 401.7,400.0 535.0,405.4" fill="none" stroke="#4C9675" stroke-width="2.2" stroke-dasharray="5,4"/>
+<rect x="131.5" y="391.6" width="7" height="7" fill="#4C9675" rx="0"/>
+<rect x="264.8" y="392.5" width="7" height="7" fill="#4C9675" rx="0"/>
+<rect x="398.2" y="396.5" width="7" height="7" fill="#4C9675" rx="0"/>
+<rect x="531.5" y="401.9" width="7" height="7" fill="#4C9675" rx="0"/>
+<text x="135.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1A1A1A">M=2</text>
+<text x="268.3" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1A1A1A">M=4</text>
+<text x="401.7" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1A1A1A">M=8</text>
+<text x="535.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1A1A1A">M=16</text>
+<line x1="94" y1="138" x2="116" y2="138" stroke="#E58343" stroke-width="2.2"/>
+<text x="124" y="142" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">Independent Sigmoid (ρ=0.25)</text>
+<line x1="94" y1="156" x2="116" y2="156" stroke="#636363" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="124" y="160" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">Independent Sigmoid (ρ=0.0)</text>
+<line x1="94" y1="174" x2="116" y2="174" stroke="#4A7FD4" stroke-width="2.2"/>
+<text x="124" y="178" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">Null-Slot Simplex (ρ=0.25)</text>
+<line x1="94" y1="192" x2="116" y2="192" stroke="#4C9675" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="124" y="196" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">Null-Slot Simplex (ρ=0.0)</text>
+<text x="335.0" y="484" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">Number of Concurrent Modules M</text>
+<text x="26" y="280.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363" transform="rotate(-90 26 280.0)">Sample-Max OOD Norm ‖Σ gₘ vₘ‖₂</text>
+<rect x="710" y="120" width="510" height="320" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="710" y1="440.0" x2="1220" y2="440.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="700" y="444.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.0</text>
+<line x1="710" y1="376.0" x2="1220" y2="376.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="700" y="380.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.2</text>
+<line x1="710" y1="312.0" x2="1220" y2="312.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="700" y="316.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.4</text>
+<line x1="710" y1="248.0" x2="1220" y2="248.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="700" y="252.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.6</text>
+<line x1="710" y1="184.0" x2="1220" y2="184.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="700" y="188.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">0.8</text>
+<line x1="710" y1="120.0" x2="1220" y2="120.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="700" y="124.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#636363">1.0</text>
+<polyline points="750.0,415.5 836.0,412.0 922.0,406.9 1008.0,394.4 1094.0,333.8 1180.0,198.3" fill="none" stroke="#E58343" stroke-width="2.2"/>
+<rect x="746.5" y="412.0" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="832.5" y="408.5" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="918.5" y="403.4" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="1004.5" y="390.9" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="1090.5" y="330.3" width="7" height="7" fill="#E58343" rx="0"/>
+<rect x="1176.5" y="194.8" width="7" height="7" fill="#E58343" rx="0"/>
+<polyline points="750.0,416.3 836.0,416.1 922.0,415.8 1008.0,415.3 1094.0,413.3 1180.0,411.7" fill="none" stroke="#636363" stroke-width="2.2" stroke-dasharray="5,4"/>
+<rect x="746.5" y="412.8" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="832.5" y="412.6" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="918.5" y="412.3" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="1004.5" y="411.8" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="1090.5" y="409.8" width="7" height="7" fill="#636363" rx="0"/>
+<rect x="1176.5" y="408.2" width="7" height="7" fill="#636363" rx="0"/>
+<polyline points="750.0,416.3 836.0,416.2 922.0,416.1 1008.0,415.9 1094.0,415.2 1180.0,414.0" fill="none" stroke="#4A7FD4" stroke-width="2.2"/>
+<rect x="746.5" y="412.8" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="832.5" y="412.7" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="918.5" y="412.6" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="1004.5" y="412.4" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="1090.5" y="411.7" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<rect x="1176.5" y="410.5" width="7" height="7" fill="#4A7FD4" rx="0"/>
+<text x="750.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">0.001</text>
+<text x="836.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">0.005</text>
+<text x="922.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">0.01</text>
+<text x="1008.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">0.02</text>
+<text x="1094.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">0.05</text>
+<text x="1180.0" y="460" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">0.1</text>
+<line x1="724" y1="138" x2="746" y2="138" stroke="#E58343" stroke-width="2.2"/>
+<text x="754" y="142" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">ℓ<tspan baseline-shift="sub" font-size="8">∞</tspan> Box IBP (B<tspan baseline-shift="sub" font-size="8">∞</tspan>(ε), exact adv. witness)</text>
+<line x1="724" y1="156" x2="746" y2="156" stroke="#636363" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="754" y="160" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">ℓ<tspan baseline-shift="sub" font-size="8">∞</tspan> Box Random MC Max (10⁴ samples)</text>
+<line x1="724" y1="174" x2="746" y2="174" stroke="#4A7FD4" stroke-width="2.2"/>
+<text x="754" y="178" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">ℓ₂ Ball Lipschitz (B<tspan baseline-shift="sub" font-size="8">2</tspan>(ε), ‖w‖₂ = 1)</text>
+<text x="965.0" y="484" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">Perturbation Radius ε (RMSNorm Activation Space, D=2048)</text>
+<text x="660" y="280.0" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363" transform="rotate(-90 660 280.0)">Certified Upper Bound ḡ<tspan baseline-shift="sub" font-size="8.5">c</tspan></text>
+</svg>

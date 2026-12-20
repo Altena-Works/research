@@ -1,9 +1,15 @@
-# Zero-Prompt, Zero-Harness Reversible Output Control (`v0.1`)
+# Zero-Prompt, Zero-Harness Reversible Output Control (`v0.2`)
 
-Woodbury Soft Ridge Projection (`P_lambda`) + Prompt-End Latched Internal Representation Gating (`g_c(h_32)`) achieving 93.3–96.7% zero-prompt control, `< +0.02 PPL` on strictly unseen Python code & scientific prose (230×–378× OOD drift reduction), 0.0 bit-exact detachment, and `0.97×` fused Pure-Rust + CUDA `sm_89` latency (`91.2 tok/s`).
+Standalone preprint (**English & Japanese PDFs + full-text YAML-frontmatter Markdown**), **30 standalone Lean 4.36.0 formal proofs** (`0 sorry`, `0 warnings`, zero Mathlib), figures, and deterministic CPU/CUDA verification artifacts for reversible zero-prompt output control via Woodbury Soft Ridge projection (`P_lambda`) and prompt-end latched internal representation gating (`g_c`).
 
-- **Zenodo Archive**: `—` (GitHub-first workflow)
-- `preprint/`: English & Japanese PDF preprints (`v0.1`)
-- `lean/`: Standalone Lean 4.36.0 formal proofs (`0 sorry`, zero Mathlib)
-- `scripts/`: Calibration, 2×2 unseen-OOD ablation, fused CUDA kernel, and PDF build scripts
-- `results/`: Raw JSON evaluation artifacts
+## Contents
+- `preprint/`: Latest `v0.2` EN/JA PDFs and searchable Markdown (`v0.1` archived in `preprint/archive/`).
+- `lean/Prompt0_Harness0_Reversible_Control_Proofs.lean`: 30 standalone Lean 4.36.0 theorems (`P6-1..P6-8`, including prefix-based causal latch noninterference & truncation, calibrated-mode Woodbury `1/(4*lambda)` spectral bound, two-covariance quadratic Fisher–KL interaction, multilayer gate residual/error, non-vacuous bidirectional sign certificate, and `V=460` observational non-identifiability theorems, arbitrary-`M` Null-Slot simplex Gram collision bound, and `D`-dimensional IBP soundness).
+- `figs/`: White-base (`rx="0"`) SVG + 2x PNG figures (`fig01_v02_woodbury_and_kl`, `fig02_v02_multimodule_and_ibp`).
+- `results/`: `results_gate_m1.json`, `results_gate_m1_unseen_2x2.json`, `results_v02_theory_gate.json`.
+- `scripts/`: `bench_prompt0_v02_theory.py`, `make_v02_figures.py`, `build_paper6_v02.py`, plus `v0.1` CUDA kernel and training scripts.
+
+## Verify Lean 4.36.0 Proofs
+```bash
+lean +leanprover/lean4:v4.36.0 lean/Prompt0_Harness0_Reversible_Control_Proofs.lean
+```

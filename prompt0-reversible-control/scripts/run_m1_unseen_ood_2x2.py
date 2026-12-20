@@ -25,7 +25,8 @@ import torch.nn.functional as F
 from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-sys.path.insert(0, r"D:\works\projects\research\llm\fourd\scripts")
+import os
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from train_m1_gate_and_woodbury import (
     apply_woodbury_ridge,
     attach_gated_topk4,
@@ -35,11 +36,11 @@ from train_m1_gate_and_woodbury import (
     rmsnorm_vec,
     train_internal_gate,
 )
-sys.path.insert(0, r"D:\works\projects\research\llm\combu\combu-dev\rper_4d")
+sys.path.insert(0, os.environ.get("PROMPT0_HELPER_DIR", str(Path(__file__).resolve().parent)))
 from run_paper3_gate3c_final_layer_identity import TRAIN_TOPICS, eval_ood_ppl, gen_one
 from run_paper3_v02_topk4_identity import set_active, train_module
 
-OUT_DIR = Path(r"D:\works\projects\research\llm\fourd\artifacts")
+OUT_DIR = Path(os.environ.get("PROMPT0_ARTIFACT_DIR", str(Path(__file__).resolve().parent.parent / "artifacts")))
 
 
 def load_unseen_ood_texts() -> dict[str, str]:

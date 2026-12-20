@@ -28,7 +28,8 @@ import torch.nn.functional as F
 from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-sys.path.insert(0, r"D:\works\projects\research\llm\combu\combu-dev\rper_4d")
+import os
+sys.path.insert(0, os.environ.get("PROMPT0_HELPER_DIR", str(Path(__file__).resolve().parent)))
 from run_paper3_gate3c_final_layer_identity import (
     TEST_TOPICS,
     TRAIN_TOPICS,
@@ -45,7 +46,7 @@ from run_paper3_v02_topk4_identity import (
     train_module,
 )
 
-OUT_DIR = Path(r"D:\works\projects\research\llm\fourd\artifacts")
+OUT_DIR = Path(os.environ.get("PROMPT0_ARTIFACT_DIR", str(Path(__file__).resolve().parent.parent / "artifacts")))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
