@@ -1,0 +1,52 @@
+{
+  "exhaustive_range_queries": {
+    "T_range": [
+      1,
+      256
+    ],
+    "total_range_queries": 2862208,
+    "discrepancies": 0,
+    "tree_immutability_verified": true
+  },
+  "padding_boundaries_and_adversarial": {
+    "padding_boundary_T_values": [
+      255,
+      256,
+      257,
+      511,
+      512,
+      513,
+      1023,
+      1024,
+      1025
+    ],
+    "W_values": [
+      1,
+      4,
+      8
+    ],
+    "padding_boundary_cases_checked": 216,
+    "discrepancies": 0,
+    "bound_violations": 0,
+    "adversarial_fixture_T255_63_65_W1": {
+      "h": 8,
+      "N": 256,
+      "B": 0,
+      "prefix_nodes": 6,
+      "padded_suffix_nodes": 7,
+      "unpadded_suffix_nodes": 13,
+      "padded_compositions": 12,
+      "unpadded_compositions": 18,
+      "upper_bound_2h_B_1": 17
+    },
+    "negative_control_reversed_order_detected": true,
+    "negative_control_unpadded_suffix_detected": true
+  },
+  "lean_executable_trace_correspondence": {
+    "lean_adversarial_trace": "(6, 7, 12, 1, 1)",
+    "python_adversarial_expected": "(6, 7, 12, 1, 1)",
+    "lean_w4_unaligned_trace": "(6, 1, 1874)",
+    "python_w4_unaligned_expected": "(6, 1, 1874)",
+    "exact_correspondence": true
+  }
+}

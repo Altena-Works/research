@@ -1,0 +1,48 @@
+{
+  "exhaustive_bridge": {
+    "layers_range": [
+      2,
+      7
+    ],
+    "S_range": [
+      1,
+      16
+    ],
+    "gammas": [
+      "1/2",
+      "9/10",
+      "47/50",
+      "197/200",
+      "999/1000"
+    ],
+    "total_replay_cases_checked": 825360,
+    "target_layer_invariance_checks": 120,
+    "discrepancies": 0
+  },
+  "fixtures_and_negative_controls": {
+    "l3_S2_H1_d11": {
+      "R": "2/5",
+      "E0_div_g2": 5,
+      "EH_div_g2": 3
+    },
+    "l3_S2_H1_d10": "1/3",
+    "l3_S2_H1_d01": "1/2",
+    "signed_l3_S2_d2_neg3": {
+      "E0": 0,
+      "R": null
+    },
+    "all_zero": {
+      "E0": 0,
+      "R": null
+    },
+    "mode_q3_gamma47_50_tied": [
+      46,
+      47
+    ],
+    "mode_q0_gamma47_50_unique": 0,
+    "L12_S960_first_source_h50": 902,
+    "L12_S960_last_source_h50": 480,
+    "negative_control_prev_token_detected": true,
+    "negative_control_shifted_boundary_detected": true
+  }
+}
