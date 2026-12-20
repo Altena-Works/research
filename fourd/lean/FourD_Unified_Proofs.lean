@@ -3,7 +3,7 @@
   ===================================================
   Standalone Lean 4.36.0 (Zero Mathlib, 0 sorry, 0 custom axioms).
 
-  Six core theorem families matching the FourD v0.3 architecture 1:1:
+  Seven core theorem families (41 public theorem declarations) matching FourD v0.4 1:1:
     Theorem 1 (primePowerProd_eq_imp_exps_eq):
       Arbitrary finite-list multiplicative independence of pairwise-coprime primes over Nat
       (algebraic core of Q-linear independence of {alpha * ln(p_h)} for any alpha in Q\{0};
@@ -19,15 +19,27 @@
       and 2-bit revocation zero-leak identity.
     Theorem 4 (nullspace_lora_exact_detach_inactive, nullspace_lora_exact_detach_zero_gate,
                nullspace_orthogonality_zero_proj):
-      Bit-exact detach when active = false or gate = 0, plus exact zero projection onto U_r
-      when adapter delta lies in the orthogonal complement of U_r.
+      Exact integer-model detach when active = false or gate = 0, and preservation of
+      assumed orthogonality under scalar gating for each supplied protected basis vector.
     Theorem 5 (o1_state_footprint_invariant, o1_state_strictly_below_kv_from_threshold):
       Exact sequence-length invariance of FourD's O(1) recurrent state footprint and
       strict dominance over O(T) KV caches for all T' >= T past the crossover threshold.
     Theorem 6 (complex_add_normSq_le_two_sum, complex_stateflow_damped_bound):
-      Strictly causal 1-pass inter-layer StateFlow transport S_tilde = w * S_curr + g * S_prev
-      preserves quadratic energy bounds via Cauchy-Schwarz (|a+b|^2 <= 2|a|^2 + 2|b|^2),
-      and under damped step contraction |w|^2 <= 1 yields exact bounded state norm.
+      Single-step strictly causal 1-pass inter-layer StateFlow Cauchy-Schwarz energy bound
+      (|a+b|^2 <= 2|a|^2 + 2|b|^2) under |w|^2, |g|^2 <= 1 (resolving L-layer blowup in Thm 7).
+    Theorem 7 (v0.4: complex_givens_unitary_identity, complex_givens_step_nonexpansive,
+               complex_givens_L_layer_lyapunov, complex_stateflow_convex_bound,
+               complex_stateflow_convex_L_layer, gauge_manifold_compression_criterion,
+               complex_wy_spec_breakeven_iff, committedLen4_eq_prefix_sum,
+               specPrefixAccepted4_homogeneous, complex_wy_spec_overhead_breakeven_iff,
+               complex_wy_spec_overhead_ceiling, complex_givens_scaled_energy_product,
+               complex_givens_scaled_L_layer_lyapunov, complex_givens_scaled_L_layer_unitary_eq,
+               complex_stateflow_scaled_convex_L_layer):
+      Arbitrary-depth L Lyapunov stability for 2-channel Givens StateFlow (exact unitary at
+      |w|^2 + |g|^2 = q^2; contractive scaled-unitary for |w|^2 + |g|^2 <= q^2) and scalar
+      convex-contracting StateFlow (2(|w|^2 + |g|^2) <= q^2) over arbitrary rational complex
+      gains via denominator-cleared integer arithmetic, exact Gauge-Manifold compression
+      iff 2*G*R < (G-1)*D, and Complex-WY-Spec conditional-prefix / overhead breakeven laws.
 -/
 
 namespace FourD
@@ -302,30 +314,30 @@ theorem rper_revocation_zero_leak (rawWeight v : Int) :
 
 
 /-! ============================================================================
-    Theorem 4: Prompt-0 Nullspace Gated LoRA Bit-Exact Detach & Orthogonality
+    Theorem 4: Prompt-0 Nullspace Gated LoRA Integer-Model Detach & Orthogonality
     ============================================================================ -/
 
 def gatedLoraOut (active : Bool) (gate : Int) (base delta : Int) : Int :=
   if active then base + gate * delta else base
 
-/-- Theorem 4a (Bit-Exact Detach when `active = false`): -/
+/-- Theorem 4a (Exact Integer-Model Detach when `active = false`): -/
 theorem nullspace_lora_exact_detach_inactive (gate base delta : Int) :
     gatedLoraOut false gate base delta = base := rfl
 
-/-- Theorem 4b (Bit-Exact Zero-Drift when Internal Representation Gate `gate = 0`): -/
+/-- Theorem 4b (Exact Integer-Model Zero-Drift when `gate = 0`): -/
 theorem nullspace_lora_exact_detach_zero_gate (active : Bool) (base delta : Int) :
     gatedLoraOut active 0 base delta = base := by
   cases active <;> simp [gatedLoraOut]
 
-/-- Dot product over finite integer coordinate lists. -/
+/-- Dot product over finite integer coordinate lists (truncated to min length). -/
 def dotInt : List Int → List Int → Int
   | [], _ => 0
   | _, [] => 0
   | a :: as, b :: bs => a * b + dotInt as bs
 
-/-- Theorem 4c (Nullspace Orthogonality): If adapter update `delta` has zero dot product with
-    protected subspace basis vector `u`, then any scaled gated update `gate * delta` also has
-    identically zero projection onto `u`. -/
+/-- Theorem 4c (Nullspace Orthogonality Preservation): If adapter update `delta` is assumed
+    orthogonal (`dotInt u d = 0`) to a supplied protected basis vector `u`, then any scalar-gated
+    update `gate * delta` preserves identically zero dot product with `u`. -/
 theorem dotInt_scale_right (g : Int) : ∀ (u d : List Int),
     dotInt u (d.map (fun x => g * x)) = g * dotInt u d
   | [], _ => by simp [dotInt]
@@ -401,5 +413,416 @@ theorem complex_stateflow_damped_bound
   have hc1 := complex_damped_contraction w sCurr hw
   have hc2 := complex_damped_contraction g sPrev hg
   omega
+
+
+/-! ============================================================================
+    Theorem 7 (v0.4): Arbitrary-Depth L Lyapunov Stability (2-Channel Unitary
+    Givens StateFlow & Scalar Convex StateFlow), Gauge-Manifold Compression,
+    and Complex-WY-Spec Breakeven
+    ============================================================================ -/
+
+/-- Complex conjugate and subtraction for 2-channel Givens unitary transport. -/
+def Complex2.conj (z : Complex2) : Complex2 := ⟨z.re, -z.im⟩
+def Complex2.sub (a b : Complex2) : Complex2 := ⟨a.re - b.re, a.im - b.im⟩
+
+/-- Theorem 7a (Exact 2-Channel Complex Givens / Unitary Conservation Identity):
+    For any complex gains `w, g` and 2-channel states `a, b`,
+      |w*a + g*b|^2 + |conj(g)*a - conj(w)*b|^2 = (|w|^2 + |g|^2) * (|a|^2 + |b|^2). -/
+theorem complex_givens_unitary_identity (w g a b : Complex2) :
+    (Complex2.add (Complex2.mul w a) (Complex2.mul g b)).normSq +
+    (Complex2.sub (Complex2.mul g.conj a) (Complex2.mul w.conj b)).normSq =
+      (w.normSq + g.normSq) * (a.normSq + b.normSq) := by
+  unfold Complex2.add Complex2.sub Complex2.mul Complex2.conj Complex2.normSq
+  simp only
+  grind
+
+/-- Theorem 7b (Single-Step Contractive Scaled-Unitary Givens Non-Expansiveness):
+    Whenever `|w|^2 + |g|^2 <= Q` (exact unitary when `|w|^2 + |g|^2 = Q`, strictly contractive
+    scaled-unitary when `< Q`), total 2-channel energy is bounded by `Q * (|a|^2 + |b|^2)`
+    with ZERO factor-of-2 growth. -/
+theorem complex_givens_step_nonexpansive (w g a b : Complex2) (Q : Int)
+    (hunit : w.normSq + g.normSq ≤ Q) :
+    (Complex2.add (Complex2.mul w a) (Complex2.mul g b)).normSq +
+    (Complex2.sub (Complex2.mul g.conj a) (Complex2.mul w.conj b)).normSq ≤
+      Q * (a.normSq + b.normSq) := by
+  rw [complex_givens_unitary_identity w g a b]
+  have hab : 0 ≤ a.normSq + b.normSq := by
+    have ha := complex_normSq_nonneg a
+    have hb := complex_normSq_nonneg b
+    omega
+  exact Int.mul_le_mul_of_nonneg_right hunit hab
+
+/-- L-layer sequential stack of 2-channel Givens StateFlow updates. -/
+def givensStack : List (Complex2 × Complex2) → Complex2 × Complex2 → Complex2 × Complex2
+  | [], st => st
+  | (w, g) :: rest, (a, b) =>
+      let a' := Complex2.add (Complex2.mul w a) (Complex2.mul g b)
+      let b' := Complex2.sub (Complex2.mul g.conj a) (Complex2.mul w.conj b)
+      givensStack rest (a', b')
+
+inductive AllGivensBounded : List (Complex2 × Complex2) → Prop where
+  | nil : AllGivensBounded []
+  | cons {w g : Complex2} {rest : List (Complex2 × Complex2)} :
+      w.normSq + g.normSq ≤ 1 → AllGivensBounded rest → AllGivensBounded ((w, g) :: rest)
+
+/-- Theorem 7c (Arbitrary-Depth L Lyapunov Stability of 2-Channel Contractive Scaled-Unitary StateFlow):
+    Across ANY number of layers L with `|w_l|^2 + |g_l|^2 <= 1` (unitary on equality,
+    contractive scaled-unitary on strict inequality), total 2-channel energy after L layers
+    never exceeds initial energy `|a_0|^2 + |b_0|^2` (completely eliminating Theorem 6b's
+    2^L amplitude / 4^L energy worst-case blowup). -/
+theorem complex_givens_L_layer_lyapunov :
+    ∀ (layers : List (Complex2 × Complex2)) (a b : Complex2),
+      AllGivensBounded layers →
+      (givensStack layers (a, b)).1.normSq + (givensStack layers (a, b)).2.normSq ≤
+        a.normSq + b.normSq
+  | [], a, b, .nil => by simp [givensStack]
+  | (w, g) :: rest, a, b, .cons hwg hrest => by
+      simp only [givensStack]
+      have hstep := complex_givens_step_nonexpansive w g a b 1 hwg
+      rw [Int.one_mul] at hstep
+      have ih := complex_givens_L_layer_lyapunov rest
+        (Complex2.add (Complex2.mul w a) (Complex2.mul g b))
+        (Complex2.sub (Complex2.mul g.conj a) (Complex2.mul w.conj b))
+        hrest
+      omega
+
+/-- Theorem 7d (Scalar Convex-Contracting StateFlow Bound, Scaled by Q):
+    If `2 * (|w|^2 + |g|^2) <= Q` and both `|a|^2, |b|^2 <= E`,
+    then `|w*a + g*b|^2 <= Q * E` (eliminating exponential drift in 1-channel transport). -/
+theorem complex_stateflow_convex_bound (w g a b : Complex2) (Q E : Int)
+    (hE : 0 ≤ E) (ha : a.normSq ≤ E) (hb : b.normSq ≤ E)
+    (hconv : 2 * (w.normSq + g.normSq) ≤ Q) :
+    (Complex2.add (Complex2.mul w a) (Complex2.mul g b)).normSq ≤ Q * E := by
+  have htri := complex_add_normSq_le_two_sum (Complex2.mul w a) (Complex2.mul g b)
+  rw [complex_mul_normSq w a, complex_mul_normSq g b] at htri
+  have hw0 := complex_normSq_nonneg w
+  have hg0 := complex_normSq_nonneg g
+  have h1 : w.normSq * a.normSq ≤ w.normSq * E := Int.mul_le_mul_of_nonneg_left ha hw0
+  have h2 : g.normSq * b.normSq ≤ g.normSq * E := Int.mul_le_mul_of_nonneg_left hb hg0
+  have hsum : 2 * (w.normSq * a.normSq) + 2 * (g.normSq * b.normSq) ≤
+      2 * (w.normSq + g.normSq) * E := by
+    have hexp : 2 * (w.normSq + g.normSq) * E = 2 * (w.normSq * E) + 2 * (g.normSq * E) := by
+      grind
+    omega
+  have hq : 2 * (w.normSq + g.normSq) * E ≤ Q * E :=
+    Int.mul_le_mul_of_nonneg_right hconv hE
+  omega
+
+/-- L-layer scalar StateFlow shift register (sCurr, sPrev) -> (w*sCurr + g*sPrev, sCurr). -/
+def scalarStateFlowStack : List (Complex2 × Complex2) → Complex2 × Complex2 → Complex2 × Complex2
+  | [], st => st
+  | (w, g) :: rest, (sCurr, sPrev) =>
+      scalarStateFlowStack rest (Complex2.add (Complex2.mul w sCurr) (Complex2.mul g sPrev), sCurr)
+
+inductive AllConvexBounded : List (Complex2 × Complex2) → Prop where
+  | nil : AllConvexBounded []
+  | cons {w g : Complex2} {rest : List (Complex2 × Complex2)} :
+      2 * (w.normSq + g.normSq) ≤ 1 → AllConvexBounded rest → AllConvexBounded ((w, g) :: rest)
+
+/-- Theorem 7e (Arbitrary-Depth L Stability of Scalar Convex-Contracting StateFlow):
+    If `2 * (|w_l|^2 + |g_l|^2) <= 1` at every layer, both output channel energies
+    remain <= E across ALL L layers. -/
+theorem complex_stateflow_convex_L_layer :
+    ∀ (layers : List (Complex2 × Complex2)) (sCurr sPrev : Complex2) (E : Int),
+      0 ≤ E → sCurr.normSq ≤ E → sPrev.normSq ≤ E → AllConvexBounded layers →
+      (scalarStateFlowStack layers (sCurr, sPrev)).1.normSq ≤ E ∧
+      (scalarStateFlowStack layers (sCurr, sPrev)).2.normSq ≤ E
+  | [], _, _, _, _, ha, hb, .nil => ⟨ha, hb⟩
+  | (w, g) :: rest, sCurr, sPrev, E, hE, ha, hb, .cons hwg hrest => by
+      simp only [scalarStateFlowStack]
+      have hstep := complex_stateflow_convex_bound w g sCurr sPrev 1 E hE ha hb hwg
+      rw [Int.one_mul] at hstep
+      exact complex_stateflow_convex_L_layer rest
+        (Complex2.add (Complex2.mul w sCurr) (Complex2.mul g sPrev)) sCurr E hE hstep ha hrest
+
+/-- Theorem 7f (Gauge-Manifold G-Layer Parameter Compression Criterion):
+    For G >= 1 layers of dimension D > 0 sharing 1 base matrix + rank-R adapters (2*D*R each),
+    Gauge-Manifold strictly compresses weights iff `2 * G * R < (G - 1) * D`. -/
+theorem gauge_manifold_compression_criterion (G D R : Nat) (hG : 1 ≤ G) (hD : 0 < D) :
+    D * D + 2 * G * D * R < G * (D * D) ↔ 2 * G * R < (G - 1) * D := by
+  have h1 : G * (D * D) = D * D + (G - 1) * D * D := by
+    have hsplit : G = 1 + (G - 1) := by omega
+    calc G * (D * D)
+        = (1 + (G - 1)) * (D * D) := by rw [← hsplit]
+      _ = 1 * (D * D) + (G - 1) * (D * D) := Nat.add_mul 1 (G - 1) (D * D)
+      _ = D * D + (G - 1) * D * D := by rw [Nat.one_mul, ← Nat.mul_assoc]
+  have h2 : 2 * G * D * R = (2 * G * R) * D := by
+    calc 2 * G * D * R
+        = (2 * G) * (D * R) := Nat.mul_assoc (2 * G) D R
+      _ = (2 * G) * (R * D) := by rw [Nat.mul_comm D R]
+      _ = (2 * G * R) * D := by rw [← Nat.mul_assoc]
+  rw [h1, h2]
+  constructor
+  · intro h
+    have hlt : (2 * G * R) * D < ((G - 1) * D) * D := by omega
+    exact Nat.lt_of_mul_lt_mul_right hlt
+  · intro h
+    have hlt : (2 * G * R) * D < ((G - 1) * D) * D := Nat.mul_lt_mul_of_pos_right h hD
+    omega
+
+/-- 4-token Complex-WY-Spec expected accepted-token numerator `q^3 * (1 + r + r^2 + r^3)`
+    for rational acceptance probability `r = p / q` (`p < q`). -/
+def specAccepted4Num (p q : Nat) : Nat :=
+  q * q * q + q * q * p + q * p * p + p * p * p
+
+private theorem specAccepted4_geom_identity (p q : Nat) (hpq : p < q) :
+    specAccepted4Num p q * (q - p) = q * q * q * q - p * p * p * p := by
+  have hd : p + (q - p) = q := Nat.add_sub_of_le (Nat.le_of_lt hpq)
+  have hadd : specAccepted4Num p q * (q - p) + p * p * p * p = q * q * q * q := by
+    unfold specAccepted4Num
+    rw [← hd]
+    grind
+  exact Nat.eq_sub_of_add_eq hadd
+
+/-- Theorem 7g (Complex-WY-Spec 4-Token Geometric-Series Breakeven Equivalence):
+    For rational draft acceptance probability `p / q` (`p < q`), 4-token verification latency
+    `tVer`, and sequential 1-token latency `tSeq`, speculative verification strictly beats
+    sequential decoding (`tVer / E[m(p/q)] < tSeq`) iff
+    `tVer * q^3 * (q - p) < (q^4 - p^4) * tSeq`. -/
+theorem complex_wy_spec_breakeven_iff (tVer tSeq p q : Nat) (hpq : p < q) :
+    tVer * (q * q * q) < specAccepted4Num p q * tSeq ↔
+      tVer * (q * q * q) * (q - p) < (q * q * q * q - p * p * p * p) * tSeq := by
+  have hpos : 0 < q - p := Nat.sub_pos_of_lt hpq
+  have hgeom := specAccepted4_geom_identity p q hpq
+  have hrhs : (q * q * q * q - p * p * p * p) * tSeq =
+      (specAccepted4Num p q * tSeq) * (q - p) := by
+    calc (q * q * q * q - p * p * p * p) * tSeq
+        = (specAccepted4Num p q * (q - p)) * tSeq := by rw [← hgeom]
+      _ = specAccepted4Num p q * ((q - p) * tSeq) := Nat.mul_assoc _ _ _
+      _ = specAccepted4Num p q * (tSeq * (q - p)) := by rw [Nat.mul_comm (q - p) tSeq]
+      _ = (specAccepted4Num p q * tSeq) * (q - p) := by rw [← Nat.mul_assoc]
+  rw [hrhs]
+  constructor
+  · exact fun h => Nat.mul_lt_mul_of_pos_right h hpos
+  · exact fun h => Nat.lt_of_mul_lt_mul_right h
+
+/-- Committed token length for a 4-output Complex-WY-Spec block given 3 conditional draft outcomes. -/
+def committedLen4 (a1 a2 a3 : Bool) : Nat :=
+  if a1 then (if a2 then (if a3 then 4 else 3) else 2) else 1
+
+/-- Theorem 7h (Exact Prefix-Indicator Decomposition of Committed Length):
+    For every boolean draft-acceptance outcome `(a1, a2, a3)`, committed length equals
+    `1 + 1[a1] + 1[a1 ∧ a2] + 1[a1 ∧ a2 ∧ a3]`, yielding `E[m] = 1 + q1 + q1*q2 + q1*q2*q3`
+    by linearity of expectation without assuming independence. -/
+theorem committedLen4_eq_prefix_sum (a1 a2 a3 : Bool) :
+    committedLen4 a1 a2 a3 =
+      1 + (if a1 then 1 else 0) + (if a1 && a2 then 1 else 0) + (if a1 && a2 && a3 then 1 else 0) := by
+  cases a1 <;> cases a2 <;> cases a3 <;> rfl
+
+/-- General conditional-prefix expected-length numerator `q^3 * (1 + r1 + r1*r2 + r1*r2*r3)`
+    for rational conditional probabilities `r_j = q_j / q`. -/
+def specPrefixAccepted4Num (q1 q2 q3 q : Nat) : Nat :=
+  q * q * q + q1 * (q * q) + (q1 * q2) * q + q1 * q2 * q3
+
+/-- Theorem 7i (Homogeneous Specialization):
+    Substituting `q1 = q2 = q3 = p` into the general conditional-prefix numerator
+    recovers the exact geometric-series numerator `specAccepted4Num p q`. -/
+theorem specPrefixAccepted4_homogeneous (p q : Nat) :
+    specPrefixAccepted4Num p p p q = specAccepted4Num p q := by
+  unfold specPrefixAccepted4Num specAccepted4Num
+  grind
+
+/-- Theorem 7j (Overhead-Aware Complex-WY-Spec Breakeven Equivalence):
+    With explicit per-block drafting/control overhead `d`, the cleared-denominator
+    4-token breakeven inequality shifts `tVer` to `tVer + d`. -/
+theorem complex_wy_spec_overhead_breakeven_iff (tVer d tSeq p q : Nat) (hpq : p < q) :
+    (tVer + d) * (q * q * q) < specAccepted4Num p q * tSeq ↔
+      (tVer + d) * (q * q * q) * (q - p) < (q * q * q * q - p * p * p * p) * tSeq :=
+  complex_wy_spec_breakeven_iff (tVer + d) tSeq p q hpq
+
+/-- Theorem 7k (Overhead Impossibility Ceiling for Arbitrary Dependent Acceptance):
+    Whenever total block cost `tVer + d >= 4 * tSeq`, no acceptance process with
+    conditional rates `q1, q2, q3 <= q` can strictly accelerate over sequential decoding. -/
+theorem complex_wy_spec_overhead_ceiling
+    (tVer d tSeq q1 q2 q3 q : Nat)
+    (hq1 : q1 ≤ q) (hq2 : q2 ≤ q) (hq3 : q3 ≤ q)
+    (hover : 4 * tSeq ≤ tVer + d) :
+    specPrefixAccepted4Num q1 q2 q3 q * tSeq ≤ (tVer + d) * (q * q * q) := by
+  have h1 : q1 * (q * q) ≤ q * (q * q) := Nat.mul_le_mul_right (q * q) hq1
+  have h12 : q1 * q2 ≤ q * q := Nat.mul_le_mul hq1 hq2
+  have h2 : (q1 * q2) * q ≤ (q * q) * q := Nat.mul_le_mul_right q h12
+  have h3 : q1 * q2 * q3 ≤ q * q * q := Nat.mul_le_mul h12 hq3
+  have hnum : specPrefixAccepted4Num q1 q2 q3 q ≤ 4 * (q * q * q) := by
+    unfold specPrefixAccepted4Num
+    have hq_assoc : q * (q * q) = q * q * q := (Nat.mul_assoc q q q).symm
+    rw [hq_assoc] at h1
+    omega
+  have hmul1 : specPrefixAccepted4Num q1 q2 q3 q * tSeq ≤ (4 * (q * q * q)) * tSeq :=
+    Nat.mul_le_mul_right tSeq hnum
+  have hcomm : (4 * (q * q * q)) * tSeq = (4 * tSeq) * (q * q * q) := by
+    calc (4 * (q * q * q)) * tSeq
+        = 4 * ((q * q * q) * tSeq) := Nat.mul_assoc 4 (q * q * q) tSeq
+      _ = 4 * (tSeq * (q * q * q)) := by rw [Nat.mul_comm (q * q * q) tSeq]
+      _ = (4 * tSeq) * (q * q * q) := (Nat.mul_assoc 4 tSeq (q * q * q)).symm
+  have hmul2 : (4 * tSeq) * (q * q * q) ≤ (tVer + d) * (q * q * q) :=
+    Nat.mul_le_mul_right (q * q * q) hover
+  rw [hcomm] at hmul1
+  exact Nat.le_trans hmul1 hmul2
+
+/-! --- Rational Complex Arbitrary-Depth StateFlow (Denominator-Cleared Integer Arithmetic) --- -/
+
+/-- A single StateFlow layer with rational complex gains `w / q` and `g / q` (`q > 0`). -/
+structure ScaledLayer where
+  w : Complex2
+  g : Complex2
+  q : Int
+  hq : 0 < q
+
+/-- Cumulative denominator product `P_L = ∏ q_l`. -/
+def denomProd : List ScaledLayer → Int
+  | [] => 1
+  | l :: ls => l.q * denomProd ls
+
+/-- Cumulative unnormalized gain-energy product `∏ (|W_l|^2 + |G_l|^2)`. -/
+def gainEnergyProd : List ScaledLayer → Int
+  | [] => 1
+  | l :: ls => (l.w.normSq + l.g.normSq) * gainEnergyProd ls
+
+/-- Unnormalized L-layer 2-channel Givens stack; physical states are `(A_L / P_L, B_L / P_L)`. -/
+def scaledGivensStack (ls : List ScaledLayer) (st : Complex2 × Complex2) : Complex2 × Complex2 :=
+  givensStack (ls.map (fun l => (l.w, l.g))) st
+
+/-- Integer scalar multiplication on `Complex2`. -/
+def Complex2.scale (q : Int) (a : Complex2) : Complex2 :=
+  ⟨q * a.re, q * a.im⟩
+
+/-- Unnormalized L-layer scalar shift-register stack preserving `a_L = A_L / P_L, b_L = B_L / P_L`:
+    `(A', B') = (W_l * A + G_l * B, q_l * A)`. -/
+def scaledScalarStack : List ScaledLayer → Complex2 × Complex2 → Complex2 × Complex2
+  | [], st => st
+  | l :: ls, (a, b) =>
+      scaledScalarStack ls
+        (Complex2.add (Complex2.mul l.w a) (Complex2.mul l.g b), Complex2.scale l.q a)
+
+private theorem complex_scale_normSq (q : Int) (a : Complex2) :
+    (Complex2.scale q a).normSq = (q * q) * a.normSq := by
+  unfold Complex2.scale Complex2.normSq
+  simp only
+  grind
+
+private theorem gainEnergyProd_nonneg : ∀ (ls : List ScaledLayer), 0 ≤ gainEnergyProd ls
+  | [] => by simp [gainEnergyProd]
+  | l :: rest => by
+      simp only [gainEnergyProd]
+      have h1 : 0 ≤ l.w.normSq + l.g.normSq := by
+        have hw := complex_normSq_nonneg l.w
+        have hg := complex_normSq_nonneg l.g
+        omega
+      exact Int.mul_nonneg h1 (gainEnergyProd_nonneg rest)
+
+private theorem gainEnergyProd_le_denomProd_sq :
+    ∀ (ls : List ScaledLayer),
+      (∀ l ∈ ls, l.w.normSq + l.g.normSq ≤ l.q * l.q) →
+      gainEnergyProd ls ≤ denomProd ls * denomProd ls
+  | [], _ => by simp [gainEnergyProd, denomProd]
+  | l :: rest, h => by
+      simp only [gainEnergyProd, denomProd]
+      have hl : l.w.normSq + l.g.normSq ≤ l.q * l.q := h l (by simp)
+      have hrest : gainEnergyProd rest ≤ denomProd rest * denomProd rest :=
+        gainEnergyProd_le_denomProd_sq rest (fun x hx => h x (by simp [hx]))
+      have hgn : 0 ≤ gainEnergyProd rest := gainEnergyProd_nonneg rest
+      have hqq : 0 ≤ l.q * l.q := int_sq_nonneg l.q
+      have hstep1 : (l.w.normSq + l.g.normSq) * gainEnergyProd rest ≤
+          (l.q * l.q) * gainEnergyProd rest :=
+        Int.mul_le_mul_of_nonneg_right hl hgn
+      have hstep2 : (l.q * l.q) * gainEnergyProd rest ≤
+          (l.q * l.q) * (denomProd rest * denomProd rest) :=
+        Int.mul_le_mul_of_nonneg_left hrest hqq
+      have heq : (l.q * l.q) * (denomProd rest * denomProd rest) =
+          (l.q * denomProd rest) * (l.q * denomProd rest) := by grind
+      omega
+
+private theorem gainEnergyProd_eq_denomProd_sq :
+    ∀ (ls : List ScaledLayer),
+      (∀ l ∈ ls, l.w.normSq + l.g.normSq = l.q * l.q) →
+      gainEnergyProd ls = denomProd ls * denomProd ls
+  | [], _ => by simp [gainEnergyProd, denomProd]
+  | l :: rest, h => by
+      simp only [gainEnergyProd, denomProd]
+      have hl : l.w.normSq + l.g.normSq = l.q * l.q := h l (by simp)
+      have hrest : gainEnergyProd rest = denomProd rest * denomProd rest :=
+        gainEnergyProd_eq_denomProd_sq rest (fun x hx => h x (by simp [hx]))
+      rw [hl, hrest]
+      grind
+
+/-- Theorem 7l (Exact Arbitrary-Depth Givens Scaled Energy Product):
+    For ANY finite stack of rational-complex Givens layers,
+    `|A_L|^2 + |B_L|^2 = (∏ (|W_l|^2 + |G_l|^2)) * (|A_0|^2 + |B_0|^2)`. -/
+theorem complex_givens_scaled_energy_product :
+    ∀ (ls : List ScaledLayer) (a b : Complex2),
+      (scaledGivensStack ls (a, b)).1.normSq + (scaledGivensStack ls (a, b)).2.normSq =
+        gainEnergyProd ls * (a.normSq + b.normSq)
+  | [], a, b => by simp [scaledGivensStack, givensStack, gainEnergyProd]
+  | l :: rest, a, b => by
+      simp only [scaledGivensStack, List.map_cons, givensStack, gainEnergyProd]
+      have ih := complex_givens_scaled_energy_product rest
+        (Complex2.add (Complex2.mul l.w a) (Complex2.mul l.g b))
+        (Complex2.sub (Complex2.mul l.g.conj a) (Complex2.mul l.w.conj b))
+      simp only [scaledGivensStack] at ih
+      rw [ih, complex_givens_unitary_identity l.w l.g a b]
+      grind
+
+/-- Theorem 7m (Arbitrary-Depth Contractive Scaled-Unitary Givens Lyapunov Bound):
+    For any finite stack with rational gains satisfying `|W_l|^2 + |G_l|^2 ≤ q_l^2`,
+    `|A_L|^2 + |B_L|^2 ≤ P_L^2 * (|A_0|^2 + |B_0|^2)` (normalized energy never increases). -/
+theorem complex_givens_scaled_L_layer_lyapunov
+    (ls : List ScaledLayer) (a b : Complex2)
+    (h : ∀ l ∈ ls, l.w.normSq + l.g.normSq ≤ l.q * l.q) :
+    (scaledGivensStack ls (a, b)).1.normSq + (scaledGivensStack ls (a, b)).2.normSq ≤
+      (denomProd ls * denomProd ls) * (a.normSq + b.normSq) := by
+  rw [complex_givens_scaled_energy_product ls a b]
+  have hab : 0 ≤ a.normSq + b.normSq := by
+    have ha := complex_normSq_nonneg a
+    have hb := complex_normSq_nonneg b
+    omega
+  exact Int.mul_le_mul_of_nonneg_right (gainEnergyProd_le_denomProd_sq ls h) hab
+
+/-- Theorem 7n (Arbitrary-Depth Exact Unitary Givens Conservation Corollary):
+    When every rational layer satisfies unitary equality `|W_l|^2 + |G_l|^2 = q_l^2`,
+    normalized 2-channel energy is conserved identically:
+    `|A_L|^2 + |B_L|^2 = P_L^2 * (|A_0|^2 + |B_0|^2)`. -/
+theorem complex_givens_scaled_L_layer_unitary_eq
+    (ls : List ScaledLayer) (a b : Complex2)
+    (h : ∀ l ∈ ls, l.w.normSq + l.g.normSq = l.q * l.q) :
+    (scaledGivensStack ls (a, b)).1.normSq + (scaledGivensStack ls (a, b)).2.normSq =
+      (denomProd ls * denomProd ls) * (a.normSq + b.normSq) := by
+  rw [complex_givens_scaled_energy_product ls a b, gainEnergyProd_eq_denomProd_sq ls h]
+
+/-- Theorem 7o (Arbitrary-Depth Scaled Scalar Convex-Contracting StateFlow Bound):
+    For any finite stack of nontrivial rational scalar layers satisfying
+    `2 * (|W_l|^2 + |G_l|^2) ≤ q_l^2`, both denominator-cleared shift-register channels
+    satisfy `|A_L|^2 ≤ P_L^2 * E` and `|B_L|^2 ≤ P_L^2 * E` (max-register envelope invariant). -/
+theorem complex_stateflow_scaled_convex_L_layer :
+    ∀ (ls : List ScaledLayer) (a b : Complex2) (E : Int),
+      0 ≤ E → a.normSq ≤ E → b.normSq ≤ E →
+      (∀ l ∈ ls, 2 * (l.w.normSq + l.g.normSq) ≤ l.q * l.q) →
+      (scaledScalarStack ls (a, b)).1.normSq ≤ (denomProd ls * denomProd ls) * E ∧
+      (scaledScalarStack ls (a, b)).2.normSq ≤ (denomProd ls * denomProd ls) * E
+  | [], _, _, _, _, ha, hb, _ => by
+      simp [scaledScalarStack, denomProd]
+      exact ⟨ha, hb⟩
+  | l :: rest, a, b, E, hE, ha, hb, h => by
+      simp only [scaledScalarStack, denomProd]
+      have hqq : 0 ≤ l.q * l.q := int_sq_nonneg l.q
+      have hE' : 0 ≤ (l.q * l.q) * E := Int.mul_nonneg hqq hE
+      have ha' : (Complex2.add (Complex2.mul l.w a) (Complex2.mul l.g b)).normSq ≤ (l.q * l.q) * E :=
+        complex_stateflow_convex_bound l.w l.g a b (l.q * l.q) E hE ha hb (h l (by simp))
+      have hb' : (Complex2.scale l.q a).normSq ≤ (l.q * l.q) * E := by
+        rw [complex_scale_normSq l.q a]
+        exact Int.mul_le_mul_of_nonneg_left ha hqq
+      have ih := complex_stateflow_scaled_convex_L_layer rest
+        (Complex2.add (Complex2.mul l.w a) (Complex2.mul l.g b))
+        (Complex2.scale l.q a)
+        ((l.q * l.q) * E) hE' ha' hb' (fun x hx => h x (by simp [hx]))
+      have heq : (denomProd rest * denomProd rest) * ((l.q * l.q) * E) =
+          (l.q * denomProd rest) * (l.q * denomProd rest) * E := by grind
+      rw [heq] at ih
+      exact ih
+
+/-- Concrete Lean-verified nontrivial rational mixing witnesses (nonzero W and G). -/
+example : let l : ScaledLayer := ⟨⟨3, 0⟩, ⟨0, 4⟩, 5, by omega⟩; l.w.normSq + l.g.normSq = l.q * l.q := by decide
+example : let l : ScaledLayer := ⟨⟨4, 2⟩, ⟨0, 2⟩, 5, by omega⟩; l.w.normSq + l.g.normSq ≤ l.q * l.q := by decide
+example : let l : ScaledLayer := ⟨⟨3, 4⟩, ⟨4, -3⟩, 10, by omega⟩; 2 * (l.w.normSq + l.g.normSq) ≤ l.q * l.q := by decide
+example : let l : ScaledLayer := ⟨⟨3, 3⟩, ⟨4, -2⟩, 10, by omega⟩; 2 * (l.w.normSq + l.g.normSq) ≤ l.q * l.q := by decide
 
 end FourD
