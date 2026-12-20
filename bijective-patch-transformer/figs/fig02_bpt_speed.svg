@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+<rect width="1280" height="560" fill="#FFFFFF" rx="0"/>
+<text x="40" y="42" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="300" fill="#1A1A1A">02  Free-Generation Throughput (512 B, Tesla T4 FP16) &amp; Decode Verification Scope</text>
+<rect x="310" y="72" width="910" height="320" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="310.0" y1="72" x2="310.0" y2="392" stroke="#E6E6E6" stroke-width="1"/>
+<text x="310.0" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">0 B/s</text>
+<line x1="466.9" y1="72" x2="466.9" y2="392" stroke="#E6E6E6" stroke-width="1"/>
+<text x="466.9" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">1,000 B/s</text>
+<line x1="623.8" y1="72" x2="623.8" y2="392" stroke="#E6E6E6" stroke-width="1"/>
+<text x="623.8" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">2,000 B/s</text>
+<line x1="780.7" y1="72" x2="780.7" y2="392" stroke="#E6E6E6" stroke-width="1"/>
+<text x="780.7" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">3,000 B/s</text>
+<line x1="937.6" y1="72" x2="937.6" y2="392" stroke="#E6E6E6" stroke-width="1"/>
+<text x="937.6" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">4,000 B/s</text>
+<line x1="1094.5" y1="72" x2="1094.5" y2="392" stroke="#E6E6E6" stroke-width="1"/>
+<text x="1094.5" y="412" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#636363">5,000 B/s</text>
+<text x="298" y="108.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Byte-LM (Eager KV-Cache)</text>
+<rect x="310" y="86.0" width="46.8" height="36" fill="#BDBDBD" rx="0"/>
+<text x="364.8" y="108.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1A1A1A">1.00× (298 B/s)</text>
+<text x="298" y="172.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">BPT K=4 (Graph Speculative)</text>
+<rect x="310" y="150.0" width="141.9" height="36" fill="#4A7FD4" rx="0"/>
+<text x="459.9" y="172.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1A1A1A">3.03× (904 B/s)</text>
+<text x="298" y="236.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">Byte-LM (CUDAGraph Static-KV)</text>
+<rect x="310" y="214.0" width="173.8" height="36" fill="#8C8C8C" rx="0"/>
+<text x="491.8" y="236.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1A1A1A">3.72× (1108 B/s)</text>
+<text x="298" y="300.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">BPT K=16 (Graph Speculative, 3-seed)</text>
+<rect x="310" y="278.0" width="493.8" height="36" fill="#4C9675" rx="0"/>
+<text x="811.8" y="300.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1A1A1A">10.56× vs Eager · 2.84× vs Graph (3147 B/s)</text>
+<text x="298" y="364.0" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#1A1A1A">BPT K=16 (Async CUDAGraph, Sync-Free)</text>
+<rect x="310" y="342.0" width="637.0" height="36" fill="#E58343" rx="0"/>
+<text x="955.0" y="364.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.2" fill="#1A1A1A">13.62× vs Eager · 3.66× vs Graph (4060 B/s)</text>
+<rect x="40" y="432" width="1180" height="104" fill="#FAFAFA" stroke="#DCDCDC" stroke-width="1" rx="0"/>
+<line x1="40" y1="458" x2="1220" y2="458" stroke="#DCDCDC" stroke-width="1"/>
+<text x="54" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1A1A1A">Decode Verification Evidence</text>
+<text x="400" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1A1A1A">GPU Throughput</text>
+<text x="560" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1A1A1A">GPU Seq Comparison</text>
+<text x="775" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1A1A1A">Lean 4.36.0 Guarantee</text>
+<text x="1010" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#1A1A1A">Exhaustive CPU Audit</text>
+<rect x="54" y="473" width="8" height="8" fill="#4C9675" rx="0"/>
+<text x="68" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1A1A1A">BPT Graph Speculative (K=4, K=16)</text>
+<text x="400" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">Recorded (3 seeds)</text>
+<text x="560" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#4C9675">PASS (mism=0, 3 seeds)</text>
+<text x="775" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">BPT-3 (exact greedy equiv.)</text>
+<text x="1010" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#4C9675">PASS (524,288 full, 10/10 mut)</text>
+<rect x="54" y="498" width="8" height="8" fill="#E58343" rx="0"/>
+<text x="68" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1A1A1A">BPT Async CUDAGraph (K=16, Sync-Free)</text>
+<text x="400" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">Recorded (s42)</text>
+<text x="560" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#636363">Not recorded in v0.1 GPU log</text>
+<text x="775" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1A1A1A">BPT-5a/b/c (iff GraphRefines)*</text>
+<text x="1010" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#4C9675">PASS (524,288 full, 10/10 mut)</text>
+<text x="54" y="530" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#636363">*BPT-5b proves GraphRefines(G, f, K) &lt;=&gt; exact all-state greedy rollout under deterministic prefix-invariant prediction semantics.</text>
+</svg>

@@ -1,0 +1,114 @@
+{
+  "version": "v0.1",
+  "gpu": "Tesla T4 (14.56 GB VRAM, FP16, PyTorch 2.14.1+cu130)",
+  "protocol": {
+    "iso_bytes_target": 9830400,
+    "train_steps": 1200,
+    "batch_size": 32,
+    "pred_bytes_per_seq": 256,
+    "gen_len_exact_bytes": 512,
+    "n_timed_trials": 5,
+    "seeds": [42, 123, 2026],
+    "exact_spec_vs_seq_mismatch_all_seeds": 0
+  },
+  "seeds": {
+    "42": {
+      "byte_lm": {
+        "params": 7746560, "params_M": 7.747, "train_bytes": 9830400,
+        "bpb": {"en": 4.1804, "ja": 4.1842, "py": 3.1239}, "mean_bpb": 3.8295,
+        "eager_trials_bps": [225.7, 298.4, 322.8, 316.9, 309.5], "eager_med_bps": 309.5,
+        "graph_trials_bps": [909.5, 1109.5, 1109.5, 1108.0, 1108.3], "graph_med_bps": 1108.3,
+        "peak_vram_mb": 725.8, "train_sec": 79.9
+      },
+      "bpt_k4": {
+        "K": 4, "params": 7508160, "params_M": 7.508, "train_bytes": 9830400,
+        "bpb": {"en": 3.9098, "ja": 3.9407, "py": 2.9736}, "mean_bpb": 3.608,
+        "mismatch": 0, "passes": 3.14,
+        "graph_trials_bps": [1028.5, 967.8, 966.1, 727.3, 723.7], "graph_med_bps": 966.1,
+        "peak_vram_mb": 536.7, "train_sec": 41.4,
+        "vs_eager_byte_x": 3.12, "vs_graph_byte_x": 0.87, "delta_bpb": -0.2215
+      },
+      "bpt_k16": {
+        "K": 16, "params": 7564480, "params_M": 7.564, "train_bytes": 9830400,
+        "bpb": {"en": 3.9953, "ja": 4.019, "py": 3.0298}, "mean_bpb": 3.6814,
+        "mismatch": 0, "passes": 12.47,
+        "graph_trials_bps": [2025.6, 2306.2, 2502.8, 2471.2, 2620.7], "graph_med_bps": 2471.2,
+        "peak_vram_mb": 389.0, "train_sec": 28.3,
+        "vs_eager_byte_x": 7.98, "vs_graph_byte_x": 2.23, "delta_bpb": -0.1481
+      }
+    },
+    "123": {
+      "byte_lm": {
+        "params": 7746560, "params_M": 7.747, "train_bytes": 9830400,
+        "bpb": {"en": 4.0895, "ja": 4.175, "py": 3.1493}, "mean_bpb": 3.8046,
+        "eager_trials_bps": [254.6, 300.5, 274.8, 221.0, 298.7], "eager_med_bps": 274.8,
+        "graph_trials_bps": [931.6, 1106.7, 1107.2, 1106.8, 1106.4], "graph_med_bps": 1106.7,
+        "peak_vram_mb": 725.8, "train_sec": 86.0
+      },
+      "bpt_k4": {
+        "K": 4, "params": 7508160, "params_M": 7.508, "train_bytes": 9830400,
+        "bpb": {"en": 3.8019, "ja": 3.8833, "py": 3.0122}, "mean_bpb": 3.5658,
+        "mismatch": 0, "passes": 2.48,
+        "graph_trials_bps": [1035.9, 978.4, 987.4, 968.8, 987.8], "graph_med_bps": 987.4,
+        "peak_vram_mb": 536.7, "train_sec": 41.1,
+        "vs_eager_byte_x": 3.59, "vs_graph_byte_x": 0.89, "delta_bpb": -0.2388
+      },
+      "bpt_k16": {
+        "K": 16, "params": 7564480, "params_M": 7.564, "train_bytes": 9830400,
+        "bpb": {"en": 3.9619, "ja": 4.0277, "py": 3.027}, "mean_bpb": 3.6722,
+        "mismatch": 0, "passes": 13.09,
+        "graph_trials_bps": [2390.1, 2510.8, 2566.8, 2544.5, 2541.0], "graph_med_bps": 2541.0,
+        "peak_vram_mb": 389.0, "train_sec": 28.4,
+        "vs_eager_byte_x": 9.25, "vs_graph_byte_x": 2.3, "delta_bpb": -0.1324
+      }
+    },
+    "2026": {
+      "byte_lm": {
+        "params": 7746560, "params_M": 7.747, "train_bytes": 9830400,
+        "bpb": {"en": 4.1327, "ja": 4.2472, "py": 3.1291}, "mean_bpb": 3.8363,
+        "eager_trials_bps": [239.3, 310.0, 311.4, 302.4, 310.1], "eager_med_bps": 310.0,
+        "graph_trials_bps": [910.8, 1109.9, 1109.1, 1109.0, 1109.4], "graph_med_bps": 1109.1,
+        "peak_vram_mb": 725.8, "train_sec": 86.5
+      },
+      "bpt_k4": {
+        "K": 4, "params": 7508160, "params_M": 7.508, "train_bytes": 9830400,
+        "bpb": {"en": 3.8523, "ja": 3.9237, "py": 2.9996}, "mean_bpb": 3.5919,
+        "mismatch": 0, "passes": 3.07,
+        "graph_trials_bps": [927.3, 759.3, 801.2, 704.4, 696.7], "graph_med_bps": 759.3,
+        "peak_vram_mb": 536.7, "train_sec": 41.7,
+        "vs_eager_byte_x": 2.45, "vs_graph_byte_x": 0.68, "delta_bpb": -0.2444
+      },
+      "bpt_k16": {
+        "K": 16, "params": 7564480, "params_M": 7.564, "train_bytes": 9830400,
+        "bpb": {"en": 3.9931, "ja": 4.0405, "py": 3.1035}, "mean_bpb": 3.7124,
+        "mismatch": 0, "passes": 1.69,
+        "graph_trials_bps": [4476.8, 4429.8, 4166.0, 4485.6, 3959.3], "graph_med_bps": 4429.8,
+        "peak_vram_mb": 389.0, "train_sec": 27.8,
+        "vs_eager_byte_x": 14.29, "vs_graph_byte_x": 3.99, "delta_bpb": -0.1239
+      }
+    }
+  },
+  "ablations_k16_seed42": {
+    "full_spec_graph": {
+      "params_M": 7.564, "bpb": {"en": 3.9953, "ja": 4.019, "py": 3.0298}, "mean_bpb": 3.6814,
+      "delta_bpb": -0.1481, "passes": 12.47, "graph_med_bps": 2481.8, "vs_eager_byte_x": 8.02, "vs_graph_byte_x": 2.24, "peak_vram_mb": 369.5
+    },
+    "async_cudagraph_seq": {
+      "params_M": 7.564, "bpb": {"en": 3.9953, "ja": 4.019, "py": 3.0298}, "mean_bpb": 3.6814,
+      "delta_bpb": -0.1481, "passes": 16.0, "graph_med_bps": 4060.3, "vs_eager_byte_x": 13.12, "vs_graph_byte_x": 3.66, "peak_vram_mb": 396.5
+    },
+    "no_cross_boundary": {
+      "params_M": 7.564, "bpb": {"en": 4.0127, "ja": 4.0565, "py": 3.2613}, "mean_bpb": 3.7768,
+      "delta_bpb": -0.0527, "passes": 13.47, "graph_med_bps": 1928.9, "vs_eager_byte_x": 6.23, "vs_graph_byte_x": 1.74, "peak_vram_mb": 302.7
+    },
+    "no_bijective_meanpool": {
+      "params_M": 7.56, "bpb": {"en": 4.0391, "ja": 4.0527, "py": 3.1287}, "mean_bpb": 3.7402,
+      "delta_bpb": -0.0893, "passes": 2.62, "graph_med_bps": 4123.4, "vs_eager_byte_x": 13.32, "vs_graph_byte_x": 3.72, "peak_vram_mb": 385.9
+    }
+  },
+  "context_scaling_bs8": {
+    "256": {"byte_ms": 5.2, "bpt16_ms": 4.65, "prefill_speedup_x": 1.12, "byte_vram_mb": 204.7, "bpt16_vram_mb": 179.1, "vram_ratio_x": 1.14},
+    "512": {"byte_ms": 9.88, "bpt16_ms": 4.88, "prefill_speedup_x": 2.02, "byte_vram_mb": 237.7, "bpt16_vram_mb": 199.9, "vram_ratio_x": 1.19},
+    "1024": {"byte_ms": 16.72, "bpt16_ms": 6.55, "prefill_speedup_x": 2.55, "byte_vram_mb": 324.6, "bpt16_vram_mb": 245.5, "vram_ratio_x": 1.32}
+  }
+}
