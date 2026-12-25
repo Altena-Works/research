@@ -1,0 +1,75 @@
+{
+  "model": "Inkling-2-Mini-Ora-2.6bpw.gguf (temperature=0.0)",
+  "tiers": {
+    "0.3k": {
+      "n": 1986,
+      "overall_pct": 40.6,
+      "heldout_pct": 39.75,
+      "avg_input_tokens": 328.8,
+      "avg_latency_s": 0.272,
+      "by_category": {
+        "c1": 25.67,
+        "c2": 44.39,
+        "c3": 11.52,
+        "c4": 39.63,
+        "c5": 55.38
+      }
+    },
+    "0.1k": {
+      "n": 1986,
+      "overall_pct": 38.41,
+      "heldout_pct": 38.12,
+      "avg_input_tokens": 154.2,
+      "avg_latency_s": 0.222,
+      "by_category": {
+        "c1": 18.54,
+        "c2": 42.61,
+        "c3": 10.24,
+        "c4": 37.7,
+        "c5": 55.38
+      }
+    },
+    "0.7k": {
+      "n": 1986,
+      "overall_pct": 41.34,
+      "heldout_pct": 40.44,
+      "avg_input_tokens": 638.1,
+      "avg_latency_s": 0.414,
+      "by_category": {
+        "c1": 26.11,
+        "c2": 43.47,
+        "c3": 12.21,
+        "c4": 39.84,
+        "c5": 58.52
+      }
+    },
+    "0.9k": {
+      "n": 1986,
+      "overall_pct": 41.01,
+      "heldout_pct": 40.18,
+      "avg_input_tokens": 768.2,
+      "avg_latency_s": 0.468,
+      "by_category": {
+        "c1": 26.0,
+        "c2": 41.62,
+        "c3": 12.87,
+        "c4": 39.98,
+        "c5": 58.07
+      }
+    },
+    "0.5k_remeasured": {
+      "n": 1986,
+      "overall_pct": 40.65,
+      "heldout_pct": 39.94,
+      "avg_input_tokens": 528.3,
+      "avg_latency_s": 0.366,
+      "by_category": {
+        "c1": 26.69,
+        "c2": 43.22,
+        "c3": 11.57,
+        "c4": 39.97,
+        "c5": 55.16
+      }
+    }
+  }
+}

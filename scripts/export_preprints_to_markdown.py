@@ -119,6 +119,13 @@ TOPICS = [
         "ja_fn": "build_ja",
         "keywords": ["krylov-multilayer-adapter", "rank-depth-ceiling", "frozen-rmsnorm-hessian", "mobius-interaction", "swiglu-hessian", "lean4"],
     },
+    {
+        "topic": "tbcr",
+        "version": "v0.1",
+        "en_pdf": "TBCR_v0_1_en.pdf",
+        "ja_pdf": "TBCR_v0_1_ja.pdf",
+        "keywords": ["tbcr", "turn-boundary-context-reconstruction", "bounded-recall", "locomo", "longmemeval", "wikibigedit"],
+    },
 ]
 
 

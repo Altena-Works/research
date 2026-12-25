@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "method": "TBCR unified, widened pool (n_cands=80, margin_scale=3), b_peaked=b_flat=B",
+  "tiers": {
+    "3k": {
+      "n": 1986,
+      "budget": 3000,
+      "score": 0.6866194593380626,
+      "heldout_score": 0.6849764212234757,
+      "mean_input_tokens": 2301.482880161128,
+      "total_input_tokens": 4570745,
+      "output_tokens": 23527,
+      "abstained": 258,
+      "by_category": {
+        "1": 0.3807448449031674,
+        "2": 0.73857365376057,
+        "3": 0.3874495861441971,
+        "4": 0.6943863220638676,
+        "5": 0.8923766816143498
+      }
+    }
+  }
+}

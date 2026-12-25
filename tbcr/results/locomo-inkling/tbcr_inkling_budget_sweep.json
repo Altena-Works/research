@@ -1,0 +1,49 @@
+{
+  "model": "Inkling-2-Mini-Ora-2.6bpw.gguf (temperature=0.0)",
+  "tier_0.5k_ref": {
+    "overall_pct": 40.51,
+    "heldout_pct": 39.69,
+    "avg_input_tokens": 520.7,
+    "avg_latency_s": 0.48,
+    "by_category": {
+      "c1": 27.84,
+      "c2": 43.16,
+      "c3": 13.48,
+      "c4": 38.81,
+      "c5": 55.61
+    }
+  },
+  "tier_1.3k": {
+    "n": 1986,
+    "overall_pct": 38.62,
+    "heldout_pct": 36.92,
+    "avg_input_tokens": 1114.4,
+    "avg_latency_s": 0.608,
+    "by_category": {
+      "c1": 27.21,
+      "c2": 40.85,
+      "c3": 12.69,
+      "c4": 40.31,
+      "c5": 46.64
+    }
+  },
+  "tier_2.4k": {
+    "n": 1986,
+    "overall_pct": 41.33,
+    "heldout_pct": 40.03,
+    "avg_input_tokens": 1097.9,
+    "avg_latency_s": 0.593,
+    "by_category": {
+      "c1": 26.86,
+      "c2": 40.84,
+      "c3": 12.5,
+      "c4": 39.94,
+      "c5": 59.64
+    }
+  },
+  "full_context_ref": {
+    "overall_pct": 37.44,
+    "avg_input_tokens": 29446.0,
+    "avg_latency_s": 0.652
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "n_facts": 10000,
+  "n_eval": 100,
+  "index_s": 10.105,
+  "ms_per_fact": 1.01,
+  "retrieve_s": 9.764,
+  "ms_per_query": 24.41,
+  "loc_prompt_unchanged_pct": 91.0,
+  "metrics": {
+    "update": {
+      "em": 99.0,
+      "f1": 99.5
+    },
+    "rephrase": {
+      "em": 93.0,
+      "f1": 95.67
+    },
+    "personas": {
+      "em": 86.0,
+      "f1": 90.53
+    }
+  },
+  "first10_retention_em": 100.0,
+  "loc_keep_em": 85.0,
+  "loc_keep_f1": 89.8,
+  "mean_input_tokens": 76.8,
+  "mean_latency_s": 1.942,
+  "total_input_tokens_all500": 35927,
+  "total_output_tokens_all500": 18831
+}

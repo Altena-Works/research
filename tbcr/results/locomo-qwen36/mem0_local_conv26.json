@@ -1,0 +1,19 @@
+{
+  "method": "Official mem0ai==2.2.1 (Qwen3.6-35B-A3B-UD-IQ3_S + e5-large-v2 + Qdrant)",
+  "conv": "conv-26",
+  "n": 199,
+  "ingest_s": 956.4,
+  "mem_add_calls": 75,
+  "stored_memories": 0,
+  "score": 23.92,
+  "score_c1_c4": 0.39,
+  "by_cat": {
+    "c1": 0.0,
+    "c2": 0.0,
+    "c3": 3.3,
+    "c4": 0.24,
+    "c5": 100.0
+  },
+  "avg_input_tokens": 60.1,
+  "avg_latency_s": 0.318
+}

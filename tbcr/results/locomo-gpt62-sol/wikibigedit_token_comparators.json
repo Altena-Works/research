@@ -1,0 +1,66 @@
+{
+  "n_facts": 10000,
+  "avg_fact_tokens": 15.74,
+  "total_facts_tokens": 157398,
+  "avg_query_tokens": 18.75,
+  "sys_base_tokens": 13,
+  "sys_mem_tokens": 32,
+  "comparators": [
+    {
+      "method": "Weight-Editing (wtable-lm / Full FT)",
+      "input_tokens_per_query": 31.7,
+      "memory_tokens": 0.0,
+      "loc_prompt_unchanged_pct": 100.0,
+      "note": "0 external memory tokens; Overall EM 58.2% (wtable-lm) / 21.7% (Full FT)"
+    },
+    {
+      "method": "TBCR (Unified, gpt-6.2-sol measured)",
+      "input_tokens_per_query": 76.8,
+      "memory_tokens": 45.1,
+      "loc_prompt_unchanged_pct": 91.0,
+      "note": "Gated top-3; Overall EM 90.8%, -99.96% vs Full Context"
+    },
+    {
+      "method": "TBCR (Unified, Qwen3.6 measured)",
+      "input_tokens_per_query": 85.9,
+      "memory_tokens": 54.2,
+      "loc_prompt_unchanged_pct": 91.0,
+      "note": "Gated top-3; Overall EM 95.0%, -99.96% vs Full Context"
+    },
+    {
+      "method": "Standard RAG (Top-5, ungated)",
+      "input_tokens_per_query": 133.4,
+      "memory_tokens": 82.7,
+      "loc_prompt_unchanged_pct": 0.0,
+      "note": "Always injects 5 facts even on unrelated locality queries"
+    },
+    {
+      "method": "Standard RAG (Top-10, ungated)",
+      "input_tokens_per_query": 212.1,
+      "memory_tokens": 161.4,
+      "loc_prompt_unchanged_pct": 0.0,
+      "note": "Always injects 10 facts; ~2.9x TBCR input"
+    },
+    {
+      "method": "High-Recall RAG (Top-20, ungated)",
+      "input_tokens_per_query": 369.5,
+      "memory_tokens": 318.8,
+      "loc_prompt_unchanged_pct": 0.0,
+      "note": "Always injects 20 facts; ~5.2x TBCR input"
+    },
+    {
+      "method": "10x Compressed Summary (10% of 10K facts)",
+      "input_tokens_per_query": 15790.5,
+      "memory_tokens": 15739.8,
+      "loc_prompt_unchanged_pct": 0.0,
+      "note": "Compressing all 10K facts to 10% still exceeds ~18K tok/q"
+    },
+    {
+      "method": "Full Context (all 10,000 facts)",
+      "input_tokens_per_query": 157448.7,
+      "memory_tokens": 157398.0,
+      "loc_prompt_unchanged_pct": 0.0,
+      "note": "OOM / infeasible on 16 GB GPU"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "baseline_conv26": {
+    "n": 199,
+    "score": 31.08,
+    "by_category": {
+      "c1": 25.12,
+      "c2": 56.29,
+      "c3": 15.28,
+      "c4": 41.44,
+      "c5": 4.26
+    },
+    "avg_input_tokens": 366.2
+  },
+  "prompt_c_conv26": {
+    "n": 199,
+    "score": 29.01,
+    "by_category": {
+      "c1": 23.53,
+      "c2": 46.81,
+      "c3": 8.98,
+      "c4": 42.44,
+      "c5": 4.26
+    },
+    "avg_input_tokens": 374.6
+  },
+  "hint_triggered": 56,
+  "low_conf_hint": "Note: Retrieval confidence is low; if the exact answer is not explicitly stated in the excerpts above, reply 'Not mentioned'."
+}

@@ -1,0 +1,62 @@
+{
+  "judge_model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf (temperature=0.0, enable_thinking=False)",
+  "evaluated_model": "gpt-6.2-sol (effort=medium)",
+  "overall_1986": {
+    "n": 1986,
+    "tbcr_judge_pct": 79.66,
+    "full_judge_pct": 83.64,
+    "diff_pt": -3.98,
+    "retention_pct": 95.24
+  },
+  "c1_to_c4_1540": {
+    "n": 1540,
+    "tbcr_judge_pct": 77.34,
+    "full_judge_pct": 82.6,
+    "diff_pt": -5.26,
+    "retention_pct": 93.63
+  },
+  "heldout_7convs": {
+    "n": 1489,
+    "tbcr_judge_pct": 78.98,
+    "full_judge_pct": 83.41,
+    "diff_pt": -4.43,
+    "retention_pct": 94.69
+  },
+  "by_category": {
+    "1": {
+      "n": 282,
+      "tbcr_judge_pct": 55.67,
+      "full_judge_pct": 66.31,
+      "diff_pt": -10.64,
+      "retention_pct": 83.96
+    },
+    "2": {
+      "n": 321,
+      "tbcr_judge_pct": 81.31,
+      "full_judge_pct": 84.74,
+      "diff_pt": -3.43,
+      "retention_pct": 95.96
+    },
+    "3": {
+      "n": 96,
+      "tbcr_judge_pct": 59.38,
+      "full_judge_pct": 67.71,
+      "diff_pt": -8.33,
+      "retention_pct": 87.69
+    },
+    "4": {
+      "n": 841,
+      "tbcr_judge_pct": 85.14,
+      "full_judge_pct": 88.94,
+      "diff_pt": -3.8,
+      "retention_pct": 95.72
+    },
+    "5": {
+      "n": 446,
+      "tbcr_judge_pct": 87.67,
+      "full_judge_pct": 87.22,
+      "diff_pt": 0.45,
+      "retention_pct": 100.51
+    }
+  }
+}

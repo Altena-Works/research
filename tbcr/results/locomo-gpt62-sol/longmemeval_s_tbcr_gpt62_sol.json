@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol (effort=medium)",
+  "judge_model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "n": 500,
+  "overall_judge_pct": 51.0,
+  "avg_input_tokens": 656.4,
+  "total_input_tokens": 328182,
+  "total_output_tokens": 8459,
+  "by_type": {
+    "knowledge-update": {
+      "n": 78,
+      "judge_pct": 61.54
+    },
+    "multi-session": {
+      "n": 133,
+      "judge_pct": 29.32
+    },
+    "single-session-assistant": {
+      "n": 56,
+      "judge_pct": 92.86
+    },
+    "single-session-preference": {
+      "n": 30,
+      "judge_pct": 16.67
+    },
+    "single-session-user": {
+      "n": 70,
+      "judge_pct": 82.86
+    },
+    "temporal-reasoning": {
+      "n": 133,
+      "judge_pct": 39.85
+    }
+  }
+}

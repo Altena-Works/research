@@ -1,0 +1,19 @@
+{
+  "dataset": "LongMemEval-S (500 questions)",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf (RTX 4080, enable_thinking=False, temperature=0.0)",
+  "n": 500,
+  "llm_judge_acc": 43.0,
+  "strict_f1": 39.47,
+  "by_question_type": {
+    "knowledge-update": 53.85,
+    "multi-session": 21.8,
+    "single-session-assistant": 91.07,
+    "single-session-preference": 6.67,
+    "single-session-user": 85.71,
+    "temporal-reasoning": 23.31
+  },
+  "avg_haystack_tokens_est": 105876.0,
+  "avg_input_tokens": 711.3,
+  "token_reduction_pct": 99.33,
+  "avg_latency_s": 1.489
+}

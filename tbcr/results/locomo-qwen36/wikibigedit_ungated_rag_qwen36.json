@@ -1,0 +1,20 @@
+{
+  "ungated_rag_top5": {
+    "update_em": 100.0,
+    "rephrase_em": 97.0,
+    "persona_em": 98.0,
+    "loc_keep_em": 28.0,
+    "overall_em": 80.75,
+    "loc_prompt_unchanged_pct": 0.0,
+    "avg_input_tokens": 163.9
+  },
+  "ungated_rag_top10": {
+    "update_em": 100.0,
+    "rephrase_em": 97.0,
+    "persona_em": 98.0,
+    "loc_keep_em": 29.0,
+    "overall_em": 81.0,
+    "loc_prompt_unchanged_pct": 0.0,
+    "avg_input_tokens": 255.8
+  }
+}

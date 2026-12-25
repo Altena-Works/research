@@ -1,0 +1,15 @@
+{
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf (RTX 4080, enable_thinking=False, temperature=0.0)",
+  "n_facts": 10000,
+  "n_eval": 100,
+  "index_ms_per_fact": 0.99,
+  "retrieval_ms_per_q": 28.1,
+  "update_em": 100.0,
+  "rephrase_em": 96.0,
+  "persona_em": 93.0,
+  "first10_retention_em": 100.0,
+  "loc_prompt_unchanged": 91.0,
+  "loc_keep_em": 91.0,
+  "avg_input_tokens": 85.9,
+  "avg_llm_latency_s": 0.121
+}

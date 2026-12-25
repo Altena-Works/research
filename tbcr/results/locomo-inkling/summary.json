@@ -1,0 +1,50 @@
+{
+  "model": "Inkling-2-Mini-Ora-2.6bpw.gguf (RTX 5070 Ti)",
+  "arms": {
+    "tbcr": {
+      "n": 1986,
+      "score": 29.82,
+      "by_category": {
+        "c1": 24.09,
+        "c2": 43.83,
+        "c3": 16.17,
+        "c4": 39.74,
+        "c5": 7.62
+      },
+      "total_input_tokens": 720217,
+      "avg_input_tokens": 362.6,
+      "avg_latency_s": 0.436,
+      "elapsed_s": 874.4
+    },
+    "scr": {
+      "n": 1986,
+      "score": 25.43,
+      "by_category": {
+        "c1": 14.7,
+        "c2": 40.31,
+        "c3": 10.0,
+        "c4": 33.84,
+        "c5": 8.97
+      },
+      "total_input_tokens": 627015,
+      "avg_input_tokens": 315.7,
+      "avg_latency_s": 0.325,
+      "elapsed_s": 646.1
+    },
+    "full": {
+      "n": 1986,
+      "score": 37.44,
+      "by_category": {
+        "c1": 30.2,
+        "c2": 34.53,
+        "c3": 15.01,
+        "c4": 44.61,
+        "c5": 35.43
+      },
+      "total_input_tokens": 58479667,
+      "avg_input_tokens": 29446.0,
+      "avg_latency_s": 0.652,
+      "elapsed_s": 1115.5
+    }
+  }
+}

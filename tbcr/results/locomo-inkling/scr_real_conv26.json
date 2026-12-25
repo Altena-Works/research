@@ -1,0 +1,17 @@
+{
+  "dataset": "LoCoMo conv-26 (199 questions)",
+  "model": "Inkling-2-Mini-Ora-2.6bpw.gguf (RTX 5070 Ti, temperature=0.0)",
+  "method": "Real SCR Minimum Harness store (conv-26/index.json)",
+  "n_facts": 139,
+  "n": 199,
+  "score": 19.63,
+  "by_category": {
+    "c1": 14.76,
+    "c2": 43.4,
+    "c3": 9.49,
+    "c4": 22.91,
+    "c5": 2.13
+  },
+  "avg_input_tokens": 420.8,
+  "avg_latency_s": 4.765
+}

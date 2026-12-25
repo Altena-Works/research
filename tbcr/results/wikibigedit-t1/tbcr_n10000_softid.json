@@ -1,0 +1,64 @@
+{
+  "method": "TBCR (e5-large-v2 + BM25 + bge-reranker-v2-m3) + gpt-6.2-sol",
+  "n_facts": 10000,
+  "eval_samples": 100,
+  "rr_threshold": -3.0,
+  "edit_s_total": 3.69,
+  "edit_ms_per_fact": 0.37,
+  "retrieval": {
+    "update": {
+      "r1": 100.0,
+      "r3": 100.0,
+      "top1_rr_mean": 8.144,
+      "top1_rr_median": 8.176
+    },
+    "rephrase": {
+      "r1": 98.0,
+      "r3": 99.0,
+      "top1_rr_mean": 6.123,
+      "top1_rr_median": 6.254
+    },
+    "personas": {
+      "r1": 99.0,
+      "r3": 100.0,
+      "top1_rr_mean": 3.154,
+      "top1_rr_median": 3.11
+    },
+    "loc": {
+      "r1": 56.0,
+      "r3": 65.0,
+      "top1_rr_mean": -1.398,
+      "top1_rr_median": -1.852
+    }
+  },
+  "metrics": {
+    "update": {
+      "em": 100.0,
+      "f1": 100.0,
+      "n": 100,
+      "avg_input_tokens": 133.5
+    },
+    "rephrase": {
+      "em": 98.0,
+      "f1": 98.5,
+      "n": 100,
+      "avg_input_tokens": 133.4
+    },
+    "personas": {
+      "em": 93.0,
+      "f1": 94.0,
+      "n": 100,
+      "avg_input_tokens": 136.2
+    },
+    "retention_first10pct": {
+      "em": 100.0,
+      "n": 10
+    },
+    "loc_keep": 75.0,
+    "loc_prompt_unchanged_pct": 92.0,
+    "loc_avg_input_tokens": 59.7
+  },
+  "full_ctx_tokens_est": 200679,
+  "avg_tbcr_input_tokens": 134.4,
+  "input_token_reduction_pct": 99.93
+}

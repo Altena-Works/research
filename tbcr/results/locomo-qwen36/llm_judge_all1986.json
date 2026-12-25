@@ -1,0 +1,97 @@
+{
+  "judge_model": "Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf (temperature=0.0, enable_thinking=False)",
+  "all_1986": {
+    "n": 1986,
+    "c14_n": 1540,
+    "tbcr_all": 63.04,
+    "tbcr_c14": 53.7,
+    "full_all": 61.58,
+    "full_c14": 53.44,
+    "tbcr_by_cat": {
+      "c1": 38.65,
+      "c2": 17.76,
+      "c3": 20.83,
+      "c4": 76.22,
+      "c5": 95.29
+    },
+    "full_by_cat": {
+      "c1": 34.4,
+      "c2": 14.95,
+      "c3": 13.54,
+      "c4": 79.07,
+      "c5": 89.69
+    }
+  },
+  "per_conversation": {
+    "conv-26": {
+      "n": 199,
+      "tbcr_all": 56.28,
+      "tbcr_c14": 44.74,
+      "full_all": 56.78,
+      "full_c14": 47.37
+    },
+    "conv-30": {
+      "n": 105,
+      "tbcr_all": 56.19,
+      "tbcr_c14": 45.68,
+      "full_all": 58.1,
+      "full_c14": 46.91
+    },
+    "conv-41": {
+      "n": 193,
+      "tbcr_all": 65.8,
+      "tbcr_c14": 57.89,
+      "full_all": 67.36,
+      "full_c14": 59.87
+    },
+    "conv-42": {
+      "n": 260,
+      "tbcr_all": 62.31,
+      "tbcr_c14": 53.27,
+      "full_all": 60.0,
+      "full_c14": 51.26
+    },
+    "conv-43": {
+      "n": 242,
+      "tbcr_all": 67.36,
+      "tbcr_c14": 56.74,
+      "full_all": 65.7,
+      "full_c14": 56.74
+    },
+    "conv-44": {
+      "n": 158,
+      "tbcr_all": 67.09,
+      "tbcr_c14": 58.54,
+      "full_all": 63.92,
+      "full_c14": 55.28
+    },
+    "conv-47": {
+      "n": 190,
+      "tbcr_all": 67.89,
+      "tbcr_c14": 60.67,
+      "full_all": 60.53,
+      "full_c14": 57.33
+    },
+    "conv-48": {
+      "n": 239,
+      "tbcr_all": 59.41,
+      "tbcr_c14": 49.21,
+      "full_all": 61.92,
+      "full_c14": 54.97
+    },
+    "conv-49": {
+      "n": 196,
+      "tbcr_all": 60.71,
+      "tbcr_c14": 51.28,
+      "full_all": 57.14,
+      "full_c14": 47.44
+    },
+    "conv-50": {
+      "n": 204,
+      "tbcr_all": 65.2,
+      "tbcr_c14": 56.96,
+      "full_all": 62.75,
+      "full_c14": 54.43
+    }
+  }
+}

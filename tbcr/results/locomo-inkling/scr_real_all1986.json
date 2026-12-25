@@ -1,0 +1,82 @@
+{
+  "dataset": "LoCoMo all 10 conversations (1,986 questions)",
+  "model": "Inkling-2-Mini-Ora-2.6bpw.gguf (RTX 5070 Ti, temperature=0.0)",
+  "method": "Real SCR Minimum Harness store (conv-*/index.json)",
+  "completed_n": 1986,
+  "score": 21.39,
+  "avg_input_tokens": 424.8,
+  "avg_latency_s": 4.866,
+  "elapsed_s": 7891.3,
+  "per_conversation": {
+    "conv-26": {
+      "n": 199,
+      "n_facts": 139,
+      "score": 19.63,
+      "avg_input_tokens": 420.8,
+      "avg_latency_s": 5.108
+    },
+    "conv-30": {
+      "n": 105,
+      "n_facts": 185,
+      "score": 31.88,
+      "avg_input_tokens": 409.9,
+      "avg_latency_s": 7.206
+    },
+    "conv-41": {
+      "n": 193,
+      "n_facts": 162,
+      "score": 17.87,
+      "avg_input_tokens": 424.8,
+      "avg_latency_s": 4.461
+    },
+    "conv-42": {
+      "n": 260,
+      "n_facts": 199,
+      "score": 20.19,
+      "avg_input_tokens": 420.4,
+      "avg_latency_s": 4.911
+    },
+    "conv-43": {
+      "n": 242,
+      "n_facts": 246,
+      "score": 17.46,
+      "avg_input_tokens": 418.0,
+      "avg_latency_s": 4.472
+    },
+    "conv-44": {
+      "n": 158,
+      "n_facts": 206,
+      "score": 27.92,
+      "avg_input_tokens": 443.1,
+      "avg_latency_s": 4.862
+    },
+    "conv-47": {
+      "n": 190,
+      "n_facts": 197,
+      "score": 24.35,
+      "avg_input_tokens": 410.5,
+      "avg_latency_s": 4.339
+    },
+    "conv-48": {
+      "n": 239,
+      "n_facts": 181,
+      "score": 25.23,
+      "avg_input_tokens": 423.1,
+      "avg_latency_s": 4.654
+    },
+    "conv-49": {
+      "n": 196,
+      "n_facts": 123,
+      "score": 20.15,
+      "avg_input_tokens": 433.9,
+      "avg_latency_s": 4.884
+    },
+    "conv-50": {
+      "n": 204,
+      "n_facts": 185,
+      "score": 16.08,
+      "avg_input_tokens": 442.4,
+      "avg_latency_s": 4.944
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "dataset": "LoCoMo conv-26 (199 questions)",
+  "model": "Inkling-2-Mini-Ora-2.6bpw.gguf (RTX 5070 Ti, temperature=0.0)",
+  "llmlingua2": {
+    "n": 199,
+    "score": 10.23,
+    "by_category": {
+      "c1": 12.24,
+      "c2": 11.75,
+      "c3": 9.25,
+      "c4": 15.56,
+      "c5": 0.0
+    },
+    "avg_input_tokens": 445.7,
+    "avg_latency_s": 5.066,
+    "compress_s_once": 0.51
+  },
+  "hipporag_ppr": {
+    "n": 199,
+    "score": 29.19,
+    "by_category": {
+      "c1": 22.45,
+      "c2": 54.17,
+      "c3": 15.28,
+      "c4": 39.83,
+      "c5": 2.13
+    },
+    "avg_input_tokens": 333.6,
+    "avg_latency_s": 4.108,
+    "index_s": 0.46
+  }
+}
