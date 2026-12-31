@@ -1,0 +1,308 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "format": "dualps_n16k_zero_ans_canonical_prefix",
+  "ts": "2026-12-31 17:07:18 JST",
+  "muse_30b_weights": 25157746688,
+  "results": [
+    {
+      "tag": "1p50b",
+      "rate": 1.5,
+      "L": 16,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.1184,
+      "mw_per_s": 19.366,
+      "h_30b": 0.3609,
+      "min_30b": 21.65,
+      "gap_db": 0.1868,
+      "gap_ci95": 0.0032,
+      "mean_polar_calls": 3.74,
+      "overflows": 0,
+      "escapes": 26,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "1p50b",
+      "rate": 1.5,
+      "L": 32,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.2459,
+      "mw_per_s": 9.326,
+      "h_30b": 0.7493,
+      "min_30b": 44.96,
+      "gap_db": 0.1817,
+      "gap_ci95": 0.0031,
+      "mean_polar_calls": 3.7,
+      "overflows": 0,
+      "escapes": 26,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "1p50b",
+      "rate": 1.5,
+      "L": 64,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.3897,
+      "mw_per_s": 5.886,
+      "h_30b": 1.1873,
+      "min_30b": 71.24,
+      "gap_db": 0.176,
+      "gap_ci95": 0.0033,
+      "mean_polar_calls": 3.72,
+      "overflows": 0,
+      "escapes": 24,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "2p00b",
+      "rate": 2.0,
+      "L": 16,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.0879,
+      "mw_per_s": 26.083,
+      "h_30b": 0.2679,
+      "min_30b": 16.08,
+      "gap_db": 0.1481,
+      "gap_ci95": 0.0027,
+      "mean_polar_calls": 3.39,
+      "overflows": 0,
+      "escapes": 12,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "2p00b",
+      "rate": 2.0,
+      "L": 32,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.2292,
+      "mw_per_s": 10.006,
+      "h_30b": 0.6984,
+      "min_30b": 41.9,
+      "gap_db": 0.1393,
+      "gap_ci95": 0.0026,
+      "mean_polar_calls": 3.46,
+      "overflows": 0,
+      "escapes": 14,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "2p00b",
+      "rate": 2.0,
+      "L": 64,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.3119,
+      "mw_per_s": 7.353,
+      "h_30b": 0.9504,
+      "min_30b": 57.02,
+      "gap_db": 0.1331,
+      "gap_ci95": 0.003,
+      "mean_polar_calls": 3.54,
+      "overflows": 0,
+      "escapes": 13,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "3p00b",
+      "rate": 3.0,
+      "L": 16,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.0821,
+      "mw_per_s": 27.946,
+      "h_30b": 0.2501,
+      "min_30b": 15.0,
+      "gap_db": 0.1574,
+      "gap_ci95": 0.0023,
+      "mean_polar_calls": 3.25,
+      "overflows": 0,
+      "escapes": 109,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "3p00b",
+      "rate": 3.0,
+      "L": 32,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.1862,
+      "mw_per_s": 12.321,
+      "h_30b": 0.5672,
+      "min_30b": 34.03,
+      "gap_db": 0.1484,
+      "gap_ci95": 0.0021,
+      "mean_polar_calls": 3.29,
+      "overflows": 0,
+      "escapes": 108,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "3p00b",
+      "rate": 3.0,
+      "L": 64,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.2982,
+      "mw_per_s": 7.691,
+      "h_30b": 0.9086,
+      "min_30b": 54.52,
+      "gap_db": 0.1402,
+      "gap_ci95": 0.0019,
+      "mean_polar_calls": 3.21,
+      "overflows": 0,
+      "escapes": 101,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "4p00b",
+      "rate": 4.0,
+      "L": 16,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.0707,
+      "mw_per_s": 32.449,
+      "h_30b": 0.2154,
+      "min_30b": 12.92,
+      "gap_db": 0.1619,
+      "gap_ci95": 0.0021,
+      "mean_polar_calls": 3.19,
+      "overflows": 0,
+      "escapes": 17,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "4p00b",
+      "rate": 4.0,
+      "L": 32,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.1827,
+      "mw_per_s": 12.557,
+      "h_30b": 0.5565,
+      "min_30b": 33.39,
+      "gap_db": 0.1524,
+      "gap_ci95": 0.0024,
+      "mean_polar_calls": 3.24,
+      "overflows": 0,
+      "escapes": 14,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "4p00b",
+      "rate": 4.0,
+      "L": 64,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.2654,
+      "mw_per_s": 8.644,
+      "h_30b": 0.8084,
+      "min_30b": 48.51,
+      "gap_db": 0.1477,
+      "gap_ci95": 0.0022,
+      "mean_polar_calls": 3.21,
+      "overflows": 0,
+      "escapes": 12,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "8p00b",
+      "rate": 8.0,
+      "L": 16,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.071,
+      "mw_per_s": 32.296,
+      "h_30b": 0.2164,
+      "min_30b": 12.98,
+      "gap_db": 0.1905,
+      "gap_ci95": 0.0025,
+      "mean_polar_calls": 3.16,
+      "overflows": 0,
+      "escapes": 13,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "8p00b",
+      "rate": 8.0,
+      "L": 32,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.1802,
+      "mw_per_s": 12.728,
+      "h_30b": 0.5491,
+      "min_30b": 32.94,
+      "gap_db": 0.1803,
+      "gap_ci95": 0.0022,
+      "mean_polar_calls": 3.21,
+      "overflows": 0,
+      "escapes": 17,
+      "nodes": [
+        414,
+        791
+      ]
+    },
+    {
+      "tag": "8p00b",
+      "rate": 8.0,
+      "L": 64,
+      "n_blocks": 140,
+      "n_weights": 2293760,
+      "dt_s": 0.2658,
+      "mw_per_s": 8.631,
+      "h_30b": 0.8097,
+      "min_30b": 48.58,
+      "gap_db": 0.1721,
+      "gap_ci95": 0.002,
+      "mean_polar_calls": 3.17,
+      "overflows": 0,
+      "escapes": 13,
+      "nodes": [
+        414,
+        791
+      ]
+    }
+  ]
+}

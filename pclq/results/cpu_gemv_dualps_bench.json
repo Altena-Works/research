@@ -1,0 +1,21 @@
+{
+  "isa": "Zen 5 x86-64 AVX-512 (F/BW/VL/VBMI2/VNNI/F16C)",
+  "parity": {
+    "DualPS_2.00b_RLE12G4": {"bitexact_rel_l2": 5.911e-8, "fp32_x_rel_l2": 2.723e-3},
+    "DualPS_2.00b_QuadG4": {"bitexact_rel_l2": 7.504e-9, "fp32_x_rel_l2": 4.412e-3},
+    "DualPS_4.00b_PairG2": {"bitexact_rel_l2": 9.458e-8, "fp32_x_rel_l2": 3.491e-3}
+  },
+  "mt16_27b_up_batch_sweep": [
+    {"name": "GGML-Q4_K_VNNI", "bpw": 4.50, "m1_us": 1603.30, "m2_us": 1586.20, "m4_us": 1743.40, "m8_us": 3308.90, "m1_iqr": 31.40},
+    {"name": "DualPS_2.00b_RLE12G4", "bpw": 2.00, "m1_us": 8236.20, "m1_gbs": 3.82, "m1_iqr": 515.40, "m1_vs_q4k": 0.195, "m2_us": 7978.70, "m4_us": 7895.90, "m8_us": 8007.40, "m8_per_tok_us": 1000.92, "m8_vs_q4k_m8": 0.413},
+    {"name": "DualPS_2.00b_QuadG4", "bpw": 2.00, "m1_us": 6511.20, "m1_gbs": 4.83, "m1_iqr": 76.80, "m1_vs_q4k": 0.246, "m2_us": 6569.90, "m4_us": 6217.50, "m8_us": 6415.90, "m8_per_tok_us": 801.99, "m8_vs_q4k_m8": 0.516},
+    {"name": "DualPS_4.00b_PairG2", "bpw": 4.00, "m1_us": 9306.10, "m1_gbs": 6.76, "m1_iqr": 141.20, "m1_vs_q4k": 0.172, "m2_us": 9403.00, "m4_us": 9207.30, "m8_us": 9412.90, "m8_per_tok_us": 1176.61, "m8_vs_q4k_m8": 0.352},
+    {"name": "FP16-Dense_F16C", "bpw": 16.00, "m1_us": 5689.10, "m2_us": 5713.20, "m4_us": 5751.80, "m8_us": 5797.40, "m1_iqr": 101.80}
+  ],
+  "mt16_shape_suite_m1": [
+    {"shape": "30B_attn", "M": 4096, "K": 4096, "q4k_vnni_us": 233.20, "dualps_2b_rle12g4_us": 1074.70, "dualps_2b_quadg4_us": 846.70, "dualps_4b_pairg2_us": 1381.70, "fp16_f16c_us": 740.50, "dualps_2b_rle_vs_q4k": 0.217, "dualps_4b_vs_q4k": 0.169, "dualps_4b_vs_fp16": 0.536},
+    {"shape": "30B_gateup", "M": 19968, "K": 4096, "q4k_vnni_us": 1058.60, "dualps_2b_rle12g4_us": 5118.10, "dualps_2b_quadg4_us": 4054.40, "dualps_4b_pairg2_us": 6033.20, "fp16_f16c_us": 4173.10, "dualps_2b_rle_vs_q4k": 0.207, "dualps_4b_vs_q4k": 0.175, "dualps_4b_vs_fp16": 0.692},
+    {"shape": "30B_down", "M": 4096, "K": 20480, "q4k_vnni_us": 1124.60, "dualps_2b_rle12g4_us": 5248.50, "dualps_2b_quadg4_us": 4134.10, "dualps_4b_pairg2_us": 6717.90, "fp16_f16c_us": 3832.30, "dualps_2b_rle_vs_q4k": 0.214, "dualps_4b_vs_q4k": 0.167, "dualps_4b_vs_fp16": 0.570},
+    {"shape": "27B_up", "M": 30720, "K": 4096, "q4k_vnni_us": 1622.70, "dualps_2b_rle12g4_us": 7793.10, "dualps_2b_quadg4_us": 6072.60, "dualps_4b_pairg2_us": 9251.60, "fp16_f16c_us": 5758.10, "dualps_2b_rle_vs_q4k": 0.208, "dualps_4b_vs_q4k": 0.175, "dualps_4b_vs_fp16": 0.622}
+  ]
+}

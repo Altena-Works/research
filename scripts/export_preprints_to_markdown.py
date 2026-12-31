@@ -126,6 +126,13 @@ TOPICS = [
         "ja_pdf": "TBCR_v0_1_ja.pdf",
         "keywords": ["tbcr", "turn-boundary-context-reconstruction", "bounded-recall", "locomo", "longmemeval", "wikibigedit"],
     },
+    {
+        "topic": "pclq",
+        "version": "v1.0",
+        "en_pdf": "PCLQ_Polar_Coded_Lattice_Quantization_en.pdf",
+        "ja_pdf": "PCLQ_Polar_Coded_Lattice_Quantization_ja.pdf",
+        "keywords": ["weight-quantization", "polar-codes", "lattice-quantization", "canonical-prefix-coding", "fast-sscl", "formal-verification", "large-language-models"],
+    },
 ]
 
 

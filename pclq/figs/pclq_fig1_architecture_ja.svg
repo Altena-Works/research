@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="610" viewBox="0 0 1600 610">
+<rect x="0" y="0" width="1600" height="610" fill="#FFFFFF" rx="0"/>
+<text x="36" y="36" font-family="'Segoe UI Light', 'Yu Gothic UI Light', 'Noto Sans JP', 'Meiryo', sans-serif" font-size="20.2" font-weight="300" fill="#1E232A">PCLQ アーキテクチャ：G4 × G4096 Fast-SSCL 符号化器・双方向 0-Header パケット・0-ANS / 乗算ゼロ復号器</text>
+<line x1="36" y1="49" x2="1564" y2="49" stroke="#1E232A" stroke-width="0.9"/>
+<rect x="36" y="64" width="1528" height="154" rx="0" fill="#F7F8FA" stroke="#CFD5DD" stroke-width="0.95"/>
+<rect x="48.0" y="74.0" width="26" height="18.5" rx="0" fill="#1E232A"/>
+<text x="61.0" y="87.0" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.0" font-weight="700" fill="#FFFFFF" style="fill:#FFFFFF !important;">01</text>
+<text x="84" y="87.5" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1E232A">Fast-SSCL GPU 符号化器（N = 16,384, G4 × G4096, 1 CTA / ブロック）</text>
+<rect x="56" y="104" width="338" height="102" rx="0" fill="#FFFFFF" stroke="#8F99A6" stroke-width="1.0"/>
+<text x="70" y="128" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1E232A">正規化重みタイル</text>
+<text x="70" y="152" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">x ∈ R^16384 (FP32)</text>
+<text x="70" y="172" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">1D-2Pass Q_L + Block-LDLQ</text>
+<text x="70" y="192" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">30B 全 416 投影でパディング 0</text>
+<line x1="398.0" y1="155.0" x2="430.0" y2="155.0" stroke="#4B535E" stroke-width="1.15"/>
+<polygon points="430.0,155.0 423.2,158.0 423.2,152.0" fill="#4B535E"/>
+<rect x="434" y="104" width="338" height="102" rx="0" fill="#F2F5F8" stroke="#2D5473" stroke-width="1.25"/>
+<text x="448" y="128" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#2D5473">2 段対称 Polar コセット</text>
+<text x="448" y="152" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">Fast-SSCL: 414 + 791 ノード</text>
+<text x="448" y="172" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">同期回数を 27.2× 削減</text>
+<text x="448" y="192" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">L ∈ {16, 32, 64}, O(1) 表</text>
+<line x1="776.0" y1="155.0" x2="808.0" y2="155.0" stroke="#4B535E" stroke-width="1.15"/>
+<polygon points="808.0,155.0 801.2,158.0 801.2,152.0" fill="#4B535E"/>
+<rect x="812" y="104" width="338" height="102" rx="0" fill="#FFFFFF" stroke="#8F99A6" stroke-width="1.0"/>
+<text x="826" y="128" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1E232A">Newton-Secant 刻み幅探索</text>
+<text x="826" y="152" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">対数等間隔 256 段階 Δ (8 bit)</text>
+<text x="826" y="172" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">平均 3.16–3.74 回 Polar 呼出</text>
+<text x="826" y="192" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">全構成 ovf == 0 を保証</text>
+<line x1="1154.0" y1="155.0" x2="1186.0" y2="155.0" stroke="#4B535E" stroke-width="1.15"/>
+<polygon points="1186.0,155.0 1179.2,158.0 1179.2,152.0" fill="#4B535E"/>
+<rect x="1190" y="104" width="338" height="102" rx="0" fill="#F3F6F5" stroke="#4A7570" stroke-width="1.2"/>
+<text x="1204" y="128" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#4A7570">パリティ文脈分離・対合</text>
+<text x="1204" y="152" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">ps = b0 ⊕ b1 ∈ {0, 1}</text>
+<text x="1204" y="172" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">qh を Stream 0 / 1 へ分離</text>
+<text x="1204" y="192" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">CTA 協調 Polar 対合 G_16K</text>
+<line x1="1359.0" y1="218.0" x2="1359.0" y2="240.0" stroke="#4B535E" stroke-width="1.25"/>
+<polygon points="1359.0,240.0 1356.0,233.2 1362.0,233.2" fill="#4B535E"/>
+<rect x="36" y="242" width="1528" height="150" rx="0" fill="#FFFFFF" stroke="#4B535E" stroke-width="1.05" stroke-dasharray="4.5 3"/>
+<rect x="48.0" y="252.0" width="26" height="18.5" rx="0" fill="#1E232A"/>
+<text x="61.0" y="265.0" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.0" font-weight="700" fill="#FFFFFF" style="fill:#FFFFFF !important;">02</text>
+<text x="84" y="265.5" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1E232A">固定長・双方向 0-Header パケット構造（例：4.00 bpw = 8,192 B = 65,536 bits）</text>
+<rect x="56" y="286" width="64" height="68" rx="0" fill="#F7F8FA" stroke="#8F99A6" stroke-width="1.05"/>
+<text x="88.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#1E232A">di</text>
+<text x="88.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">8 b</text>
+<rect x="120" y="286" width="176" height="68" rx="0" fill="#FFFFFF" stroke="#8F99A6" stroke-width="1.05"/>
+<text x="208.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#1E232A">u0 (第 0 段情報ビット)</text>
+<text x="208.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">k0 = 2,064 b</text>
+<rect x="296" y="286" width="256" height="68" rx="0" fill="#FFFFFF" stroke="#8F99A6" stroke-width="1.05"/>
+<text x="424.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#1E232A">u1 (第 1 段情報ビット)</text>
+<text x="424.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">k1 = 13,533 b</text>
+<rect x="552" y="286" width="160" height="68" rx="0" fill="#F8F5F1" stroke="#A27150" stroke-width="1.05"/>
+<text x="632.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#A27150">生 LSB バイパス</text>
+<text x="632.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">b_raw × 16,384</text>
+<rect x="712" y="286" width="384" height="68" rx="0" fill="#F2F5F8" stroke="#2D5473" stroke-width="1.05"/>
+<text x="904.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#2D5473">Stream 0 (ps = 0)  →</text>
+<text x="904.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">var_start から前方書込</text>
+<rect x="1096" y="286" width="64" height="68" rx="0" fill="#F7F8FA" stroke="#CFD5DD" stroke-width="1.05"/>
+<text x="1128.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#737C87">余白</text>
+<text x="1128.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">0-hdr</text>
+<rect x="1160" y="286" width="384" height="68" rx="0" fill="#F5F3F7" stroke="#75657F" stroke-width="1.05"/>
+<text x="1352.0" y="315" text-anchor="middle" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.7" font-weight="700" fill="#75657F">←  Stream 1 (ps = 1)</text>
+<text x="1352.0" y="336" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.4" fill="#4B535E">total_bits−1 から後方書込</text>
+<text x="800" y="378" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="9.7" fill="#4B535E">境界長ヘッダ 0 bit: len0 + len1 ≤ 49,931 b (4.0b) | RLE/Group G ∈ {2,3,4} | 充填率 99.71–99.98% | Lean 4 非交差証明済</text>
+<line x1="225.0" y1="392.0" x2="225.0" y2="414.0" stroke="#4B535E" stroke-width="1.25"/>
+<polygon points="225.0,414.0 222.0,407.2 228.0,407.2" fill="#4B535E"/>
+<rect x="36" y="416" width="1528" height="158" rx="0" fill="#F7F8FA" stroke="#CFD5DD" stroke-width="0.95"/>
+<rect x="48.0" y="426.0" width="26" height="18.5" rx="0" fill="#2D5473"/>
+<text x="61.0" y="439.0" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.0" font-weight="700" fill="#FFFFFF" style="fill:#FFFFFF !important;">03</text>
+<text x="84" y="439.5" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1E232A">0-ANS / 乗算ゼロ ビット厳密 GPU 復号器（max_bit_diff == 0.0, レジスタスピル 0）</text>
+<rect x="56" y="456" width="338" height="102" rx="0" fill="#FFFFFF" stroke="#8F99A6" stroke-width="1.0"/>
+<text x="70" y="480" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1E232A">CTA Polar 対合展開</text>
+<text x="70" y="504" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">u0, u1 + dither を並列展開</text>
+<text x="70" y="524" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">G_16384(u) = (b0, b1)</text>
+<text x="70" y="544" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">popc で厳密 (n0, n1) 確定</text>
+<line x1="398.0" y1="507.0" x2="430.0" y2="507.0" stroke="#4B535E" stroke-width="1.15"/>
+<polygon points="430.0,507.0 423.2,510.0 423.2,504.0" fill="#4B535E"/>
+<rect x="434" y="456" width="338" height="102" rx="0" fill="#FFFFFF" stroke="#8F99A6" stroke-width="1.0"/>
+<text x="448" y="480" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1E232A">2 ストリーム並列復号</text>
+<text x="448" y="504" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">tid=0: Stream 0 (前方読込)</text>
+<text x="448" y="524" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">tid=1: Stream 1 (後方読込)</text>
+<text x="448" y="544" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">64-bit MSB バッファ (0 ANS)</text>
+<line x1="776.0" y1="507.0" x2="808.0" y2="507.0" stroke="#4B535E" stroke-width="1.15"/>
+<polygon points="808.0,507.0 801.2,510.0 801.2,504.0" fill="#4B535E"/>
+<rect x="812" y="456" width="338" height="102" rx="0" fill="#F2F5F8" stroke="#2D5473" stroke-width="1.25"/>
+<text x="826" y="480" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#2D5473">4 KB 10-bit Fast LUT</text>
+<text x="826" y="504" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">各ストリーム 2 KB (SMEM/L1)</text>
+<text x="826" y="524" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">1 参照ヒット率 93.0–99.9%</text>
+<text x="826" y="544" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="10.1" fill="#4B535E">2.0–6.3 重み/LUT・乗算 0</text>
+<line x1="1154.0" y1="507.0" x2="1186.0" y2="507.0" stroke="#4B535E" stroke-width="1.15"/>
+<polygon points="1186.0,507.0 1179.2,510.0 1179.2,504.0" fill="#4B535E"/>
+<rect x="1190" y="456" width="338" height="102" rx="0" fill="#FFFFFF" stroke="#1E232A" stroke-width="1.15"/>
+<text x="1204" y="480" font-family="'Yu Gothic UI', 'Segoe UI', 'Noto Sans JP', 'Meiryo', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1E232A">ビット厳密重み復元</text>
+<text x="1204" y="504" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">q = b1 ? −(qs+1) : qs</text>
+<text x="1204" y="524" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">y = (4q + p + 0.5) · Δ</text>
+<text x="1204" y="544" font-family="'Consolas', 'Cascadia Mono', 'Courier New', monospace" font-size="10.1" fill="#4B535E">2.0–4.4 ms (521–1,141 Mw/s)</text>
+</svg>
