@@ -29,3 +29,7 @@ All `.lean` files are standalone (zero Mathlib dependencies) and compile directl
 ```bash
 lean <topic>/lean/<Proofs>.lean
 ```
+
+## License
+
+This repository is licensed under the **MIT License** (`SPDX-License-Identifier: MIT`, Copyright (c) 2026-2027 Altena Works). See [`LICENSE`](LICENSE) for full terms.
